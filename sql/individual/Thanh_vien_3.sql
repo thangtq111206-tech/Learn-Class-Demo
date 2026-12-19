@@ -1,8 +1,6 @@
 -- LEARNCLASS | THÀNH VIÊN 3 | Quiz, câu hỏi, đáp án và học liệu
--- Họ tên/MSSV: Thành viên 3 (điền thông tin thật trước khi nộp).
+-- Họ tên/MSSV: Trần Quang Huy
 -- Nguồn: learnclass_demo_test sau khi nạp 01_schema, 02_seed, 07_seed_large.
--- Chạy từng khối trong pgAdmin; câu 19 cần DB admin, câu 20 chạy Terminal.
--- Khối có ROLLBACK dùng để luyện tập nhiều lần. Chụp kết quả trước khi hoàn tất khối.
 
 -- CÂU 01 | CB | SELECT
 -- Yêu cầu: Liệt kê 15 tài liệu được tạo gần đây nhất, kèm URL và thời gian tạo.
@@ -271,14 +269,3 @@ ROLLBACK;
 -- Chạy SELECT dưới ở database nguồn. Seed sạch: 49.
 SELECT COUNT(*) AS document_count, SUM(document_id) AS document_id_total,
        COUNT(DISTINCT created_by) AS creator_count FROM public.documents;
-
--- Các lệnh sau chạy trong Terminal Windows, không dán vào Query Tool.
--- Tạo database kiemtra TRỐNG trên máy riêng; PostgreSQL admin có quyền tạo database.
--- Dùng PostgreSQL password của postgres, không dùng mật khẩu Java 123456.
--- createdb -h localhost -p 5432 -U postgres kiemtra
--- pg_dump -h localhost -p 5432 -U postgres -t public.users --no-owner --no-privileges -f tv3_phu_thuoc.sql learnclass_demo_test
--- pg_dump -h localhost -p 5432 -U postgres -t public.documents --no-owner --no-privileges -f tv3_documents.sql learnclass_demo_test
--- psql -h localhost -p 5432 -U postgres -d kiemtra -v ON_ERROR_STOP=1 -f tv3_phu_thuoc.sql
--- psql -h localhost -p 5432 -U postgres -d kiemtra -v ON_ERROR_STOP=1 -f tv3_documents.sql
--- File phụ thuộc phục vụ FK documents.created_by -> users.
--- Mở Query Tool của kiemtra, chạy lại SELECT ở đầu câu 20 để so sánh cả ba giá trị.
