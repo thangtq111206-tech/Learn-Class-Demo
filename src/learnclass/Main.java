@@ -648,7 +648,14 @@ public final class Main {
                 try { id=Long.parseLong(inputId.strip()); }
                 catch (NumberFormatException error) { System.out.println("Invalid report ID. Use a positive Class/Activity ID matching the prompt.");continue; }
             }
-            var result=reports.run(token,selected.name(),id);System.out.println("Report: "+reportStatus(result));
+            var result=reports.run(token,selected.name(),id);
+            if ("OK".equals(result.get("status"))) {
+                System.out.println("\nSQL query:");
+                System.out.println(result.get("sql")+";");
+                System.out.println("Parameters (in ? order): "+result.get("parameters"));
+                System.out.println("\nResults:");
+            }
+            System.out.println("Report: "+reportStatus(result));
             if ("OK".equals(result.get("status"))) {
                 if (result.containsKey("average")) {
                     System.out.println(result.get("average")==null ? "Average: (no graded submissions)"

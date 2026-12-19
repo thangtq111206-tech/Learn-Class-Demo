@@ -90,6 +90,7 @@ public final class ReportService {
                     rows.add(Collections.unmodifiableMap(row));
                 }
                 Map<String,Object> response=new LinkedHashMap<>();response.put("status","OK");response.put("name",name);
+                response.put("sql",sql.toString());response.put("parameters",List.copyOf(parameters));
                 response.put("columns",List.copyOf(columns));response.put("rows",List.copyOf(rows));response.put("rowCount",rows.size());
                 String idColumn=switch(name) { case "missing_submissions" -> "student_id";case "late_submissions" -> "submission_id";
                     case "my_classes" -> "class_id";case "class_documents" -> "document_id";default -> null; };

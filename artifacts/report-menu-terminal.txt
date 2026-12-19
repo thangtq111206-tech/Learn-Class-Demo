@@ -1,0 +1,2875 @@
+=== teacher01@assessment.test.local; menu inputs: [13, 1, 2, 105, 3, 105, 4, 105, 5, 207, 6, 207, 7, 105, 8, 207, 9, 207, 10, 207, 11, 207, 12, 105, 16, 105, 17, 18, 105, 19, 105, 20, 105, 0, 0] ===
+LearnClass console
+
+Main menu
+1 Login
+2 Current session
+3 Logout
+4 Check permission (read-only)
+6 My classes / create / select
+7 Assignments (Owner)
+8 Assignment submissions (Student)
+9 Assignment grading (Owner)
+10 Results / submission status
+11 Quizzes / questions
+12 Class documents
+13 Reports / SQL queries
+14 PostgreSQL permissions demo (Admin)
+0 Exit
+Choice: Email: Password: Login OK: userId=1209, role=TEACHER
+
+Main menu
+1 Login
+2 Current session
+3 Logout
+4 Check permission (read-only)
+6 My classes / create / select
+7 Assignments (Owner)
+8 Assignment submissions (Student)
+9 Assignment grading (Owner)
+10 Results / submission status
+11 Quizzes / questions
+12 Class documents
+13 Reports / SQL queries
+14 PostgreSQL permissions demo (Admin)
+0 Exit
+Choice: 
+Reports / SQL queries
+1 My active classes
+2 Active class members (Owner/Co-owner)
+3 Pending requests (Owner/Co-owner)
+4 Class activities (Owner/Co-owner)
+5 Activity recipients (Owner/Co-owner)
+6 Missing submissions (Owner/Co-owner)
+7 Late submissions (Owner/Co-owner)
+8 Submission counts (Owner/Co-owner)
+9 Average grade: latest GRADED per recipient (Owner)
+10 Latest graded attempts (Owner)
+11 Grade distribution (Owner)
+12 Class grade summary (Owner)
+13 My submitted attempts (Student)
+14 My latest graded results (Student)
+15 My assigned activities (Student)
+16 Class documents (Owner/active Student member)
+17 My created documents (Owner/Co-owner)
+18 Creators with 2+ documents in class (Owner/Co-owner)
+19 Activities with no recipients (Owner/Co-owner)
+20 Daily submission counts, Vietnam time (Owner/Co-owner)
+0 Back
+Report choice: 
+SQL query:
+SELECT c.class_id,c.class_name,c.owner_id,CASE WHEN (actor.system_role='TEACHER' AND c.owner_id=actor.user_id) THEN 'OWNER' ELSE cm.class_role END AS relation
+FROM classes c JOIN users actor ON actor.user_id=? AND actor.status='ACTIVE'
+LEFT JOIN class_members cm ON cm.class_id=c.class_id AND cm.user_id=actor.user_id
+WHERE c.status='ACTIVE' AND ((actor.system_role='TEACHER' AND c.owner_id=actor.user_id) OR (actor.system_role='STUDENT' AND EXISTS(SELECT 1 FROM class_members scope_member WHERE scope_member.class_id=c.class_id AND scope_member.user_id=actor.user_id AND scope_member.status='ACTIVE'))) ORDER BY c.class_id;
+Parameters (in ? order): [1209]
+
+Results:
+Report: OK
+Row 1: class_id=105, class_name=Cơ sở dữ liệu - Nhóm 25, owner_id=1209, relation=OWNER
+Row 2: class_id=106, class_name=Cơ sở dữ liệu - Nhóm 13, owner_id=1209, relation=OWNER
+Row 3: class_id=107, class_name=Cơ sở dữ liệu - Nhóm 01, owner_id=1209, relation=OWNER
+
+Reports / SQL queries
+1 My active classes
+2 Active class members (Owner/Co-owner)
+3 Pending requests (Owner/Co-owner)
+4 Class activities (Owner/Co-owner)
+5 Activity recipients (Owner/Co-owner)
+6 Missing submissions (Owner/Co-owner)
+7 Late submissions (Owner/Co-owner)
+8 Submission counts (Owner/Co-owner)
+9 Average grade: latest GRADED per recipient (Owner)
+10 Latest graded attempts (Owner)
+11 Grade distribution (Owner)
+12 Class grade summary (Owner)
+13 My submitted attempts (Student)
+14 My latest graded results (Student)
+15 My assigned activities (Student)
+16 Class documents (Owner/active Student member)
+17 My created documents (Owner/Co-owner)
+18 Creators with 2+ documents in class (Owner/Co-owner)
+19 Activities with no recipients (Owner/Co-owner)
+20 Daily submission counts, Vietnam time (Owner/Co-owner)
+0 Back
+Report choice: Class ID: 
+SQL query:
+SELECT student.user_id,student.full_name,cm.class_role,cm.status AS membership_status,student.status AS account_status
+FROM classes c JOIN users actor ON actor.user_id=? AND actor.status='ACTIVE' JOIN class_members cm ON cm.class_id=c.class_id JOIN users student ON student.user_id=cm.user_id
+WHERE c.class_id=? AND c.status='ACTIVE' AND ((actor.system_role='TEACHER' AND c.owner_id=actor.user_id) OR (actor.system_role='STUDENT' AND EXISTS(SELECT 1 FROM class_members scope_member WHERE scope_member.class_id=c.class_id AND scope_member.user_id=actor.user_id AND scope_member.status='ACTIVE' AND scope_member.class_role='CO_OWNER'))) AND cm.status='ACTIVE' ORDER BY student.user_id;
+Parameters (in ? order): [1209, 105]
+
+Results:
+Report: OK
+Row 1: user_id=20, full_name=Vũ Thanh An 0012, class_role=MEMBER, membership_status=ACTIVE, account_status=ACTIVE
+Row 2: user_id=33, full_name=Nguyễn Ngọc An 0025, class_role=MEMBER, membership_status=ACTIVE, account_status=ACTIVE
+Row 3: user_id=50, full_name=Vũ Minh Bình 0042, class_role=MEMBER, membership_status=ACTIVE, account_status=ACTIVE
+Row 4: user_id=63, full_name=Nguyễn Hải Bình 0055, class_role=MEMBER, membership_status=ACTIVE, account_status=ACTIVE
+Row 5: user_id=80, full_name=Vũ Tuấn Bình 0072, class_role=MEMBER, membership_status=ACTIVE, account_status=ACTIVE
+Row 6: user_id=93, full_name=Nguyễn Anh Châu 0085, class_role=MEMBER, membership_status=ACTIVE, account_status=ACTIVE
+Row 7: user_id=110, full_name=Vũ Ngọc Châu 0102, class_role=MEMBER, membership_status=ACTIVE, account_status=ACTIVE
+Row 8: user_id=140, full_name=Vũ Hải Dũng 0132, class_role=MEMBER, membership_status=ACTIVE, account_status=ACTIVE
+Row 9: user_id=153, full_name=Nguyễn Minh Giang 0145, class_role=MEMBER, membership_status=ACTIVE, account_status=ACTIVE
+Row 10: user_id=170, full_name=Vũ Anh Giang 0162, class_role=MEMBER, membership_status=ACTIVE, account_status=ACTIVE
+Row 11: user_id=183, full_name=Nguyễn Tuấn Giang 0175, class_role=CO_OWNER, membership_status=ACTIVE, account_status=ACTIVE
+Row 12: user_id=200, full_name=Vũ Thanh Hà 0192, class_role=MEMBER, membership_status=ACTIVE, account_status=ACTIVE
+Row 13: user_id=230, full_name=Vũ Minh Khánh 0222, class_role=MEMBER, membership_status=ACTIVE, account_status=ACTIVE
+Row 14: user_id=243, full_name=Nguyễn Hải Khánh 0235, class_role=MEMBER, membership_status=ACTIVE, account_status=ACTIVE
+Row 15: user_id=273, full_name=Nguyễn Anh Linh 0265, class_role=MEMBER, membership_status=ACTIVE, account_status=ACTIVE
+Row 16: user_id=290, full_name=Vũ Ngọc Linh 0282, class_role=MEMBER, membership_status=ACTIVE, account_status=ACTIVE
+Row 17: user_id=303, full_name=Nguyễn Thanh Nam 0295, class_role=MEMBER, membership_status=ACTIVE, account_status=ACTIVE
+Row 18: user_id=320, full_name=Vũ Hải Nam 0312, class_role=MEMBER, membership_status=ACTIVE, account_status=ACTIVE
+Row 19: user_id=333, full_name=Nguyễn Minh Phúc 0325, class_role=MEMBER, membership_status=ACTIVE, account_status=ACTIVE
+Row 20: user_id=350, full_name=Vũ Anh Phúc 0342, class_role=MEMBER, membership_status=ACTIVE, account_status=ACTIVE
+Row 21: user_id=363, full_name=Nguyễn Tuấn Phúc 0355, class_role=MEMBER, membership_status=ACTIVE, account_status=ACTIVE
+Row 22: user_id=380, full_name=Vũ Thanh An 0372, class_role=MEMBER, membership_status=ACTIVE, account_status=ACTIVE
+Row 23: user_id=393, full_name=Nguyễn Ngọc An 0385, class_role=MEMBER, membership_status=ACTIVE, account_status=ACTIVE
+Row 24: user_id=410, full_name=Vũ Minh Bình 0402, class_role=MEMBER, membership_status=ACTIVE, account_status=ACTIVE
+Row 25: user_id=423, full_name=Nguyễn Hải Bình 0415, class_role=MEMBER, membership_status=ACTIVE, account_status=ACTIVE
+Row 26: user_id=440, full_name=Vũ Tuấn Bình 0432, class_role=MEMBER, membership_status=ACTIVE, account_status=ACTIVE
+Row 27: user_id=453, full_name=Nguyễn Anh Châu 0445, class_role=MEMBER, membership_status=ACTIVE, account_status=ACTIVE
+Row 28: user_id=470, full_name=Vũ Ngọc Châu 0462, class_role=MEMBER, membership_status=ACTIVE, account_status=ACTIVE
+Row 29: user_id=483, full_name=Nguyễn Thanh Dũng 0475, class_role=MEMBER, membership_status=ACTIVE, account_status=ACTIVE
+Row 30: user_id=500, full_name=Vũ Hải Dũng 0492, class_role=MEMBER, membership_status=ACTIVE, account_status=ACTIVE
+Row 31: user_id=513, full_name=Nguyễn Minh Giang 0505, class_role=MEMBER, membership_status=ACTIVE, account_status=ACTIVE
+Row 32: user_id=530, full_name=Vũ Anh Giang 0522, class_role=MEMBER, membership_status=ACTIVE, account_status=ACTIVE
+Row 33: user_id=543, full_name=Nguyễn Tuấn Giang 0535, class_role=MEMBER, membership_status=ACTIVE, account_status=ACTIVE
+Row 34: user_id=560, full_name=Vũ Thanh Hà 0552, class_role=MEMBER, membership_status=ACTIVE, account_status=ACTIVE
+Row 35: user_id=573, full_name=Nguyễn Ngọc Hà 0565, class_role=MEMBER, membership_status=ACTIVE, account_status=ACTIVE
+Row 36: user_id=590, full_name=Vũ Minh Khánh 0582, class_role=MEMBER, membership_status=ACTIVE, account_status=ACTIVE
+Row 37: user_id=603, full_name=Nguyễn Hải Khánh 0595, class_role=MEMBER, membership_status=ACTIVE, account_status=ACTIVE
+Row 38: user_id=620, full_name=Vũ Tuấn Khánh 0612, class_role=MEMBER, membership_status=ACTIVE, account_status=ACTIVE
+Row 39: user_id=633, full_name=Nguyễn Anh Linh 0625, class_role=MEMBER, membership_status=ACTIVE, account_status=ACTIVE
+Row 40: user_id=650, full_name=Vũ Ngọc Linh 0642, class_role=MEMBER, membership_status=ACTIVE, account_status=ACTIVE
+Row 41: user_id=663, full_name=Nguyễn Thanh Nam 0655, class_role=MEMBER, membership_status=ACTIVE, account_status=ACTIVE
+Row 42: user_id=680, full_name=Vũ Hải Nam 0672, class_role=MEMBER, membership_status=ACTIVE, account_status=ACTIVE
+Row 43: user_id=693, full_name=Nguyễn Minh Phúc 0685, class_role=MEMBER, membership_status=ACTIVE, account_status=ACTIVE
+Row 44: user_id=723, full_name=Nguyễn Tuấn Phúc 0715, class_role=MEMBER, membership_status=ACTIVE, account_status=ACTIVE
+Row 45: user_id=740, full_name=Vũ Thanh An 0732, class_role=MEMBER, membership_status=ACTIVE, account_status=ACTIVE
+Row 46: user_id=753, full_name=Nguyễn Ngọc An 0745, class_role=MEMBER, membership_status=ACTIVE, account_status=ACTIVE
+Row 47: user_id=770, full_name=Vũ Minh Bình 0762, class_role=MEMBER, membership_status=ACTIVE, account_status=ACTIVE
+Row 48: user_id=783, full_name=Nguyễn Hải Bình 0775, class_role=MEMBER, membership_status=ACTIVE, account_status=ACTIVE
+Row 49: user_id=800, full_name=Vũ Tuấn Bình 0792, class_role=MEMBER, membership_status=ACTIVE, account_status=ACTIVE
+Row 50: user_id=830, full_name=Vũ Ngọc Châu 0822, class_role=MEMBER, membership_status=ACTIVE, account_status=ACTIVE
+Row 51: user_id=843, full_name=Nguyễn Thanh Dũng 0835, class_role=MEMBER, membership_status=ACTIVE, account_status=ACTIVE
+Row 52: user_id=860, full_name=Vũ Hải Dũng 0852, class_role=MEMBER, membership_status=ACTIVE, account_status=ACTIVE
+Row 53: user_id=873, full_name=Nguyễn Minh Giang 0865, class_role=MEMBER, membership_status=ACTIVE, account_status=ACTIVE
+Row 54: user_id=890, full_name=Vũ Anh Giang 0882, class_role=MEMBER, membership_status=ACTIVE, account_status=ACTIVE
+Row 55: user_id=903, full_name=Nguyễn Tuấn Giang 0895, class_role=MEMBER, membership_status=ACTIVE, account_status=ACTIVE
+Row 56: user_id=920, full_name=Vũ Thanh Hà 0912, class_role=MEMBER, membership_status=ACTIVE, account_status=ACTIVE
+Row 57: user_id=963, full_name=Nguyễn Hải Khánh 0955, class_role=MEMBER, membership_status=ACTIVE, account_status=ACTIVE
+Row 58: user_id=980, full_name=Vũ Tuấn Khánh 0972, class_role=MEMBER, membership_status=ACTIVE, account_status=ACTIVE
+Row 59: user_id=993, full_name=Nguyễn Anh Linh 0985, class_role=MEMBER, membership_status=ACTIVE, account_status=ACTIVE
+Row 60: user_id=1010, full_name=Vũ Ngọc Linh 1002, class_role=MEMBER, membership_status=ACTIVE, account_status=ACTIVE
+Row 61: user_id=1023, full_name=Nguyễn Thanh Nam 1015, class_role=MEMBER, membership_status=ACTIVE, account_status=ACTIVE
+Row 62: user_id=1040, full_name=Vũ Hải Nam 1032, class_role=MEMBER, membership_status=ACTIVE, account_status=ACTIVE
+Row 63: user_id=1053, full_name=Nguyễn Minh Phúc 1045, class_role=CO_OWNER, membership_status=ACTIVE, account_status=ACTIVE
+Row 64: user_id=1070, full_name=Vũ Anh Phúc 1062, class_role=MEMBER, membership_status=ACTIVE, account_status=ACTIVE
+Row 65: user_id=1083, full_name=Nguyễn Tuấn Phúc 1075, class_role=MEMBER, membership_status=ACTIVE, account_status=ACTIVE
+Row 66: user_id=1100, full_name=Vũ Thanh An 1092, class_role=MEMBER, membership_status=ACTIVE, account_status=ACTIVE
+Row 67: user_id=1113, full_name=Nguyễn Ngọc An 1105, class_role=MEMBER, membership_status=ACTIVE, account_status=ACTIVE
+Row 68: user_id=1130, full_name=Vũ Minh Bình 1122, class_role=MEMBER, membership_status=ACTIVE, account_status=ACTIVE
+Row 69: user_id=1143, full_name=Nguyễn Hải Bình 1135, class_role=MEMBER, membership_status=ACTIVE, account_status=ACTIVE
+Row 70: user_id=1160, full_name=Vũ Tuấn Bình 1152, class_role=MEMBER, membership_status=ACTIVE, account_status=ACTIVE
+Row 71: user_id=1173, full_name=Nguyễn Anh Châu 1165, class_role=MEMBER, membership_status=ACTIVE, account_status=ACTIVE
+Row 72: user_id=1190, full_name=Vũ Ngọc Châu 1182, class_role=MEMBER, membership_status=ACTIVE, account_status=ACTIVE
+Row 73: user_id=1203, full_name=Nguyễn Thanh Dũng 1195, class_role=MEMBER, membership_status=ACTIVE, account_status=ACTIVE
+
+Reports / SQL queries
+1 My active classes
+2 Active class members (Owner/Co-owner)
+3 Pending requests (Owner/Co-owner)
+4 Class activities (Owner/Co-owner)
+5 Activity recipients (Owner/Co-owner)
+6 Missing submissions (Owner/Co-owner)
+7 Late submissions (Owner/Co-owner)
+8 Submission counts (Owner/Co-owner)
+9 Average grade: latest GRADED per recipient (Owner)
+10 Latest graded attempts (Owner)
+11 Grade distribution (Owner)
+12 Class grade summary (Owner)
+13 My submitted attempts (Student)
+14 My latest graded results (Student)
+15 My assigned activities (Student)
+16 Class documents (Owner/active Student member)
+17 My created documents (Owner/Co-owner)
+18 Creators with 2+ documents in class (Owner/Co-owner)
+19 Activities with no recipients (Owner/Co-owner)
+20 Daily submission counts, Vietnam time (Owner/Co-owner)
+0 Back
+Report choice: Class ID: 
+SQL query:
+SELECT student.user_id,student.full_name,cm.requested_at
+FROM classes c JOIN users actor ON actor.user_id=? AND actor.status='ACTIVE' JOIN class_members cm ON cm.class_id=c.class_id JOIN users student ON student.user_id=cm.user_id
+WHERE c.class_id=? AND c.status='ACTIVE' AND ((actor.system_role='TEACHER' AND c.owner_id=actor.user_id) OR (actor.system_role='STUDENT' AND EXISTS(SELECT 1 FROM class_members scope_member WHERE scope_member.class_id=c.class_id AND scope_member.user_id=actor.user_id AND scope_member.status='ACTIVE' AND scope_member.class_role='CO_OWNER'))) AND cm.status='PENDING' AND student.system_role='STUDENT' AND student.status='ACTIVE'
+ORDER BY cm.requested_at,student.user_id;
+Parameters (in ? order): [1209, 105]
+
+Results:
+Report: OK
+Row 1: user_id=260, full_name=Vũ Tuấn Khánh 0252, requested_at=2026-09-01T01:00:00Z
+Row 2: user_id=123, full_name=Nguyễn Thanh Dũng 0115, requested_at=2026-09-04T01:00:00Z
+Row 3: user_id=950, full_name=Vũ Minh Khánh 0942, requested_at=2026-09-05T01:00:00Z
+Row 4: user_id=813, full_name=Nguyễn Anh Châu 0805, requested_at=2026-09-08T01:00:00Z
+
+Reports / SQL queries
+1 My active classes
+2 Active class members (Owner/Co-owner)
+3 Pending requests (Owner/Co-owner)
+4 Class activities (Owner/Co-owner)
+5 Activity recipients (Owner/Co-owner)
+6 Missing submissions (Owner/Co-owner)
+7 Late submissions (Owner/Co-owner)
+8 Submission counts (Owner/Co-owner)
+9 Average grade: latest GRADED per recipient (Owner)
+10 Latest graded attempts (Owner)
+11 Grade distribution (Owner)
+12 Class grade summary (Owner)
+13 My submitted attempts (Student)
+14 My latest graded results (Student)
+15 My assigned activities (Student)
+16 Class documents (Owner/active Student member)
+17 My created documents (Owner/Co-owner)
+18 Creators with 2+ documents in class (Owner/Co-owner)
+19 Activities with no recipients (Owner/Co-owner)
+20 Daily submission counts, Vietnam time (Owner/Co-owner)
+0 Back
+Report choice: Class ID: 
+SQL query:
+SELECT a.activity_id,a.title,a.type,a.status,a.deadline,a.max_score
+FROM activities a JOIN classes c USING(class_id) JOIN users actor ON actor.user_id=? AND actor.status='ACTIVE'
+WHERE c.class_id=? AND c.status='ACTIVE' AND ((actor.system_role='TEACHER' AND c.owner_id=actor.user_id) OR (actor.system_role='STUDENT' AND EXISTS(SELECT 1 FROM class_members scope_member WHERE scope_member.class_id=c.class_id AND scope_member.user_id=actor.user_id AND scope_member.status='ACTIVE' AND scope_member.class_role='CO_OWNER'))) AND (actor.system_role='TEACHER' OR a.status IN ('PUBLISHED','CLOSED')) ORDER BY a.activity_id;
+Parameters (in ? order): [1209, 105]
+
+Results:
+Report: OK
+Row 1: activity_id=207, title=Assignment 1 - LC0025, type=ASSIGNMENT, status=CLOSED, deadline=2026-09-27T16:59:00Z, max_score=10
+Row 2: activity_id=237, title=Assignment 2 - LC0025, type=ASSIGNMENT, status=CLOSED, deadline=2026-10-04T16:59:00Z, max_score=10
+Row 3: activity_id=267, title=Quiz 3 - LC0025, type=QUIZ, status=CLOSED, deadline=2026-10-11T16:59:00Z, max_score=10
+Row 4: activity_id=297, title=Assignment 4 - LC0025, type=ASSIGNMENT, status=PUBLISHED, deadline=2026-10-18T16:59:00Z, max_score=10
+Row 5: activity_id=327, title=Assignment 5 - LC0025, type=ASSIGNMENT, status=PUBLISHED, deadline=2026-10-25T16:59:00Z, max_score=10
+Row 6: activity_id=357, title=Quiz 6 - LC0025, type=QUIZ, status=PUBLISHED, deadline=2026-11-01T16:59:00Z, max_score=10
+Row 7: activity_id=387, title=Assignment 7 - LC0025, type=ASSIGNMENT, status=PUBLISHED, deadline=2026-11-08T16:59:00Z, max_score=10
+Row 8: activity_id=417, title=Assignment 8 - LC0025, type=ASSIGNMENT, status=PUBLISHED, deadline=2026-11-15T16:59:00Z, max_score=10
+Row 9: activity_id=447, title=Quiz 9 - LC0025, type=QUIZ, status=PUBLISHED, deadline=2026-11-22T16:59:00Z, max_score=10
+Row 10: activity_id=477, title=Assignment 10 - LC0025, type=ASSIGNMENT, status=DRAFT, deadline=2026-11-29T16:59:00Z, max_score=10
+
+Reports / SQL queries
+1 My active classes
+2 Active class members (Owner/Co-owner)
+3 Pending requests (Owner/Co-owner)
+4 Class activities (Owner/Co-owner)
+5 Activity recipients (Owner/Co-owner)
+6 Missing submissions (Owner/Co-owner)
+7 Late submissions (Owner/Co-owner)
+8 Submission counts (Owner/Co-owner)
+9 Average grade: latest GRADED per recipient (Owner)
+10 Latest graded attempts (Owner)
+11 Grade distribution (Owner)
+12 Class grade summary (Owner)
+13 My submitted attempts (Student)
+14 My latest graded results (Student)
+15 My assigned activities (Student)
+16 Class documents (Owner/active Student member)
+17 My created documents (Owner/Co-owner)
+18 Creators with 2+ documents in class (Owner/Co-owner)
+19 Activities with no recipients (Owner/Co-owner)
+20 Daily submission counts, Vietnam time (Owner/Co-owner)
+0 Back
+Report choice: Activity ID (not Class ID): 
+SQL query:
+SELECT r.recipient_id,r.student_id,student.full_name,r.assigned_at
+FROM activity_recipients r JOIN activities a USING(activity_id) JOIN classes c USING(class_id) JOIN users actor ON actor.user_id=? AND actor.status='ACTIVE'
+JOIN users student ON student.user_id=r.student_id
+WHERE a.activity_id=? AND c.status='ACTIVE' AND ((actor.system_role='TEACHER' AND c.owner_id=actor.user_id) OR (actor.system_role='STUDENT' AND EXISTS(SELECT 1 FROM class_members scope_member WHERE scope_member.class_id=c.class_id AND scope_member.user_id=actor.user_id AND scope_member.status='ACTIVE' AND scope_member.class_role='CO_OWNER'))) AND a.status IN ('PUBLISHED','CLOSED') ORDER BY r.student_id;
+Parameters (in ? order): [1209, 207]
+
+Results:
+Report: OK
+Row 1: recipient_id=1219, student_id=20, full_name=Vũ Thanh An 0012, assigned_at=2026-09-21T16:59:00Z
+Row 2: recipient_id=1251, student_id=33, full_name=Nguyễn Ngọc An 0025, assigned_at=2026-09-21T16:59:00Z
+Row 3: recipient_id=1207, student_id=50, full_name=Vũ Minh Bình 0042, assigned_at=2026-09-21T16:59:00Z
+Row 4: recipient_id=1234, student_id=63, full_name=Nguyễn Hải Bình 0055, assigned_at=2026-09-21T16:59:00Z
+Row 5: recipient_id=1198, student_id=80, full_name=Vũ Tuấn Bình 0072, assigned_at=2026-09-21T16:59:00Z
+Row 6: recipient_id=1224, student_id=93, full_name=Nguyễn Anh Châu 0085, assigned_at=2026-09-21T16:59:00Z
+Row 7: recipient_id=1239, student_id=110, full_name=Vũ Ngọc Châu 0102, assigned_at=2026-09-21T16:59:00Z
+Row 8: recipient_id=1191, student_id=140, full_name=Vũ Hải Dũng 0132, assigned_at=2026-09-21T16:59:00Z
+Row 9: recipient_id=1261, student_id=153, full_name=Nguyễn Minh Giang 0145, assigned_at=2026-09-21T16:59:00Z
+Row 10: recipient_id=1254, student_id=170, full_name=Vũ Anh Giang 0162, assigned_at=2026-09-21T16:59:00Z
+Row 11: recipient_id=1249, student_id=183, full_name=Nguyễn Tuấn Giang 0175, assigned_at=2026-09-21T16:59:00Z
+Row 12: recipient_id=1194, student_id=200, full_name=Vũ Thanh Hà 0192, assigned_at=2026-09-21T16:59:00Z
+Row 13: recipient_id=1211, student_id=230, full_name=Vũ Minh Khánh 0222, assigned_at=2026-09-21T16:59:00Z
+Row 14: recipient_id=1240, student_id=243, full_name=Nguyễn Hải Khánh 0235, assigned_at=2026-09-21T16:59:00Z
+Row 15: recipient_id=1253, student_id=273, full_name=Nguyễn Anh Linh 0265, assigned_at=2026-09-21T16:59:00Z
+Row 16: recipient_id=1243, student_id=290, full_name=Vũ Ngọc Linh 0282, assigned_at=2026-09-21T16:59:00Z
+Row 17: recipient_id=1218, student_id=303, full_name=Nguyễn Thanh Nam 0295, assigned_at=2026-09-21T16:59:00Z
+Row 18: recipient_id=1203, student_id=320, full_name=Vũ Hải Nam 0312, assigned_at=2026-09-21T16:59:00Z
+Row 19: recipient_id=1216, student_id=333, full_name=Nguyễn Minh Phúc 0325, assigned_at=2026-09-21T16:59:00Z
+Row 20: recipient_id=1245, student_id=350, full_name=Vũ Anh Phúc 0342, assigned_at=2026-09-21T16:59:00Z
+Row 21: recipient_id=1256, student_id=363, full_name=Nguyễn Tuấn Phúc 0355, assigned_at=2026-09-21T16:59:00Z
+Row 22: recipient_id=1209, student_id=380, full_name=Vũ Thanh An 0372, assigned_at=2026-09-21T16:59:00Z
+Row 23: recipient_id=1247, student_id=393, full_name=Nguyễn Ngọc An 0385, assigned_at=2026-09-21T16:59:00Z
+Row 24: recipient_id=1241, student_id=410, full_name=Vũ Minh Bình 0402, assigned_at=2026-09-21T16:59:00Z
+Row 25: recipient_id=1193, student_id=423, full_name=Nguyễn Hải Bình 0415, assigned_at=2026-09-21T16:59:00Z
+Row 26: recipient_id=1255, student_id=440, full_name=Vũ Tuấn Bình 0432, assigned_at=2026-09-21T16:59:00Z
+Row 27: recipient_id=1201, student_id=453, full_name=Nguyễn Anh Châu 0445, assigned_at=2026-09-21T16:59:00Z
+Row 28: recipient_id=1242, student_id=470, full_name=Vũ Ngọc Châu 0462, assigned_at=2026-09-21T16:59:00Z
+Row 29: recipient_id=1214, student_id=483, full_name=Nguyễn Thanh Dũng 0475, assigned_at=2026-09-21T16:59:00Z
+Row 30: recipient_id=1235, student_id=500, full_name=Vũ Hải Dũng 0492, assigned_at=2026-09-21T16:59:00Z
+Row 31: recipient_id=1230, student_id=513, full_name=Nguyễn Minh Giang 0505, assigned_at=2026-09-21T16:59:00Z
+Row 32: recipient_id=1229, student_id=530, full_name=Vũ Anh Giang 0522, assigned_at=2026-09-21T16:59:00Z
+Row 33: recipient_id=1238, student_id=543, full_name=Nguyễn Tuấn Giang 0535, assigned_at=2026-09-21T16:59:00Z
+Row 34: recipient_id=1213, student_id=560, full_name=Vũ Thanh Hà 0552, assigned_at=2026-09-21T16:59:00Z
+Row 35: recipient_id=1225, student_id=573, full_name=Nguyễn Ngọc Hà 0565, assigned_at=2026-09-21T16:59:00Z
+Row 36: recipient_id=1205, student_id=590, full_name=Vũ Minh Khánh 0582, assigned_at=2026-09-21T16:59:00Z
+Row 37: recipient_id=1200, student_id=603, full_name=Nguyễn Hải Khánh 0595, assigned_at=2026-09-21T16:59:00Z
+Row 38: recipient_id=1195, student_id=620, full_name=Vũ Tuấn Khánh 0612, assigned_at=2026-09-21T16:59:00Z
+Row 39: recipient_id=1246, student_id=633, full_name=Nguyễn Anh Linh 0625, assigned_at=2026-09-21T16:59:00Z
+Row 40: recipient_id=1262, student_id=650, full_name=Vũ Ngọc Linh 0642, assigned_at=2026-09-21T16:59:00Z
+Row 41: recipient_id=1232, student_id=663, full_name=Nguyễn Thanh Nam 0655, assigned_at=2026-09-21T16:59:00Z
+Row 42: recipient_id=1250, student_id=680, full_name=Vũ Hải Nam 0672, assigned_at=2026-09-21T16:59:00Z
+Row 43: recipient_id=1226, student_id=693, full_name=Nguyễn Minh Phúc 0685, assigned_at=2026-09-21T16:59:00Z
+Row 44: recipient_id=1206, student_id=723, full_name=Nguyễn Tuấn Phúc 0715, assigned_at=2026-09-21T16:59:00Z
+Row 45: recipient_id=1199, student_id=740, full_name=Vũ Thanh An 0732, assigned_at=2026-09-21T16:59:00Z
+Row 46: recipient_id=1259, student_id=753, full_name=Nguyễn Ngọc An 0745, assigned_at=2026-09-21T16:59:00Z
+Row 47: recipient_id=1228, student_id=770, full_name=Vũ Minh Bình 0762, assigned_at=2026-09-21T16:59:00Z
+Row 48: recipient_id=1208, student_id=783, full_name=Nguyễn Hải Bình 0775, assigned_at=2026-09-21T16:59:00Z
+Row 49: recipient_id=1221, student_id=800, full_name=Vũ Tuấn Bình 0792, assigned_at=2026-09-21T16:59:00Z
+Row 50: recipient_id=1217, student_id=830, full_name=Vũ Ngọc Châu 0822, assigned_at=2026-09-21T16:59:00Z
+Row 51: recipient_id=1227, student_id=843, full_name=Nguyễn Thanh Dũng 0835, assigned_at=2026-09-21T16:59:00Z
+Row 52: recipient_id=1257, student_id=860, full_name=Vũ Hải Dũng 0852, assigned_at=2026-09-21T16:59:00Z
+Row 53: recipient_id=1244, student_id=873, full_name=Nguyễn Minh Giang 0865, assigned_at=2026-09-21T16:59:00Z
+Row 54: recipient_id=1192, student_id=890, full_name=Vũ Anh Giang 0882, assigned_at=2026-09-21T16:59:00Z
+Row 55: recipient_id=1196, student_id=903, full_name=Nguyễn Tuấn Giang 0895, assigned_at=2026-09-21T16:59:00Z
+Row 56: recipient_id=1220, student_id=920, full_name=Vũ Thanh Hà 0912, assigned_at=2026-09-21T16:59:00Z
+Row 57: recipient_id=1202, student_id=963, full_name=Nguyễn Hải Khánh 0955, assigned_at=2026-09-21T16:59:00Z
+Row 58: recipient_id=1248, student_id=980, full_name=Vũ Tuấn Khánh 0972, assigned_at=2026-09-21T16:59:00Z
+Row 59: recipient_id=1236, student_id=993, full_name=Nguyễn Anh Linh 0985, assigned_at=2026-09-21T16:59:00Z
+Row 60: recipient_id=1260, student_id=1010, full_name=Vũ Ngọc Linh 1002, assigned_at=2026-09-21T16:59:00Z
+Row 61: recipient_id=1223, student_id=1023, full_name=Nguyễn Thanh Nam 1015, assigned_at=2026-09-21T16:59:00Z
+Row 62: recipient_id=1197, student_id=1040, full_name=Vũ Hải Nam 1032, assigned_at=2026-09-21T16:59:00Z
+Row 63: recipient_id=1231, student_id=1053, full_name=Nguyễn Minh Phúc 1045, assigned_at=2026-09-21T16:59:00Z
+Row 64: recipient_id=1210, student_id=1070, full_name=Vũ Anh Phúc 1062, assigned_at=2026-09-21T16:59:00Z
+Row 65: recipient_id=1237, student_id=1083, full_name=Nguyễn Tuấn Phúc 1075, assigned_at=2026-09-21T16:59:00Z
+Row 66: recipient_id=1222, student_id=1100, full_name=Vũ Thanh An 1092, assigned_at=2026-09-21T16:59:00Z
+Row 67: recipient_id=1212, student_id=1113, full_name=Nguyễn Ngọc An 1105, assigned_at=2026-09-21T16:59:00Z
+Row 68: recipient_id=1233, student_id=1130, full_name=Vũ Minh Bình 1122, assigned_at=2026-09-21T16:59:00Z
+Row 69: recipient_id=1204, student_id=1143, full_name=Nguyễn Hải Bình 1135, assigned_at=2026-09-21T16:59:00Z
+Row 70: recipient_id=1215, student_id=1160, full_name=Vũ Tuấn Bình 1152, assigned_at=2026-09-21T16:59:00Z
+Row 71: recipient_id=1258, student_id=1173, full_name=Nguyễn Anh Châu 1165, assigned_at=2026-09-21T16:59:00Z
+Row 72: recipient_id=1190, student_id=1190, full_name=Vũ Ngọc Châu 1182, assigned_at=2026-09-21T16:59:00Z
+Row 73: recipient_id=1252, student_id=1203, full_name=Nguyễn Thanh Dũng 1195, assigned_at=2026-09-21T16:59:00Z
+
+Reports / SQL queries
+1 My active classes
+2 Active class members (Owner/Co-owner)
+3 Pending requests (Owner/Co-owner)
+4 Class activities (Owner/Co-owner)
+5 Activity recipients (Owner/Co-owner)
+6 Missing submissions (Owner/Co-owner)
+7 Late submissions (Owner/Co-owner)
+8 Submission counts (Owner/Co-owner)
+9 Average grade: latest GRADED per recipient (Owner)
+10 Latest graded attempts (Owner)
+11 Grade distribution (Owner)
+12 Class grade summary (Owner)
+13 My submitted attempts (Student)
+14 My latest graded results (Student)
+15 My assigned activities (Student)
+16 Class documents (Owner/active Student member)
+17 My created documents (Owner/Co-owner)
+18 Creators with 2+ documents in class (Owner/Co-owner)
+19 Activities with no recipients (Owner/Co-owner)
+20 Daily submission counts, Vietnam time (Owner/Co-owner)
+0 Back
+Report choice: Activity ID (not Class ID): 
+SQL query:
+SELECT r.recipient_id,r.student_id,student.full_name,a.activity_id
+FROM activity_recipients r JOIN activities a USING(activity_id) JOIN classes c USING(class_id) JOIN users actor ON actor.user_id=? AND actor.status='ACTIVE'
+JOIN users student ON student.user_id=r.student_id
+WHERE a.activity_id=? AND c.status='ACTIVE' AND ((actor.system_role='TEACHER' AND c.owner_id=actor.user_id) OR (actor.system_role='STUDENT' AND EXISTS(SELECT 1 FROM class_members scope_member WHERE scope_member.class_id=c.class_id AND scope_member.user_id=actor.user_id AND scope_member.status='ACTIVE' AND scope_member.class_role='CO_OWNER'))) AND a.status IN ('PUBLISHED','CLOSED')
+AND NOT EXISTS(SELECT 1 FROM submissions s WHERE s.recipient_id=r.recipient_id AND s.status IN ('SUBMITTED','GRADED') AND s.submitted_at IS NOT NULL) ORDER BY r.student_id;
+Parameters (in ? order): [1209, 207]
+
+Results:
+Report: OK
+Row 1: recipient_id=1234, student_id=63, full_name=Nguyễn Hải Bình 0055, activity_id=207
+Row 2: recipient_id=1191, student_id=140, full_name=Vũ Hải Dũng 0132, activity_id=207
+Row 3: recipient_id=1253, student_id=273, full_name=Nguyễn Anh Linh 0265, activity_id=207
+Row 4: recipient_id=1245, student_id=350, full_name=Vũ Anh Phúc 0342, activity_id=207
+Row 5: recipient_id=1214, student_id=483, full_name=Nguyễn Thanh Dũng 0475, activity_id=207
+Row 6: recipient_id=1213, student_id=560, full_name=Vũ Thanh Hà 0552, activity_id=207
+Row 7: recipient_id=1226, student_id=693, full_name=Nguyễn Minh Phúc 0685, activity_id=207
+Row 8: recipient_id=1228, student_id=770, full_name=Vũ Minh Bình 0762, activity_id=207
+Row 9: recipient_id=1196, student_id=903, full_name=Nguyễn Tuấn Giang 0895, activity_id=207
+Row 10: recipient_id=1248, student_id=980, full_name=Vũ Tuấn Khánh 0972, activity_id=207
+Row 11: recipient_id=1212, student_id=1113, full_name=Nguyễn Ngọc An 1105, activity_id=207
+Row 12: recipient_id=1190, student_id=1190, full_name=Vũ Ngọc Châu 1182, activity_id=207
+
+Reports / SQL queries
+1 My active classes
+2 Active class members (Owner/Co-owner)
+3 Pending requests (Owner/Co-owner)
+4 Class activities (Owner/Co-owner)
+5 Activity recipients (Owner/Co-owner)
+6 Missing submissions (Owner/Co-owner)
+7 Late submissions (Owner/Co-owner)
+8 Submission counts (Owner/Co-owner)
+9 Average grade: latest GRADED per recipient (Owner)
+10 Latest graded attempts (Owner)
+11 Grade distribution (Owner)
+12 Class grade summary (Owner)
+13 My submitted attempts (Student)
+14 My latest graded results (Student)
+15 My assigned activities (Student)
+16 Class documents (Owner/active Student member)
+17 My created documents (Owner/Co-owner)
+18 Creators with 2+ documents in class (Owner/Co-owner)
+19 Activities with no recipients (Owner/Co-owner)
+20 Daily submission counts, Vietnam time (Owner/Co-owner)
+0 Back
+Report choice: Class ID: 
+SQL query:
+SELECT s.submission_id,r.student_id,student.full_name,a.activity_id,a.title,s.attempt_number,a.deadline,s.submitted_at
+FROM submissions s JOIN activity_recipients r USING(recipient_id) JOIN activities a USING(activity_id) JOIN classes c USING(class_id) JOIN users actor ON actor.user_id=? AND actor.status='ACTIVE'
+JOIN users student ON student.user_id=r.student_id
+WHERE c.class_id=? AND c.status='ACTIVE' AND ((actor.system_role='TEACHER' AND c.owner_id=actor.user_id) OR (actor.system_role='STUDENT' AND EXISTS(SELECT 1 FROM class_members scope_member WHERE scope_member.class_id=c.class_id AND scope_member.user_id=actor.user_id AND scope_member.status='ACTIVE' AND scope_member.class_role='CO_OWNER'))) AND a.status IN ('PUBLISHED','CLOSED') AND s.status IN ('SUBMITTED','GRADED') AND s.submitted_at IS NOT NULL AND s.submitted_at>a.deadline
+ORDER BY s.submitted_at,s.submission_id;
+Parameters (in ? order): [1209, 105]
+
+Results:
+Report: OK
+Row 1: submission_id=957, student_id=903, full_name=Nguyễn Tuấn Giang 0895, activity_id=327, title=Assignment 5 - LC0025, attempt_number=1, deadline=2026-10-25T16:59:00Z, submitted_at=2026-10-26T04:59:00Z
+Row 2: submission_id=960, student_id=603, full_name=Nguyễn Hải Khánh 0595, activity_id=327, title=Assignment 5 - LC0025, attempt_number=1, deadline=2026-10-25T16:59:00Z, submitted_at=2026-10-26T04:59:00Z
+Row 3: submission_id=961, student_id=453, full_name=Nguyễn Anh Châu 0445, activity_id=327, title=Assignment 5 - LC0025, attempt_number=1, deadline=2026-10-25T16:59:00Z, submitted_at=2026-10-26T04:59:00Z
+Row 4: submission_id=962, student_id=963, full_name=Nguyễn Hải Khánh 0955, activity_id=327, title=Assignment 5 - LC0025, attempt_number=1, deadline=2026-10-25T16:59:00Z, submitted_at=2026-10-26T04:59:00Z
+Row 5: submission_id=964, student_id=1143, full_name=Nguyễn Hải Bình 1135, activity_id=327, title=Assignment 5 - LC0025, attempt_number=1, deadline=2026-10-25T16:59:00Z, submitted_at=2026-10-26T04:59:00Z
+Row 6: submission_id=966, student_id=723, full_name=Nguyễn Tuấn Phúc 0715, activity_id=327, title=Assignment 5 - LC0025, attempt_number=1, deadline=2026-10-25T16:59:00Z, submitted_at=2026-10-26T04:59:00Z
+Row 7: submission_id=968, student_id=783, full_name=Nguyễn Hải Bình 0775, activity_id=327, title=Assignment 5 - LC0025, attempt_number=1, deadline=2026-10-25T16:59:00Z, submitted_at=2026-10-26T04:59:00Z
+Row 8: submission_id=972, student_id=1113, full_name=Nguyễn Ngọc An 1105, activity_id=327, title=Assignment 5 - LC0025, attempt_number=1, deadline=2026-10-25T16:59:00Z, submitted_at=2026-10-26T04:59:00Z
+Row 9: submission_id=974, student_id=483, full_name=Nguyễn Thanh Dũng 0475, activity_id=327, title=Assignment 5 - LC0025, attempt_number=1, deadline=2026-10-25T16:59:00Z, submitted_at=2026-10-26T04:59:00Z
+Row 10: submission_id=976, student_id=333, full_name=Nguyễn Minh Phúc 0325, activity_id=327, title=Assignment 5 - LC0025, attempt_number=1, deadline=2026-10-25T16:59:00Z, submitted_at=2026-10-26T04:59:00Z
+Row 11: submission_id=978, student_id=303, full_name=Nguyễn Thanh Nam 0295, activity_id=327, title=Assignment 5 - LC0025, attempt_number=1, deadline=2026-10-25T16:59:00Z, submitted_at=2026-10-26T04:59:00Z
+Row 12: submission_id=982, student_id=1023, full_name=Nguyễn Thanh Nam 1015, activity_id=327, title=Assignment 5 - LC0025, attempt_number=1, deadline=2026-10-25T16:59:00Z, submitted_at=2026-10-26T04:59:00Z
+Row 13: submission_id=983, student_id=93, full_name=Nguyễn Anh Châu 0085, activity_id=327, title=Assignment 5 - LC0025, attempt_number=1, deadline=2026-10-25T16:59:00Z, submitted_at=2026-10-26T04:59:00Z
+Row 14: submission_id=984, student_id=573, full_name=Nguyễn Ngọc Hà 0565, activity_id=327, title=Assignment 5 - LC0025, attempt_number=1, deadline=2026-10-25T16:59:00Z, submitted_at=2026-10-26T04:59:00Z
+Row 15: submission_id=985, student_id=693, full_name=Nguyễn Minh Phúc 0685, activity_id=327, title=Assignment 5 - LC0025, attempt_number=1, deadline=2026-10-25T16:59:00Z, submitted_at=2026-10-26T04:59:00Z
+Row 16: submission_id=988, student_id=513, full_name=Nguyễn Minh Giang 0505, activity_id=327, title=Assignment 5 - LC0025, attempt_number=1, deadline=2026-10-25T16:59:00Z, submitted_at=2026-10-26T04:59:00Z
+Row 17: submission_id=989, student_id=663, full_name=Nguyễn Thanh Nam 0655, activity_id=327, title=Assignment 5 - LC0025, attempt_number=1, deadline=2026-10-25T16:59:00Z, submitted_at=2026-10-26T04:59:00Z
+Row 18: submission_id=990, student_id=63, full_name=Nguyễn Hải Bình 0055, activity_id=327, title=Assignment 5 - LC0025, attempt_number=1, deadline=2026-10-25T16:59:00Z, submitted_at=2026-10-26T04:59:00Z
+Row 19: submission_id=991, student_id=993, full_name=Nguyễn Anh Linh 0985, activity_id=327, title=Assignment 5 - LC0025, attempt_number=1, deadline=2026-10-25T16:59:00Z, submitted_at=2026-10-26T04:59:00Z
+Row 20: submission_id=992, student_id=1083, full_name=Nguyễn Tuấn Phúc 1075, activity_id=327, title=Assignment 5 - LC0025, attempt_number=1, deadline=2026-10-25T16:59:00Z, submitted_at=2026-10-26T04:59:00Z
+Row 21: submission_id=993, student_id=543, full_name=Nguyễn Tuấn Giang 0535, activity_id=327, title=Assignment 5 - LC0025, attempt_number=1, deadline=2026-10-25T16:59:00Z, submitted_at=2026-10-26T04:59:00Z
+Row 22: submission_id=995, student_id=243, full_name=Nguyễn Hải Khánh 0235, activity_id=327, title=Assignment 5 - LC0025, attempt_number=1, deadline=2026-10-25T16:59:00Z, submitted_at=2026-10-26T04:59:00Z
+Row 23: submission_id=998, student_id=873, full_name=Nguyễn Minh Giang 0865, activity_id=327, title=Assignment 5 - LC0025, attempt_number=1, deadline=2026-10-25T16:59:00Z, submitted_at=2026-10-26T04:59:00Z
+Row 24: submission_id=1000, student_id=393, full_name=Nguyễn Ngọc An 0385, activity_id=327, title=Assignment 5 - LC0025, attempt_number=1, deadline=2026-10-25T16:59:00Z, submitted_at=2026-10-26T04:59:00Z
+Row 25: submission_id=1002, student_id=183, full_name=Nguyễn Tuấn Giang 0175, activity_id=327, title=Assignment 5 - LC0025, attempt_number=1, deadline=2026-10-25T16:59:00Z, submitted_at=2026-10-26T04:59:00Z
+Row 26: submission_id=1004, student_id=33, full_name=Nguyễn Ngọc An 0025, activity_id=327, title=Assignment 5 - LC0025, attempt_number=1, deadline=2026-10-25T16:59:00Z, submitted_at=2026-10-26T04:59:00Z
+Row 27: submission_id=1005, student_id=1203, full_name=Nguyễn Thanh Dũng 1195, activity_id=327, title=Assignment 5 - LC0025, attempt_number=1, deadline=2026-10-25T16:59:00Z, submitted_at=2026-10-26T04:59:00Z
+Row 28: submission_id=1006, student_id=273, full_name=Nguyễn Anh Linh 0265, activity_id=327, title=Assignment 5 - LC0025, attempt_number=1, deadline=2026-10-25T16:59:00Z, submitted_at=2026-10-26T04:59:00Z
+Row 29: submission_id=1009, student_id=363, full_name=Nguyễn Tuấn Phúc 0355, activity_id=327, title=Assignment 5 - LC0025, attempt_number=1, deadline=2026-10-25T16:59:00Z, submitted_at=2026-10-26T04:59:00Z
+Row 30: submission_id=1011, student_id=1173, full_name=Nguyễn Anh Châu 1165, activity_id=327, title=Assignment 5 - LC0025, attempt_number=1, deadline=2026-10-25T16:59:00Z, submitted_at=2026-10-26T04:59:00Z
+Row 31: submission_id=1012, student_id=753, full_name=Nguyễn Ngọc An 0745, activity_id=327, title=Assignment 5 - LC0025, attempt_number=1, deadline=2026-10-25T16:59:00Z, submitted_at=2026-10-26T04:59:00Z
+Row 32: submission_id=1014, student_id=153, full_name=Nguyễn Minh Giang 0145, activity_id=327, title=Assignment 5 - LC0025, attempt_number=1, deadline=2026-10-25T16:59:00Z, submitted_at=2026-10-26T04:59:00Z
+Row 33: submission_id=16829, student_id=333, full_name=Nguyễn Minh Phúc 0325, activity_id=327, title=Assignment 5 - LC0025, attempt_number=2, deadline=2026-10-25T16:59:00Z, submitted_at=2026-10-26T05:14:00Z
+Row 34: submission_id=16830, student_id=663, full_name=Nguyễn Thanh Nam 0655, activity_id=327, title=Assignment 5 - LC0025, attempt_number=2, deadline=2026-10-25T16:59:00Z, submitted_at=2026-10-26T05:14:00Z
+Row 35: submission_id=16831, student_id=993, full_name=Nguyễn Anh Linh 0985, activity_id=327, title=Assignment 5 - LC0025, attempt_number=2, deadline=2026-10-25T16:59:00Z, submitted_at=2026-10-26T05:14:00Z
+Row 36: submission_id=889, student_id=1190, full_name=Vũ Ngọc Châu 1182, activity_id=357, title=Quiz 6 - LC0025, attempt_number=1, deadline=2026-11-01T16:59:00Z, submitted_at=2026-11-02T04:59:00Z
+Row 37: submission_id=890, student_id=140, full_name=Vũ Hải Dũng 0132, activity_id=357, title=Quiz 6 - LC0025, attempt_number=1, deadline=2026-11-01T16:59:00Z, submitted_at=2026-11-02T04:59:00Z
+Row 38: submission_id=891, student_id=890, full_name=Vũ Anh Giang 0882, activity_id=357, title=Quiz 6 - LC0025, attempt_number=1, deadline=2026-11-01T16:59:00Z, submitted_at=2026-11-02T04:59:00Z
+Row 39: submission_id=893, student_id=200, full_name=Vũ Thanh Hà 0192, activity_id=357, title=Quiz 6 - LC0025, attempt_number=1, deadline=2026-11-01T16:59:00Z, submitted_at=2026-11-02T04:59:00Z
+Row 40: submission_id=894, student_id=620, full_name=Vũ Tuấn Khánh 0612, activity_id=357, title=Quiz 6 - LC0025, attempt_number=1, deadline=2026-11-01T16:59:00Z, submitted_at=2026-11-02T04:59:00Z
+Row 41: submission_id=896, student_id=1040, full_name=Vũ Hải Nam 1032, activity_id=357, title=Quiz 6 - LC0025, attempt_number=1, deadline=2026-11-01T16:59:00Z, submitted_at=2026-11-02T04:59:00Z
+Row 42: submission_id=897, student_id=80, full_name=Vũ Tuấn Bình 0072, activity_id=357, title=Quiz 6 - LC0025, attempt_number=1, deadline=2026-11-01T16:59:00Z, submitted_at=2026-11-02T04:59:00Z
+Row 43: submission_id=898, student_id=740, full_name=Vũ Thanh An 0732, activity_id=357, title=Quiz 6 - LC0025, attempt_number=1, deadline=2026-11-01T16:59:00Z, submitted_at=2026-11-02T04:59:00Z
+Row 44: submission_id=902, student_id=320, full_name=Vũ Hải Nam 0312, activity_id=357, title=Quiz 6 - LC0025, attempt_number=1, deadline=2026-11-01T16:59:00Z, submitted_at=2026-11-02T04:59:00Z
+Row 45: submission_id=903, student_id=50, full_name=Vũ Minh Bình 0042, activity_id=357, title=Quiz 6 - LC0025, attempt_number=1, deadline=2026-11-01T16:59:00Z, submitted_at=2026-11-02T04:59:00Z
+Row 46: submission_id=905, student_id=1070, full_name=Vũ Anh Phúc 1062, activity_id=357, title=Quiz 6 - LC0025, attempt_number=1, deadline=2026-11-01T16:59:00Z, submitted_at=2026-11-02T04:59:00Z
+Row 47: submission_id=906, student_id=230, full_name=Vũ Minh Khánh 0222, activity_id=357, title=Quiz 6 - LC0025, attempt_number=1, deadline=2026-11-01T16:59:00Z, submitted_at=2026-11-02T04:59:00Z
+Row 48: submission_id=908, student_id=560, full_name=Vũ Thanh Hà 0552, activity_id=357, title=Quiz 6 - LC0025, attempt_number=1, deadline=2026-11-01T16:59:00Z, submitted_at=2026-11-02T04:59:00Z
+Row 49: submission_id=910, student_id=1160, full_name=Vũ Tuấn Bình 1152, activity_id=357, title=Quiz 6 - LC0025, attempt_number=1, deadline=2026-11-01T16:59:00Z, submitted_at=2026-11-02T04:59:00Z
+Row 50: submission_id=912, student_id=830, full_name=Vũ Ngọc Châu 0822, activity_id=357, title=Quiz 6 - LC0025, attempt_number=1, deadline=2026-11-01T16:59:00Z, submitted_at=2026-11-02T04:59:00Z
+Row 51: submission_id=913, student_id=20, full_name=Vũ Thanh An 0012, activity_id=357, title=Quiz 6 - LC0025, attempt_number=1, deadline=2026-11-01T16:59:00Z, submitted_at=2026-11-02T04:59:00Z
+Row 52: submission_id=914, student_id=920, full_name=Vũ Thanh Hà 0912, activity_id=357, title=Quiz 6 - LC0025, attempt_number=1, deadline=2026-11-01T16:59:00Z, submitted_at=2026-11-02T04:59:00Z
+Row 53: submission_id=915, student_id=1100, full_name=Vũ Thanh An 1092, activity_id=357, title=Quiz 6 - LC0025, attempt_number=1, deadline=2026-11-01T16:59:00Z, submitted_at=2026-11-02T04:59:00Z
+Row 54: submission_id=920, student_id=770, full_name=Vũ Minh Bình 0762, activity_id=357, title=Quiz 6 - LC0025, attempt_number=1, deadline=2026-11-01T16:59:00Z, submitted_at=2026-11-02T04:59:00Z
+Row 55: submission_id=921, student_id=530, full_name=Vũ Anh Giang 0522, activity_id=357, title=Quiz 6 - LC0025, attempt_number=1, deadline=2026-11-01T16:59:00Z, submitted_at=2026-11-02T04:59:00Z
+Row 56: submission_id=924, student_id=1130, full_name=Vũ Minh Bình 1122, activity_id=357, title=Quiz 6 - LC0025, attempt_number=1, deadline=2026-11-01T16:59:00Z, submitted_at=2026-11-02T04:59:00Z
+Row 57: submission_id=926, student_id=500, full_name=Vũ Hải Dũng 0492, activity_id=357, title=Quiz 6 - LC0025, attempt_number=1, deadline=2026-11-01T16:59:00Z, submitted_at=2026-11-02T04:59:00Z
+Row 58: submission_id=930, student_id=110, full_name=Vũ Ngọc Châu 0102, activity_id=357, title=Quiz 6 - LC0025, attempt_number=1, deadline=2026-11-01T16:59:00Z, submitted_at=2026-11-02T04:59:00Z
+Row 59: submission_id=932, student_id=410, full_name=Vũ Minh Bình 0402, activity_id=357, title=Quiz 6 - LC0025, attempt_number=1, deadline=2026-11-01T16:59:00Z, submitted_at=2026-11-02T04:59:00Z
+Row 60: submission_id=933, student_id=470, full_name=Vũ Ngọc Châu 0462, activity_id=357, title=Quiz 6 - LC0025, attempt_number=1, deadline=2026-11-01T16:59:00Z, submitted_at=2026-11-02T04:59:00Z
+Row 61: submission_id=934, student_id=290, full_name=Vũ Ngọc Linh 0282, activity_id=357, title=Quiz 6 - LC0025, attempt_number=1, deadline=2026-11-01T16:59:00Z, submitted_at=2026-11-02T04:59:00Z
+Row 62: submission_id=936, student_id=350, full_name=Vũ Anh Phúc 0342, activity_id=357, title=Quiz 6 - LC0025, attempt_number=1, deadline=2026-11-01T16:59:00Z, submitted_at=2026-11-02T04:59:00Z
+Row 63: submission_id=939, student_id=980, full_name=Vũ Tuấn Khánh 0972, activity_id=357, title=Quiz 6 - LC0025, attempt_number=1, deadline=2026-11-01T16:59:00Z, submitted_at=2026-11-02T04:59:00Z
+Row 64: submission_id=941, student_id=680, full_name=Vũ Hải Nam 0672, activity_id=357, title=Quiz 6 - LC0025, attempt_number=1, deadline=2026-11-01T16:59:00Z, submitted_at=2026-11-02T04:59:00Z
+Row 65: submission_id=945, student_id=440, full_name=Vũ Tuấn Bình 0432, activity_id=357, title=Quiz 6 - LC0025, attempt_number=1, deadline=2026-11-01T16:59:00Z, submitted_at=2026-11-02T04:59:00Z
+Row 66: submission_id=947, student_id=860, full_name=Vũ Hải Dũng 0852, activity_id=357, title=Quiz 6 - LC0025, attempt_number=1, deadline=2026-11-01T16:59:00Z, submitted_at=2026-11-02T04:59:00Z
+Row 67: submission_id=951, student_id=650, full_name=Vũ Ngọc Linh 0642, activity_id=357, title=Quiz 6 - LC0025, attempt_number=1, deadline=2026-11-01T16:59:00Z, submitted_at=2026-11-02T04:59:00Z
+Row 68: submission_id=16820, student_id=1190, full_name=Vũ Ngọc Châu 1182, activity_id=357, title=Quiz 6 - LC0025, attempt_number=2, deadline=2026-11-01T16:59:00Z, submitted_at=2026-11-02T05:14:00Z
+Row 69: submission_id=16821, student_id=200, full_name=Vũ Thanh Hà 0192, activity_id=357, title=Quiz 6 - LC0025, attempt_number=2, deadline=2026-11-01T16:59:00Z, submitted_at=2026-11-02T05:14:00Z
+Row 70: submission_id=16825, student_id=530, full_name=Vũ Anh Giang 0522, activity_id=357, title=Quiz 6 - LC0025, attempt_number=2, deadline=2026-11-01T16:59:00Z, submitted_at=2026-11-02T05:14:00Z
+Row 71: submission_id=16826, student_id=860, full_name=Vũ Hải Dũng 0852, activity_id=357, title=Quiz 6 - LC0025, attempt_number=2, deadline=2026-11-01T16:59:00Z, submitted_at=2026-11-02T05:14:00Z
+
+Reports / SQL queries
+1 My active classes
+2 Active class members (Owner/Co-owner)
+3 Pending requests (Owner/Co-owner)
+4 Class activities (Owner/Co-owner)
+5 Activity recipients (Owner/Co-owner)
+6 Missing submissions (Owner/Co-owner)
+7 Late submissions (Owner/Co-owner)
+8 Submission counts (Owner/Co-owner)
+9 Average grade: latest GRADED per recipient (Owner)
+10 Latest graded attempts (Owner)
+11 Grade distribution (Owner)
+12 Class grade summary (Owner)
+13 My submitted attempts (Student)
+14 My latest graded results (Student)
+15 My assigned activities (Student)
+16 Class documents (Owner/active Student member)
+17 My created documents (Owner/Co-owner)
+18 Creators with 2+ documents in class (Owner/Co-owner)
+19 Activities with no recipients (Owner/Co-owner)
+20 Daily submission counts, Vietnam time (Owner/Co-owner)
+0 Back
+Report choice: Activity ID (not Class ID): 
+SQL query:
+SELECT a.activity_id,count(r.recipient_id) AS assigned_students,
+ count(r.recipient_id) FILTER(WHERE EXISTS(SELECT 1 FROM submissions s WHERE s.recipient_id=r.recipient_id AND s.status IN ('SUBMITTED','GRADED') AND s.submitted_at IS NOT NULL)) AS submitted_students,
+ count(r.recipient_id) FILTER(WHERE NOT EXISTS(SELECT 1 FROM submissions s WHERE s.recipient_id=r.recipient_id AND s.status IN ('SUBMITTED','GRADED') AND s.submitted_at IS NOT NULL)) AS missing_students
+FROM activities a JOIN classes c USING(class_id) JOIN users actor ON actor.user_id=? AND actor.status='ACTIVE' LEFT JOIN activity_recipients r USING(activity_id)
+WHERE a.activity_id=? AND c.status='ACTIVE' AND ((actor.system_role='TEACHER' AND c.owner_id=actor.user_id) OR (actor.system_role='STUDENT' AND EXISTS(SELECT 1 FROM class_members scope_member WHERE scope_member.class_id=c.class_id AND scope_member.user_id=actor.user_id AND scope_member.status='ACTIVE' AND scope_member.class_role='CO_OWNER'))) AND a.status IN ('PUBLISHED','CLOSED') GROUP BY a.activity_id;
+Parameters (in ? order): [1209, 207]
+
+Results:
+Report: OK
+Row 1: activity_id=207, assigned_students=73, submitted_students=61, missing_students=12
+
+Reports / SQL queries
+1 My active classes
+2 Active class members (Owner/Co-owner)
+3 Pending requests (Owner/Co-owner)
+4 Class activities (Owner/Co-owner)
+5 Activity recipients (Owner/Co-owner)
+6 Missing submissions (Owner/Co-owner)
+7 Late submissions (Owner/Co-owner)
+8 Submission counts (Owner/Co-owner)
+9 Average grade: latest GRADED per recipient (Owner)
+10 Latest graded attempts (Owner)
+11 Grade distribution (Owner)
+12 Class grade summary (Owner)
+13 My submitted attempts (Student)
+14 My latest graded results (Student)
+15 My assigned activities (Student)
+16 Class documents (Owner/active Student member)
+17 My created documents (Owner/Co-owner)
+18 Creators with 2+ documents in class (Owner/Co-owner)
+19 Activities with no recipients (Owner/Co-owner)
+20 Daily submission counts, Vietnam time (Owner/Co-owner)
+0 Back
+Report choice: Activity ID (not Class ID): 
+SQL query:
+WITH ranked AS (
+ SELECT s.*,row_number() OVER(PARTITION BY recipient_id ORDER BY attempt_number DESC,submission_id DESC) AS rn
+ FROM submissions s WHERE s.status='GRADED' AND s.score IS NOT NULL AND s.submitted_at IS NOT NULL
+)
+SELECT avg(s.score) AS average,count(s.submission_id) AS graded_students
+FROM ranked s JOIN activity_recipients r USING(recipient_id) JOIN activities a USING(activity_id) JOIN classes c USING(class_id) JOIN users actor ON actor.user_id=? AND actor.status='ACTIVE'
+WHERE a.activity_id=? AND c.status='ACTIVE' AND (actor.system_role='TEACHER' AND c.owner_id=actor.user_id) AND a.status IN ('PUBLISHED','CLOSED') AND s.rn=1;
+Parameters (in ? order): [1209, 207]
+
+Results:
+Report: OK
+Average: 7.2786885245901639, graded Students: 61
+Row 1: average=7.2786885245901639, graded_students=61
+
+Reports / SQL queries
+1 My active classes
+2 Active class members (Owner/Co-owner)
+3 Pending requests (Owner/Co-owner)
+4 Class activities (Owner/Co-owner)
+5 Activity recipients (Owner/Co-owner)
+6 Missing submissions (Owner/Co-owner)
+7 Late submissions (Owner/Co-owner)
+8 Submission counts (Owner/Co-owner)
+9 Average grade: latest GRADED per recipient (Owner)
+10 Latest graded attempts (Owner)
+11 Grade distribution (Owner)
+12 Class grade summary (Owner)
+13 My submitted attempts (Student)
+14 My latest graded results (Student)
+15 My assigned activities (Student)
+16 Class documents (Owner/active Student member)
+17 My created documents (Owner/Co-owner)
+18 Creators with 2+ documents in class (Owner/Co-owner)
+19 Activities with no recipients (Owner/Co-owner)
+20 Daily submission counts, Vietnam time (Owner/Co-owner)
+0 Back
+Report choice: Activity ID (not Class ID): 
+SQL query:
+WITH ranked AS (
+ SELECT s.*,row_number() OVER(PARTITION BY recipient_id ORDER BY attempt_number DESC,submission_id DESC) AS rn
+ FROM submissions s WHERE s.status='GRADED' AND s.score IS NOT NULL AND s.submitted_at IS NOT NULL
+)
+SELECT r.student_id,student.full_name,s.submission_id,s.attempt_number,s.score,a.max_score,s.submitted_at
+FROM ranked s JOIN activity_recipients r USING(recipient_id) JOIN activities a USING(activity_id) JOIN classes c USING(class_id) JOIN users actor ON actor.user_id=? AND actor.status='ACTIVE'
+JOIN users student ON student.user_id=r.student_id
+WHERE a.activity_id=? AND c.status='ACTIVE' AND (actor.system_role='TEACHER' AND c.owner_id=actor.user_id) AND a.status IN ('PUBLISHED','CLOSED') AND s.rn=1 ORDER BY r.student_id;
+Parameters (in ? order): [1209, 207]
+
+Results:
+Report: OK
+Row 1: student_id=20, full_name=Vũ Thanh An 0012, submission_id=1225, attempt_number=1, score=4, max_score=10, submitted_at=2026-09-26T16:59:00Z
+Row 2: student_id=33, full_name=Nguyễn Ngọc An 0025, submission_id=1252, attempt_number=1, score=10, max_score=10, submitted_at=2026-09-26T16:59:00Z
+Row 3: student_id=50, full_name=Vũ Minh Bình 0042, submission_id=1216, attempt_number=1, score=6, max_score=10, submitted_at=2026-09-26T16:59:00Z
+Row 4: student_id=80, full_name=Vũ Tuấn Bình 0072, submission_id=1207, attempt_number=1, score=8, max_score=10, submitted_at=2026-09-26T16:59:00Z
+Row 5: student_id=93, full_name=Nguyễn Anh Châu 0085, submission_id=1230, attempt_number=1, score=7, max_score=10, submitted_at=2026-09-26T16:59:00Z
+Row 6: student_id=110, full_name=Vũ Ngọc Châu 0102, submission_id=1242, attempt_number=1, score=10, max_score=10, submitted_at=2026-09-26T16:59:00Z
+Row 7: student_id=153, full_name=Nguyễn Minh Giang 0145, submission_id=1261, attempt_number=1, score=4, max_score=10, submitted_at=2026-09-26T16:59:00Z
+Row 8: student_id=170, full_name=Vũ Anh Giang 0162, submission_id=1254, attempt_number=1, score=7, max_score=10, submitted_at=2026-09-26T16:59:00Z
+Row 9: student_id=183, full_name=Nguyễn Tuấn Giang 0175, submission_id=1250, attempt_number=1, score=6, max_score=10, submitted_at=2026-09-26T16:59:00Z
+Row 10: student_id=200, full_name=Vũ Thanh Hà 0192, submission_id=1204, attempt_number=1, score=9, max_score=10, submitted_at=2026-09-26T16:59:00Z
+Row 11: student_id=230, full_name=Vũ Minh Khánh 0222, submission_id=1220, attempt_number=1, score=4, max_score=10, submitted_at=2026-09-26T16:59:00Z
+Row 12: student_id=243, full_name=Nguyễn Hải Khánh 0235, submission_id=1243, attempt_number=1, score=10, max_score=10, submitted_at=2026-09-26T16:59:00Z
+Row 13: student_id=290, full_name=Vũ Ngọc Linh 0282, submission_id=1246, attempt_number=1, score=8, max_score=10, submitted_at=2026-09-26T16:59:00Z
+Row 14: student_id=303, full_name=Nguyễn Thanh Nam 0295, submission_id=1224, attempt_number=1, score=7, max_score=10, submitted_at=2026-09-26T16:59:00Z
+Row 15: student_id=320, full_name=Vũ Hải Nam 0312, submission_id=1212, attempt_number=1, score=10, max_score=10, submitted_at=2026-09-26T16:59:00Z
+Row 16: student_id=333, full_name=Nguyễn Minh Phúc 0325, submission_id=1222, attempt_number=1, score=9, max_score=10, submitted_at=2026-09-26T16:59:00Z
+Row 17: student_id=363, full_name=Nguyễn Tuấn Phúc 0355, submission_id=1256, attempt_number=1, score=4, max_score=10, submitted_at=2026-09-26T16:59:00Z
+Row 18: student_id=380, full_name=Vũ Thanh An 0372, submission_id=1218, attempt_number=1, score=7, max_score=10, submitted_at=2026-09-26T16:59:00Z
+Row 19: student_id=393, full_name=Nguyễn Ngọc An 0385, submission_id=1249, attempt_number=1, score=6, max_score=10, submitted_at=2026-09-26T16:59:00Z
+Row 20: student_id=410, full_name=Vũ Minh Bình 0402, submission_id=1244, attempt_number=1, score=9, max_score=10, submitted_at=2026-09-26T16:59:00Z
+Row 21: student_id=423, full_name=Nguyễn Hải Bình 0415, submission_id=1203, attempt_number=1, score=8, max_score=10, submitted_at=2026-09-26T16:59:00Z
+Row 22: student_id=440, full_name=Vũ Tuấn Bình 0432, submission_id=1255, attempt_number=1, score=4, max_score=10, submitted_at=2026-09-26T16:59:00Z
+Row 23: student_id=453, full_name=Nguyễn Anh Châu 0445, submission_id=1210, attempt_number=1, score=10, max_score=10, submitted_at=2026-09-26T16:59:00Z
+Row 24: student_id=470, full_name=Vũ Ngọc Châu 0462, submission_id=1245, attempt_number=1, score=6, max_score=10, submitted_at=2026-09-26T16:59:00Z
+Row 25: student_id=500, full_name=Vũ Hải Dũng 0492, submission_id=1238, attempt_number=1, score=8, max_score=10, submitted_at=2026-09-26T16:59:00Z
+Row 26: student_id=513, full_name=Nguyễn Minh Giang 0505, submission_id=1234, attempt_number=1, score=7, max_score=10, submitted_at=2026-09-26T16:59:00Z
+Row 27: student_id=530, full_name=Vũ Anh Giang 0522, submission_id=1233, attempt_number=1, score=10, max_score=10, submitted_at=2026-09-26T16:59:00Z
+Row 28: student_id=543, full_name=Nguyễn Tuấn Giang 0535, submission_id=1241, attempt_number=1, score=9, max_score=10, submitted_at=2026-09-26T16:59:00Z
+Row 29: student_id=573, full_name=Nguyễn Ngọc Hà 0565, submission_id=1231, attempt_number=1, score=4, max_score=10, submitted_at=2026-09-26T16:59:00Z
+Row 30: student_id=590, full_name=Vũ Minh Khánh 0582, submission_id=1214, attempt_number=1, score=7, max_score=10, submitted_at=2026-09-26T16:59:00Z
+Row 31: student_id=603, full_name=Nguyễn Hải Khánh 0595, submission_id=1209, attempt_number=1, score=6, max_score=10, submitted_at=2026-09-26T16:59:00Z
+Row 32: student_id=620, full_name=Vũ Tuấn Khánh 0612, submission_id=1205, attempt_number=1, score=9, max_score=10, submitted_at=2026-09-26T16:59:00Z
+Row 33: student_id=633, full_name=Nguyễn Anh Linh 0625, submission_id=1248, attempt_number=1, score=8, max_score=10, submitted_at=2026-09-26T16:59:00Z
+Row 34: student_id=650, full_name=Vũ Ngọc Linh 0642, submission_id=1262, attempt_number=1, score=4, max_score=10, submitted_at=2026-09-26T16:59:00Z
+Row 35: student_id=663, full_name=Nguyễn Thanh Nam 0655, submission_id=1236, attempt_number=1, score=10, max_score=10, submitted_at=2026-09-26T16:59:00Z
+Row 36: student_id=680, full_name=Vũ Hải Nam 0672, submission_id=1251, attempt_number=1, score=6, max_score=10, submitted_at=2026-09-26T16:59:00Z
+Row 37: student_id=723, full_name=Nguyễn Tuấn Phúc 0715, submission_id=1215, attempt_number=1, score=7, max_score=10, submitted_at=2026-09-26T16:59:00Z
+Row 38: student_id=740, full_name=Vũ Thanh An 0732, submission_id=1208, attempt_number=1, score=10, max_score=10, submitted_at=2026-09-26T16:59:00Z
+Row 39: student_id=753, full_name=Nguyễn Ngọc An 0745, submission_id=1259, attempt_number=1, score=9, max_score=10, submitted_at=2026-09-26T16:59:00Z
+Row 40: student_id=783, full_name=Nguyễn Hải Bình 0775, submission_id=1217, attempt_number=1, score=4, max_score=10, submitted_at=2026-09-26T16:59:00Z
+Row 41: student_id=800, full_name=Vũ Tuấn Bình 0792, submission_id=1227, attempt_number=1, score=7, max_score=10, submitted_at=2026-09-26T16:59:00Z
+Row 42: student_id=830, full_name=Vũ Ngọc Châu 0822, submission_id=1223, attempt_number=1, score=9, max_score=10, submitted_at=2026-09-26T16:59:00Z
+Row 43: student_id=843, full_name=Nguyễn Thanh Dũng 0835, submission_id=1232, attempt_number=1, score=8, max_score=10, submitted_at=2026-09-26T16:59:00Z
+Row 44: student_id=860, full_name=Vũ Hải Dũng 0852, submission_id=1257, attempt_number=1, score=4, max_score=10, submitted_at=2026-09-26T16:59:00Z
+Row 45: student_id=873, full_name=Nguyễn Minh Giang 0865, submission_id=1247, attempt_number=1, score=10, max_score=10, submitted_at=2026-09-26T16:59:00Z
+Row 46: student_id=890, full_name=Vũ Anh Giang 0882, submission_id=1202, attempt_number=1, score=6, max_score=10, submitted_at=2026-09-26T16:59:00Z
+Row 47: student_id=920, full_name=Vũ Thanh Hà 0912, submission_id=1226, attempt_number=1, score=8, max_score=10, submitted_at=2026-09-26T16:59:00Z
+Row 48: student_id=963, full_name=Nguyễn Hải Khánh 0955, submission_id=1211, attempt_number=1, score=9, max_score=10, submitted_at=2026-09-26T16:59:00Z
+Row 49: student_id=993, full_name=Nguyễn Anh Linh 0985, submission_id=1239, attempt_number=1, score=4, max_score=10, submitted_at=2026-09-26T16:59:00Z
+Row 50: student_id=1010, full_name=Vũ Ngọc Linh 1002, submission_id=1260, attempt_number=1, score=7, max_score=10, submitted_at=2026-09-26T16:59:00Z
+Row 51: student_id=1023, full_name=Nguyễn Thanh Nam 1015, submission_id=1229, attempt_number=1, score=6, max_score=10, submitted_at=2026-09-26T16:59:00Z
+Row 52: student_id=1040, full_name=Vũ Hải Nam 1032, submission_id=1206, attempt_number=1, score=9, max_score=10, submitted_at=2026-09-26T16:59:00Z
+Row 53: student_id=1053, full_name=Nguyễn Minh Phúc 1045, submission_id=1235, attempt_number=1, score=8, max_score=10, submitted_at=2026-09-26T16:59:00Z
+Row 54: student_id=1070, full_name=Vũ Anh Phúc 1062, submission_id=1219, attempt_number=1, score=4, max_score=10, submitted_at=2026-09-26T16:59:00Z
+Row 55: student_id=1083, full_name=Nguyễn Tuấn Phúc 1075, submission_id=1240, attempt_number=1, score=10, max_score=10, submitted_at=2026-09-26T16:59:00Z
+Row 56: student_id=1100, full_name=Vũ Thanh An 1092, submission_id=1228, attempt_number=1, score=6, max_score=10, submitted_at=2026-09-26T16:59:00Z
+Row 57: student_id=1130, full_name=Vũ Minh Bình 1122, submission_id=1237, attempt_number=1, score=8, max_score=10, submitted_at=2026-09-26T16:59:00Z
+Row 58: student_id=1143, full_name=Nguyễn Hải Bình 1135, submission_id=1213, attempt_number=1, score=7, max_score=10, submitted_at=2026-09-26T16:59:00Z
+Row 59: student_id=1160, full_name=Vũ Tuấn Bình 1152, submission_id=1221, attempt_number=1, score=10, max_score=10, submitted_at=2026-09-26T16:59:00Z
+Row 60: student_id=1173, full_name=Nguyễn Anh Châu 1165, submission_id=1258, attempt_number=1, score=9, max_score=10, submitted_at=2026-09-26T16:59:00Z
+Row 61: student_id=1203, full_name=Nguyễn Thanh Dũng 1195, submission_id=1253, attempt_number=1, score=4, max_score=10, submitted_at=2026-09-26T16:59:00Z
+
+Reports / SQL queries
+1 My active classes
+2 Active class members (Owner/Co-owner)
+3 Pending requests (Owner/Co-owner)
+4 Class activities (Owner/Co-owner)
+5 Activity recipients (Owner/Co-owner)
+6 Missing submissions (Owner/Co-owner)
+7 Late submissions (Owner/Co-owner)
+8 Submission counts (Owner/Co-owner)
+9 Average grade: latest GRADED per recipient (Owner)
+10 Latest graded attempts (Owner)
+11 Grade distribution (Owner)
+12 Class grade summary (Owner)
+13 My submitted attempts (Student)
+14 My latest graded results (Student)
+15 My assigned activities (Student)
+16 Class documents (Owner/active Student member)
+17 My created documents (Owner/Co-owner)
+18 Creators with 2+ documents in class (Owner/Co-owner)
+19 Activities with no recipients (Owner/Co-owner)
+20 Daily submission counts, Vietnam time (Owner/Co-owner)
+0 Back
+Report choice: Activity ID (not Class ID): 
+SQL query:
+WITH ranked AS (
+ SELECT s.*,row_number() OVER(PARTITION BY recipient_id ORDER BY attempt_number DESC,submission_id DESC) AS rn
+ FROM submissions s WHERE s.status='GRADED' AND s.score IS NOT NULL AND s.submitted_at IS NOT NULL
+)
+SELECT CASE WHEN s.score/a.max_score>=0.8 THEN '80-100%' WHEN s.score/a.max_score>=0.5 THEN '50-<80%' ELSE '<50%' END AS score_band,count(*) AS students
+FROM ranked s JOIN activity_recipients r USING(recipient_id) JOIN activities a USING(activity_id) JOIN classes c USING(class_id) JOIN users actor ON actor.user_id=? AND actor.status='ACTIVE'
+WHERE a.activity_id=? AND c.status='ACTIVE' AND (actor.system_role='TEACHER' AND c.owner_id=actor.user_id) AND a.status IN ('PUBLISHED','CLOSED') AND s.rn=1
+GROUP BY score_band ORDER BY score_band;
+Parameters (in ? order): [1209, 207]
+
+Results:
+Report: OK
+Row 1: score_band=<50%, students=12
+Row 2: score_band=50-<80%, students=19
+Row 3: score_band=80-100%, students=30
+
+Reports / SQL queries
+1 My active classes
+2 Active class members (Owner/Co-owner)
+3 Pending requests (Owner/Co-owner)
+4 Class activities (Owner/Co-owner)
+5 Activity recipients (Owner/Co-owner)
+6 Missing submissions (Owner/Co-owner)
+7 Late submissions (Owner/Co-owner)
+8 Submission counts (Owner/Co-owner)
+9 Average grade: latest GRADED per recipient (Owner)
+10 Latest graded attempts (Owner)
+11 Grade distribution (Owner)
+12 Class grade summary (Owner)
+13 My submitted attempts (Student)
+14 My latest graded results (Student)
+15 My assigned activities (Student)
+16 Class documents (Owner/active Student member)
+17 My created documents (Owner/Co-owner)
+18 Creators with 2+ documents in class (Owner/Co-owner)
+19 Activities with no recipients (Owner/Co-owner)
+20 Daily submission counts, Vietnam time (Owner/Co-owner)
+0 Back
+Report choice: Class ID: 
+SQL query:
+WITH ranked AS (
+ SELECT s.*,row_number() OVER(PARTITION BY recipient_id ORDER BY attempt_number DESC,submission_id DESC) AS rn
+ FROM submissions s WHERE s.status='GRADED' AND s.score IS NOT NULL AND s.submitted_at IS NOT NULL
+)
+SELECT a.activity_id,a.title,a.max_score,count(s.submission_id) AS graded_students,avg(s.score) AS average
+FROM activities a JOIN classes c USING(class_id) JOIN users actor ON actor.user_id=? AND actor.status='ACTIVE' LEFT JOIN activity_recipients r USING(activity_id)
+LEFT JOIN ranked s ON s.recipient_id=r.recipient_id AND s.rn=1
+WHERE c.class_id=? AND c.status='ACTIVE' AND (actor.system_role='TEACHER' AND c.owner_id=actor.user_id) AND a.status IN ('PUBLISHED','CLOSED')
+GROUP BY a.activity_id,a.title,a.max_score ORDER BY a.activity_id;
+Parameters (in ? order): [1209, 105]
+
+Results:
+Report: OK
+Row 1: activity_id=207, title=Assignment 1 - LC0025, max_score=10, graded_students=61, average=7.2786885245901639
+Row 2: activity_id=237, title=Assignment 2 - LC0025, max_score=10, graded_students=30, average=7.1333333333333333
+Row 3: activity_id=267, title=Quiz 3 - LC0025, max_score=10, graded_students=62, average=8
+Row 4: activity_id=297, title=Assignment 4 - LC0025, max_score=10, graded_students=34, average=7.3823529411764706
+Row 5: activity_id=327, title=Assignment 5 - LC0025, max_score=10, graded_students=64, average=7.453125
+Row 6: activity_id=357, title=Quiz 6 - LC0025, max_score=10, graded_students=63, average=8
+Row 7: activity_id=387, title=Assignment 7 - LC0025, max_score=10, graded_students=35, average=7.1714285714285714
+Row 8: activity_id=417, title=Assignment 8 - LC0025, max_score=10, graded_students=61, average=7.2131147540983607
+Row 9: activity_id=447, title=Quiz 9 - LC0025, max_score=10, graded_students=61, average=8
+
+Reports / SQL queries
+1 My active classes
+2 Active class members (Owner/Co-owner)
+3 Pending requests (Owner/Co-owner)
+4 Class activities (Owner/Co-owner)
+5 Activity recipients (Owner/Co-owner)
+6 Missing submissions (Owner/Co-owner)
+7 Late submissions (Owner/Co-owner)
+8 Submission counts (Owner/Co-owner)
+9 Average grade: latest GRADED per recipient (Owner)
+10 Latest graded attempts (Owner)
+11 Grade distribution (Owner)
+12 Class grade summary (Owner)
+13 My submitted attempts (Student)
+14 My latest graded results (Student)
+15 My assigned activities (Student)
+16 Class documents (Owner/active Student member)
+17 My created documents (Owner/Co-owner)
+18 Creators with 2+ documents in class (Owner/Co-owner)
+19 Activities with no recipients (Owner/Co-owner)
+20 Daily submission counts, Vietnam time (Owner/Co-owner)
+0 Back
+Report choice: Class ID: 
+SQL query:
+SELECT d.document_id,d.title,d.file_url,d.created_by,cd.shared_at
+FROM class_documents cd JOIN classes c USING(class_id) JOIN users actor ON actor.user_id=? AND actor.status='ACTIVE' JOIN documents d USING(document_id)
+WHERE c.class_id=? AND c.status='ACTIVE' AND ((actor.system_role='TEACHER' AND c.owner_id=actor.user_id) OR (actor.system_role='STUDENT' AND EXISTS(SELECT 1 FROM class_members scope_member WHERE scope_member.class_id=c.class_id AND scope_member.user_id=actor.user_id AND scope_member.status='ACTIVE'))) ORDER BY d.document_id;
+Parameters (in ? order): [1209, 105]
+
+Results:
+Report: OK
+Row 1: document_id=902, title=Học liệu 1 - GV 1, file_url=demo://assessment/teacher-1/resource-1.pdf, created_by=1209, shared_at=2026-09-03T02:00:00Z
+Row 2: document_id=914, title=Học liệu 2 - GV 1, file_url=demo://assessment/teacher-1/resource-2.pdf, created_by=1209, shared_at=2026-09-04T02:00:00Z
+Row 3: document_id=926, title=Học liệu 3 - GV 1, file_url=demo://assessment/teacher-1/resource-3.pdf, created_by=1209, shared_at=2026-09-05T02:00:00Z
+Row 4: document_id=938, title=Học liệu 4 - GV 1, file_url=demo://assessment/teacher-1/resource-4.pdf, created_by=1209, shared_at=2026-09-06T02:00:00Z
+
+Reports / SQL queries
+1 My active classes
+2 Active class members (Owner/Co-owner)
+3 Pending requests (Owner/Co-owner)
+4 Class activities (Owner/Co-owner)
+5 Activity recipients (Owner/Co-owner)
+6 Missing submissions (Owner/Co-owner)
+7 Late submissions (Owner/Co-owner)
+8 Submission counts (Owner/Co-owner)
+9 Average grade: latest GRADED per recipient (Owner)
+10 Latest graded attempts (Owner)
+11 Grade distribution (Owner)
+12 Class grade summary (Owner)
+13 My submitted attempts (Student)
+14 My latest graded results (Student)
+15 My assigned activities (Student)
+16 Class documents (Owner/active Student member)
+17 My created documents (Owner/Co-owner)
+18 Creators with 2+ documents in class (Owner/Co-owner)
+19 Activities with no recipients (Owner/Co-owner)
+20 Daily submission counts, Vietnam time (Owner/Co-owner)
+0 Back
+Report choice: 
+SQL query:
+SELECT d.document_id,d.title,d.file_url,d.created_at
+FROM documents d JOIN users actor ON actor.user_id=? AND actor.status='ACTIVE' WHERE d.created_by=actor.user_id
+AND EXISTS(SELECT 1 FROM classes c WHERE c.status='ACTIVE' AND ((actor.system_role='TEACHER' AND c.owner_id=actor.user_id) OR (actor.system_role='STUDENT' AND EXISTS(SELECT 1 FROM class_members scope_member WHERE scope_member.class_id=c.class_id AND scope_member.user_id=actor.user_id AND scope_member.status='ACTIVE' AND scope_member.class_role='CO_OWNER')))) ORDER BY d.document_id;
+Parameters (in ? order): [1209]
+
+Results:
+Report: OK
+Row 1: document_id=902, title=Học liệu 1 - GV 1, file_url=demo://assessment/teacher-1/resource-1.pdf, created_at=2026-09-02T02:00:00Z
+Row 2: document_id=914, title=Học liệu 2 - GV 1, file_url=demo://assessment/teacher-1/resource-2.pdf, created_at=2026-09-03T02:00:00Z
+Row 3: document_id=926, title=Học liệu 3 - GV 1, file_url=demo://assessment/teacher-1/resource-3.pdf, created_at=2026-09-04T02:00:00Z
+Row 4: document_id=938, title=Học liệu 4 - GV 1, file_url=demo://assessment/teacher-1/resource-4.pdf, created_at=2026-09-05T02:00:00Z
+
+Reports / SQL queries
+1 My active classes
+2 Active class members (Owner/Co-owner)
+3 Pending requests (Owner/Co-owner)
+4 Class activities (Owner/Co-owner)
+5 Activity recipients (Owner/Co-owner)
+6 Missing submissions (Owner/Co-owner)
+7 Late submissions (Owner/Co-owner)
+8 Submission counts (Owner/Co-owner)
+9 Average grade: latest GRADED per recipient (Owner)
+10 Latest graded attempts (Owner)
+11 Grade distribution (Owner)
+12 Class grade summary (Owner)
+13 My submitted attempts (Student)
+14 My latest graded results (Student)
+15 My assigned activities (Student)
+16 Class documents (Owner/active Student member)
+17 My created documents (Owner/Co-owner)
+18 Creators with 2+ documents in class (Owner/Co-owner)
+19 Activities with no recipients (Owner/Co-owner)
+20 Daily submission counts, Vietnam time (Owner/Co-owner)
+0 Back
+Report choice: Class ID: 
+SQL query:
+SELECT creator.user_id,creator.full_name,count(*) AS shared_documents
+FROM class_documents cd JOIN classes c USING(class_id) JOIN users actor ON actor.user_id=? AND actor.status='ACTIVE' JOIN documents d USING(document_id) JOIN users creator ON creator.user_id=d.created_by
+WHERE c.class_id=? AND c.status='ACTIVE' AND ((actor.system_role='TEACHER' AND c.owner_id=actor.user_id) OR (actor.system_role='STUDENT' AND EXISTS(SELECT 1 FROM class_members scope_member WHERE scope_member.class_id=c.class_id AND scope_member.user_id=actor.user_id AND scope_member.status='ACTIVE' AND scope_member.class_role='CO_OWNER')))
+GROUP BY creator.user_id,creator.full_name HAVING count(*)>=2 ORDER BY shared_documents DESC,creator.user_id;
+Parameters (in ? order): [1209, 105]
+
+Results:
+Report: OK
+Row 1: user_id=1209, full_name=Giảng viên An, shared_documents=4
+
+Reports / SQL queries
+1 My active classes
+2 Active class members (Owner/Co-owner)
+3 Pending requests (Owner/Co-owner)
+4 Class activities (Owner/Co-owner)
+5 Activity recipients (Owner/Co-owner)
+6 Missing submissions (Owner/Co-owner)
+7 Late submissions (Owner/Co-owner)
+8 Submission counts (Owner/Co-owner)
+9 Average grade: latest GRADED per recipient (Owner)
+10 Latest graded attempts (Owner)
+11 Grade distribution (Owner)
+12 Class grade summary (Owner)
+13 My submitted attempts (Student)
+14 My latest graded results (Student)
+15 My assigned activities (Student)
+16 Class documents (Owner/active Student member)
+17 My created documents (Owner/Co-owner)
+18 Creators with 2+ documents in class (Owner/Co-owner)
+19 Activities with no recipients (Owner/Co-owner)
+20 Daily submission counts, Vietnam time (Owner/Co-owner)
+0 Back
+Report choice: Class ID: 
+SQL query:
+SELECT a.activity_id,a.title,a.type,a.status
+FROM activities a JOIN classes c USING(class_id) JOIN users actor ON actor.user_id=? AND actor.status='ACTIVE'
+WHERE c.class_id=? AND c.status='ACTIVE' AND ((actor.system_role='TEACHER' AND c.owner_id=actor.user_id) OR (actor.system_role='STUDENT' AND EXISTS(SELECT 1 FROM class_members scope_member WHERE scope_member.class_id=c.class_id AND scope_member.user_id=actor.user_id AND scope_member.status='ACTIVE' AND scope_member.class_role='CO_OWNER'))) AND (actor.system_role='TEACHER' OR a.status IN ('PUBLISHED','CLOSED'))
+AND NOT EXISTS(SELECT 1 FROM activity_recipients r WHERE r.activity_id=a.activity_id) ORDER BY a.activity_id;
+Parameters (in ? order): [1209, 105]
+
+Results:
+Report: OK
+Row 1: activity_id=477, title=Assignment 10 - LC0025, type=ASSIGNMENT, status=DRAFT
+
+Reports / SQL queries
+1 My active classes
+2 Active class members (Owner/Co-owner)
+3 Pending requests (Owner/Co-owner)
+4 Class activities (Owner/Co-owner)
+5 Activity recipients (Owner/Co-owner)
+6 Missing submissions (Owner/Co-owner)
+7 Late submissions (Owner/Co-owner)
+8 Submission counts (Owner/Co-owner)
+9 Average grade: latest GRADED per recipient (Owner)
+10 Latest graded attempts (Owner)
+11 Grade distribution (Owner)
+12 Class grade summary (Owner)
+13 My submitted attempts (Student)
+14 My latest graded results (Student)
+15 My assigned activities (Student)
+16 Class documents (Owner/active Student member)
+17 My created documents (Owner/Co-owner)
+18 Creators with 2+ documents in class (Owner/Co-owner)
+19 Activities with no recipients (Owner/Co-owner)
+20 Daily submission counts, Vietnam time (Owner/Co-owner)
+0 Back
+Report choice: Class ID: 
+SQL query:
+SELECT CAST(s.submitted_at AT TIME ZONE 'Asia/Ho_Chi_Minh' AS date) AS submitted_day,s.status,count(*) AS attempts
+FROM submissions s JOIN activity_recipients r USING(recipient_id) JOIN activities a USING(activity_id) JOIN classes c USING(class_id) JOIN users actor ON actor.user_id=? AND actor.status='ACTIVE'
+WHERE c.class_id=? AND c.status='ACTIVE' AND ((actor.system_role='TEACHER' AND c.owner_id=actor.user_id) OR (actor.system_role='STUDENT' AND EXISTS(SELECT 1 FROM class_members scope_member WHERE scope_member.class_id=c.class_id AND scope_member.user_id=actor.user_id AND scope_member.status='ACTIVE' AND scope_member.class_role='CO_OWNER'))) AND a.status IN ('PUBLISHED','CLOSED') AND s.status IN ('SUBMITTED','GRADED') AND s.submitted_at IS NOT NULL
+GROUP BY submitted_day,s.status ORDER BY submitted_day,s.status;
+Parameters (in ? order): [1209, 105]
+
+Results:
+Report: OK
+Row 1: submitted_day=2026-09-26, status=GRADED, attempts=61
+Row 2: submitted_day=2026-10-03, status=GRADED, attempts=30
+Row 3: submitted_day=2026-10-03, status=SUBMITTED, attempts=31
+Row 4: submitted_day=2026-10-10, status=GRADED, attempts=62
+Row 5: submitted_day=2026-10-17, status=GRADED, attempts=32
+Row 6: submitted_day=2026-10-17, status=SUBMITTED, attempts=31
+Row 7: submitted_day=2026-10-18, status=GRADED, attempts=3
+Row 8: submitted_day=2026-10-24, status=GRADED, attempts=32
+Row 9: submitted_day=2026-10-25, status=GRADED, attempts=3
+Row 10: submitted_day=2026-10-26, status=GRADED, attempts=35
+Row 11: submitted_day=2026-10-31, status=GRADED, attempts=31
+Row 12: submitted_day=2026-11-01, status=GRADED, attempts=3
+Row 13: submitted_day=2026-11-02, status=GRADED, attempts=36
+Row 14: submitted_day=2026-11-07, status=GRADED, attempts=32
+Row 15: submitted_day=2026-11-07, status=SUBMITTED, attempts=32
+Row 16: submitted_day=2026-11-08, status=GRADED, attempts=6
+Row 17: submitted_day=2026-11-14, status=GRADED, attempts=61
+Row 18: submitted_day=2026-11-15, status=GRADED, attempts=3
+Row 19: submitted_day=2026-11-15, status=SUBMITTED, attempts=3
+Row 20: submitted_day=2026-11-21, status=GRADED, attempts=61
+Row 21: submitted_day=2026-11-22, status=GRADED, attempts=4
+
+Reports / SQL queries
+1 My active classes
+2 Active class members (Owner/Co-owner)
+3 Pending requests (Owner/Co-owner)
+4 Class activities (Owner/Co-owner)
+5 Activity recipients (Owner/Co-owner)
+6 Missing submissions (Owner/Co-owner)
+7 Late submissions (Owner/Co-owner)
+8 Submission counts (Owner/Co-owner)
+9 Average grade: latest GRADED per recipient (Owner)
+10 Latest graded attempts (Owner)
+11 Grade distribution (Owner)
+12 Class grade summary (Owner)
+13 My submitted attempts (Student)
+14 My latest graded results (Student)
+15 My assigned activities (Student)
+16 Class documents (Owner/active Student member)
+17 My created documents (Owner/Co-owner)
+18 Creators with 2+ documents in class (Owner/Co-owner)
+19 Activities with no recipients (Owner/Co-owner)
+20 Daily submission counts, Vietnam time (Owner/Co-owner)
+0 Back
+Report choice: 
+Main menu
+1 Login
+2 Current session
+3 Logout
+4 Check permission (read-only)
+6 My classes / create / select
+7 Assignments (Owner)
+8 Assignment submissions (Student)
+9 Assignment grading (Owner)
+10 Results / submission status
+11 Quizzes / questions
+12 Class documents
+13 Reports / SQL queries
+14 PostgreSQL permissions demo (Admin)
+0 Exit
+Choice: Goodbye
+
+
+=== student0001@assessment.test.local; menu inputs: [13, 13, 14, 15, 0, 0] ===
+LearnClass console
+
+Main menu
+1 Login
+2 Current session
+3 Logout
+4 Check permission (read-only)
+6 My classes / create / select
+7 Assignments (Owner)
+8 Assignment submissions (Student)
+9 Assignment grading (Owner)
+10 Results / submission status
+11 Quizzes / questions
+12 Class documents
+13 Reports / SQL queries
+14 PostgreSQL permissions demo (Admin)
+0 Exit
+Choice: Email: Password: Login OK: userId=9, role=STUDENT
+
+Main menu
+1 Login
+2 Current session
+3 Logout
+4 Check permission (read-only)
+6 My classes / create / select
+7 Assignments (Owner)
+8 Assignment submissions (Student)
+9 Assignment grading (Owner)
+10 Results / submission status
+11 Quizzes / questions
+12 Class documents
+13 Reports / SQL queries
+14 PostgreSQL permissions demo (Admin)
+0 Exit
+Choice: 
+Reports / SQL queries
+1 My active classes
+2 Active class members (Owner/Co-owner)
+3 Pending requests (Owner/Co-owner)
+4 Class activities (Owner/Co-owner)
+5 Activity recipients (Owner/Co-owner)
+6 Missing submissions (Owner/Co-owner)
+7 Late submissions (Owner/Co-owner)
+8 Submission counts (Owner/Co-owner)
+9 Average grade: latest GRADED per recipient (Owner)
+10 Latest graded attempts (Owner)
+11 Grade distribution (Owner)
+12 Class grade summary (Owner)
+13 My submitted attempts (Student)
+14 My latest graded results (Student)
+15 My assigned activities (Student)
+16 Class documents (Owner/active Student member)
+17 My created documents (Owner/Co-owner)
+18 Creators with 2+ documents in class (Owner/Co-owner)
+19 Activities with no recipients (Owner/Co-owner)
+20 Daily submission counts, Vietnam time (Owner/Co-owner)
+0 Back
+Report choice: 
+SQL query:
+SELECT a.activity_id,a.title,s.submission_id,s.attempt_number,s.status,s.score,s.feedback,s.submitted_at
+FROM submissions s JOIN activity_recipients r USING(recipient_id) JOIN activities a USING(activity_id) JOIN classes c USING(class_id) JOIN users actor ON actor.user_id=? AND actor.status='ACTIVE'
+WHERE actor.system_role='STUDENT' AND r.student_id=actor.user_id AND c.status='ACTIVE' AND (actor.system_role='STUDENT' AND EXISTS(SELECT 1 FROM class_members scope_member WHERE scope_member.class_id=c.class_id AND scope_member.user_id=actor.user_id AND scope_member.status='ACTIVE')) AND a.status IN ('PUBLISHED','CLOSED') AND s.status IN ('SUBMITTED','GRADED') AND s.submitted_at IS NOT NULL ORDER BY a.activity_id,s.attempt_number;
+Parameters (in ? order): [9]
+
+Results:
+Report: OK
+Row 1: activity_id=209, title=Assignment 1 - LC0001, submission_id=2322, attempt_number=1, status=GRADED, score=7, feedback=Đã chấm bài thực hành, submitted_at=2026-09-26T16:59:00Z
+Row 2: activity_id=211, title=Assignment 1 - LC0014, submission_id=3427, attempt_number=1, status=GRADED, score=7, feedback=Đã chấm bài thực hành, submitted_at=2026-09-26T16:59:00Z
+Row 3: activity_id=239, title=Assignment 2 - LC0001, submission_id=2259, attempt_number=1, status=GRADED, score=8, feedback=Đã chấm bài thực hành, submitted_at=2026-10-03T16:59:00Z
+Row 4: activity_id=241, title=Assignment 2 - LC0014, submission_id=3366, attempt_number=1, status=GRADED, score=8, feedback=Đã chấm bài thực hành, submitted_at=2026-10-03T16:59:00Z
+Row 5: activity_id=269, title=Quiz 3 - LC0001, submission_id=2196, attempt_number=1, status=GRADED, score=8, feedback=Tự chấm Quiz, submitted_at=2026-10-10T16:59:00Z
+Row 6: activity_id=271, title=Quiz 3 - LC0014, submission_id=3303, attempt_number=1, status=GRADED, score=8, feedback=Tự chấm Quiz, submitted_at=2026-10-10T16:59:00Z
+Row 7: activity_id=299, title=Assignment 4 - LC0001, submission_id=2133, attempt_number=1, status=GRADED, score=10, feedback=Đã chấm bài thực hành, submitted_at=2026-10-17T16:59:00Z
+Row 8: activity_id=301, title=Assignment 4 - LC0014, submission_id=3243, attempt_number=1, status=GRADED, score=10, feedback=Đã chấm bài thực hành, submitted_at=2026-10-17T16:59:00Z
+Row 9: activity_id=329, title=Assignment 5 - LC0001, submission_id=2070, attempt_number=1, status=GRADED, score=4, feedback=Đã chấm bài thực hành, submitted_at=2026-10-26T04:59:00Z
+Row 10: activity_id=331, title=Assignment 5 - LC0014, submission_id=3181, attempt_number=1, status=GRADED, score=4, feedback=Đã chấm bài thực hành, submitted_at=2026-10-26T04:59:00Z
+Row 11: activity_id=389, title=Assignment 7 - LC0001, submission_id=1948, attempt_number=1, status=GRADED, score=6, feedback=Đã chấm bài thực hành, submitted_at=2026-11-07T16:59:00Z
+Row 12: activity_id=391, title=Assignment 7 - LC0014, submission_id=3060, attempt_number=1, status=GRADED, score=6, feedback=Đã chấm bài thực hành, submitted_at=2026-11-07T16:59:00Z
+Row 13: activity_id=419, title=Assignment 8 - LC0001, submission_id=1884, attempt_number=1, status=SUBMITTED, score=(none), feedback=(none), submitted_at=2026-11-14T16:59:00Z
+Row 14: activity_id=421, title=Assignment 8 - LC0014, submission_id=2995, attempt_number=1, status=SUBMITTED, score=(none), feedback=(none), submitted_at=2026-11-14T16:59:00Z
+Row 15: activity_id=449, title=Quiz 9 - LC0001, submission_id=1821, attempt_number=1, status=GRADED, score=8, feedback=Tự chấm Quiz, submitted_at=2026-11-21T16:59:00Z
+Row 16: activity_id=451, title=Quiz 9 - LC0014, submission_id=2934, attempt_number=1, status=GRADED, score=8, feedback=Tự chấm Quiz, submitted_at=2026-11-21T16:59:00Z
+
+Reports / SQL queries
+1 My active classes
+2 Active class members (Owner/Co-owner)
+3 Pending requests (Owner/Co-owner)
+4 Class activities (Owner/Co-owner)
+5 Activity recipients (Owner/Co-owner)
+6 Missing submissions (Owner/Co-owner)
+7 Late submissions (Owner/Co-owner)
+8 Submission counts (Owner/Co-owner)
+9 Average grade: latest GRADED per recipient (Owner)
+10 Latest graded attempts (Owner)
+11 Grade distribution (Owner)
+12 Class grade summary (Owner)
+13 My submitted attempts (Student)
+14 My latest graded results (Student)
+15 My assigned activities (Student)
+16 Class documents (Owner/active Student member)
+17 My created documents (Owner/Co-owner)
+18 Creators with 2+ documents in class (Owner/Co-owner)
+19 Activities with no recipients (Owner/Co-owner)
+20 Daily submission counts, Vietnam time (Owner/Co-owner)
+0 Back
+Report choice: 
+SQL query:
+WITH ranked AS (
+ SELECT s.*,row_number() OVER(PARTITION BY recipient_id ORDER BY attempt_number DESC,submission_id DESC) AS rn
+ FROM submissions s WHERE s.status='GRADED' AND s.score IS NOT NULL AND s.submitted_at IS NOT NULL
+)
+SELECT a.activity_id,a.title,s.submission_id,s.attempt_number,s.score,a.max_score
+FROM ranked s JOIN activity_recipients r USING(recipient_id) JOIN activities a USING(activity_id) JOIN classes c USING(class_id) JOIN users actor ON actor.user_id=? AND actor.status='ACTIVE'
+WHERE actor.system_role='STUDENT' AND r.student_id=actor.user_id AND c.status='ACTIVE' AND (actor.system_role='STUDENT' AND EXISTS(SELECT 1 FROM class_members scope_member WHERE scope_member.class_id=c.class_id AND scope_member.user_id=actor.user_id AND scope_member.status='ACTIVE')) AND a.status IN ('PUBLISHED','CLOSED') AND s.rn=1 ORDER BY a.activity_id;
+Parameters (in ? order): [9]
+
+Results:
+Report: OK
+Row 1: activity_id=209, title=Assignment 1 - LC0001, submission_id=2322, attempt_number=1, score=7, max_score=10
+Row 2: activity_id=211, title=Assignment 1 - LC0014, submission_id=3427, attempt_number=1, score=7, max_score=10
+Row 3: activity_id=239, title=Assignment 2 - LC0001, submission_id=2259, attempt_number=1, score=8, max_score=10
+Row 4: activity_id=241, title=Assignment 2 - LC0014, submission_id=3366, attempt_number=1, score=8, max_score=10
+Row 5: activity_id=269, title=Quiz 3 - LC0001, submission_id=2196, attempt_number=1, score=8, max_score=10
+Row 6: activity_id=271, title=Quiz 3 - LC0014, submission_id=3303, attempt_number=1, score=8, max_score=10
+Row 7: activity_id=299, title=Assignment 4 - LC0001, submission_id=2133, attempt_number=1, score=10, max_score=10
+Row 8: activity_id=301, title=Assignment 4 - LC0014, submission_id=3243, attempt_number=1, score=10, max_score=10
+Row 9: activity_id=329, title=Assignment 5 - LC0001, submission_id=2070, attempt_number=1, score=4, max_score=10
+Row 10: activity_id=331, title=Assignment 5 - LC0014, submission_id=3181, attempt_number=1, score=4, max_score=10
+Row 11: activity_id=389, title=Assignment 7 - LC0001, submission_id=1948, attempt_number=1, score=6, max_score=10
+Row 12: activity_id=391, title=Assignment 7 - LC0014, submission_id=3060, attempt_number=1, score=6, max_score=10
+Row 13: activity_id=449, title=Quiz 9 - LC0001, submission_id=1821, attempt_number=1, score=8, max_score=10
+Row 14: activity_id=451, title=Quiz 9 - LC0014, submission_id=2934, attempt_number=1, score=8, max_score=10
+
+Reports / SQL queries
+1 My active classes
+2 Active class members (Owner/Co-owner)
+3 Pending requests (Owner/Co-owner)
+4 Class activities (Owner/Co-owner)
+5 Activity recipients (Owner/Co-owner)
+6 Missing submissions (Owner/Co-owner)
+7 Late submissions (Owner/Co-owner)
+8 Submission counts (Owner/Co-owner)
+9 Average grade: latest GRADED per recipient (Owner)
+10 Latest graded attempts (Owner)
+11 Grade distribution (Owner)
+12 Class grade summary (Owner)
+13 My submitted attempts (Student)
+14 My latest graded results (Student)
+15 My assigned activities (Student)
+16 Class documents (Owner/active Student member)
+17 My created documents (Owner/Co-owner)
+18 Creators with 2+ documents in class (Owner/Co-owner)
+19 Activities with no recipients (Owner/Co-owner)
+20 Daily submission counts, Vietnam time (Owner/Co-owner)
+0 Back
+Report choice: 
+SQL query:
+SELECT r.recipient_id,a.activity_id,a.class_id,a.title,a.type,a.status,a.deadline,
+ (SELECT count(*) FROM submissions s WHERE s.recipient_id=r.recipient_id AND s.status IN ('SUBMITTED','GRADED') AND s.submitted_at IS NOT NULL) AS submitted_attempts
+FROM activity_recipients r JOIN activities a USING(activity_id) JOIN classes c USING(class_id) JOIN users actor ON actor.user_id=? AND actor.status='ACTIVE'
+WHERE actor.system_role='STUDENT' AND r.student_id=actor.user_id AND c.status='ACTIVE' AND (actor.system_role='STUDENT' AND EXISTS(SELECT 1 FROM class_members scope_member WHERE scope_member.class_id=c.class_id AND scope_member.user_id=actor.user_id AND scope_member.status='ACTIVE')) AND a.status IN ('PUBLISHED','CLOSED') ORDER BY a.activity_id;
+Parameters (in ? order): [9]
+
+Results:
+Report: OK
+Row 1: recipient_id=2497, activity_id=209, class_id=107, title=Assignment 1 - LC0001, type=ASSIGNMENT, status=CLOSED, deadline=2026-09-27T16:59:00Z, submitted_attempts=1
+Row 2: recipient_id=3787, activity_id=211, class_id=109, title=Assignment 1 - LC0014, type=ASSIGNMENT, status=CLOSED, deadline=2026-09-27T16:59:00Z, submitted_attempts=1
+Row 3: recipient_id=2424, activity_id=239, class_id=107, title=Assignment 2 - LC0001, type=ASSIGNMENT, status=CLOSED, deadline=2026-10-04T16:59:00Z, submitted_attempts=1
+Row 4: recipient_id=3715, activity_id=241, class_id=109, title=Assignment 2 - LC0014, type=ASSIGNMENT, status=CLOSED, deadline=2026-10-04T16:59:00Z, submitted_attempts=1
+Row 5: recipient_id=2351, activity_id=269, class_id=107, title=Quiz 3 - LC0001, type=QUIZ, status=CLOSED, deadline=2026-10-11T16:59:00Z, submitted_attempts=1
+Row 6: recipient_id=3643, activity_id=271, class_id=109, title=Quiz 3 - LC0014, type=QUIZ, status=CLOSED, deadline=2026-10-11T16:59:00Z, submitted_attempts=1
+Row 7: recipient_id=2278, activity_id=299, class_id=107, title=Assignment 4 - LC0001, type=ASSIGNMENT, status=PUBLISHED, deadline=2026-10-18T16:59:00Z, submitted_attempts=1
+Row 8: recipient_id=3571, activity_id=301, class_id=109, title=Assignment 4 - LC0014, type=ASSIGNMENT, status=PUBLISHED, deadline=2026-10-18T16:59:00Z, submitted_attempts=1
+Row 9: recipient_id=2205, activity_id=329, class_id=107, title=Assignment 5 - LC0001, type=ASSIGNMENT, status=PUBLISHED, deadline=2026-10-25T16:59:00Z, submitted_attempts=1
+Row 10: recipient_id=3499, activity_id=331, class_id=109, title=Assignment 5 - LC0014, type=ASSIGNMENT, status=PUBLISHED, deadline=2026-10-25T16:59:00Z, submitted_attempts=1
+Row 11: recipient_id=2132, activity_id=359, class_id=107, title=Quiz 6 - LC0001, type=QUIZ, status=PUBLISHED, deadline=2026-11-01T16:59:00Z, submitted_attempts=0
+Row 12: recipient_id=3427, activity_id=361, class_id=109, title=Quiz 6 - LC0014, type=QUIZ, status=PUBLISHED, deadline=2026-11-01T16:59:00Z, submitted_attempts=0
+Row 13: recipient_id=2059, activity_id=389, class_id=107, title=Assignment 7 - LC0001, type=ASSIGNMENT, status=PUBLISHED, deadline=2026-11-08T16:59:00Z, submitted_attempts=1
+Row 14: recipient_id=3355, activity_id=391, class_id=109, title=Assignment 7 - LC0014, type=ASSIGNMENT, status=PUBLISHED, deadline=2026-11-08T16:59:00Z, submitted_attempts=1
+Row 15: recipient_id=1986, activity_id=419, class_id=107, title=Assignment 8 - LC0001, type=ASSIGNMENT, status=PUBLISHED, deadline=2026-11-15T16:59:00Z, submitted_attempts=1
+Row 16: recipient_id=3283, activity_id=421, class_id=109, title=Assignment 8 - LC0014, type=ASSIGNMENT, status=PUBLISHED, deadline=2026-11-15T16:59:00Z, submitted_attempts=1
+Row 17: recipient_id=1913, activity_id=449, class_id=107, title=Quiz 9 - LC0001, type=QUIZ, status=PUBLISHED, deadline=2026-11-22T16:59:00Z, submitted_attempts=1
+Row 18: recipient_id=3211, activity_id=451, class_id=109, title=Quiz 9 - LC0014, type=QUIZ, status=PUBLISHED, deadline=2026-11-22T16:59:00Z, submitted_attempts=1
+
+Reports / SQL queries
+1 My active classes
+2 Active class members (Owner/Co-owner)
+3 Pending requests (Owner/Co-owner)
+4 Class activities (Owner/Co-owner)
+5 Activity recipients (Owner/Co-owner)
+6 Missing submissions (Owner/Co-owner)
+7 Late submissions (Owner/Co-owner)
+8 Submission counts (Owner/Co-owner)
+9 Average grade: latest GRADED per recipient (Owner)
+10 Latest graded attempts (Owner)
+11 Grade distribution (Owner)
+12 Class grade summary (Owner)
+13 My submitted attempts (Student)
+14 My latest graded results (Student)
+15 My assigned activities (Student)
+16 Class documents (Owner/active Student member)
+17 My created documents (Owner/Co-owner)
+18 Creators with 2+ documents in class (Owner/Co-owner)
+19 Activities with no recipients (Owner/Co-owner)
+20 Daily submission counts, Vietnam time (Owner/Co-owner)
+0 Back
+Report choice: 
+Main menu
+1 Login
+2 Current session
+3 Logout
+4 Check permission (read-only)
+6 My classes / create / select
+7 Assignments (Owner)
+8 Assignment submissions (Student)
+9 Assignment grading (Owner)
+10 Results / submission status
+11 Quizzes / questions
+12 Class documents
+13 Reports / SQL queries
+14 PostgreSQL permissions demo (Admin)
+0 Exit
+Choice: Goodbye
+
+
+=== teacher01@assessment.test.local; menu inputs: [13, 'abc', 99, 0, 0] ===
+LearnClass console
+
+Main menu
+1 Login
+2 Current session
+3 Logout
+4 Check permission (read-only)
+6 My classes / create / select
+7 Assignments (Owner)
+8 Assignment submissions (Student)
+9 Assignment grading (Owner)
+10 Results / submission status
+11 Quizzes / questions
+12 Class documents
+13 Reports / SQL queries
+14 PostgreSQL permissions demo (Admin)
+0 Exit
+Choice: Email: Password: Login OK: userId=1209, role=TEACHER
+
+Main menu
+1 Login
+2 Current session
+3 Logout
+4 Check permission (read-only)
+6 My classes / create / select
+7 Assignments (Owner)
+8 Assignment submissions (Student)
+9 Assignment grading (Owner)
+10 Results / submission status
+11 Quizzes / questions
+12 Class documents
+13 Reports / SQL queries
+14 PostgreSQL permissions demo (Admin)
+0 Exit
+Choice: 
+Reports / SQL queries
+1 My active classes
+2 Active class members (Owner/Co-owner)
+3 Pending requests (Owner/Co-owner)
+4 Class activities (Owner/Co-owner)
+5 Activity recipients (Owner/Co-owner)
+6 Missing submissions (Owner/Co-owner)
+7 Late submissions (Owner/Co-owner)
+8 Submission counts (Owner/Co-owner)
+9 Average grade: latest GRADED per recipient (Owner)
+10 Latest graded attempts (Owner)
+11 Grade distribution (Owner)
+12 Class grade summary (Owner)
+13 My submitted attempts (Student)
+14 My latest graded results (Student)
+15 My assigned activities (Student)
+16 Class documents (Owner/active Student member)
+17 My created documents (Owner/Co-owner)
+18 Creators with 2+ documents in class (Owner/Co-owner)
+19 Activities with no recipients (Owner/Co-owner)
+20 Daily submission counts, Vietnam time (Owner/Co-owner)
+0 Back
+Report choice: Invalid report choice
+
+Reports / SQL queries
+1 My active classes
+2 Active class members (Owner/Co-owner)
+3 Pending requests (Owner/Co-owner)
+4 Class activities (Owner/Co-owner)
+5 Activity recipients (Owner/Co-owner)
+6 Missing submissions (Owner/Co-owner)
+7 Late submissions (Owner/Co-owner)
+8 Submission counts (Owner/Co-owner)
+9 Average grade: latest GRADED per recipient (Owner)
+10 Latest graded attempts (Owner)
+11 Grade distribution (Owner)
+12 Class grade summary (Owner)
+13 My submitted attempts (Student)
+14 My latest graded results (Student)
+15 My assigned activities (Student)
+16 Class documents (Owner/active Student member)
+17 My created documents (Owner/Co-owner)
+18 Creators with 2+ documents in class (Owner/Co-owner)
+19 Activities with no recipients (Owner/Co-owner)
+20 Daily submission counts, Vietnam time (Owner/Co-owner)
+0 Back
+Report choice: Invalid report choice
+
+Reports / SQL queries
+1 My active classes
+2 Active class members (Owner/Co-owner)
+3 Pending requests (Owner/Co-owner)
+4 Class activities (Owner/Co-owner)
+5 Activity recipients (Owner/Co-owner)
+6 Missing submissions (Owner/Co-owner)
+7 Late submissions (Owner/Co-owner)
+8 Submission counts (Owner/Co-owner)
+9 Average grade: latest GRADED per recipient (Owner)
+10 Latest graded attempts (Owner)
+11 Grade distribution (Owner)
+12 Class grade summary (Owner)
+13 My submitted attempts (Student)
+14 My latest graded results (Student)
+15 My assigned activities (Student)
+16 Class documents (Owner/active Student member)
+17 My created documents (Owner/Co-owner)
+18 Creators with 2+ documents in class (Owner/Co-owner)
+19 Activities with no recipients (Owner/Co-owner)
+20 Daily submission counts, Vietnam time (Owner/Co-owner)
+0 Back
+Report choice: 
+Main menu
+1 Login
+2 Current session
+3 Logout
+4 Check permission (read-only)
+6 My classes / create / select
+7 Assignments (Owner)
+8 Assignment submissions (Student)
+9 Assignment grading (Owner)
+10 Results / submission status
+11 Quizzes / questions
+12 Class documents
+13 Reports / SQL queries
+14 PostgreSQL permissions demo (Admin)
+0 Exit
+Choice: Goodbye
+
+
+=== teacher01@assessment.test.local; menu inputs: [13, 4, 'abc', 4, '9223372036854775808', 4, 0, 4, -1, 0, 0] ===
+LearnClass console
+
+Main menu
+1 Login
+2 Current session
+3 Logout
+4 Check permission (read-only)
+6 My classes / create / select
+7 Assignments (Owner)
+8 Assignment submissions (Student)
+9 Assignment grading (Owner)
+10 Results / submission status
+11 Quizzes / questions
+12 Class documents
+13 Reports / SQL queries
+14 PostgreSQL permissions demo (Admin)
+0 Exit
+Choice: Email: Password: Login OK: userId=1209, role=TEACHER
+
+Main menu
+1 Login
+2 Current session
+3 Logout
+4 Check permission (read-only)
+6 My classes / create / select
+7 Assignments (Owner)
+8 Assignment submissions (Student)
+9 Assignment grading (Owner)
+10 Results / submission status
+11 Quizzes / questions
+12 Class documents
+13 Reports / SQL queries
+14 PostgreSQL permissions demo (Admin)
+0 Exit
+Choice: 
+Reports / SQL queries
+1 My active classes
+2 Active class members (Owner/Co-owner)
+3 Pending requests (Owner/Co-owner)
+4 Class activities (Owner/Co-owner)
+5 Activity recipients (Owner/Co-owner)
+6 Missing submissions (Owner/Co-owner)
+7 Late submissions (Owner/Co-owner)
+8 Submission counts (Owner/Co-owner)
+9 Average grade: latest GRADED per recipient (Owner)
+10 Latest graded attempts (Owner)
+11 Grade distribution (Owner)
+12 Class grade summary (Owner)
+13 My submitted attempts (Student)
+14 My latest graded results (Student)
+15 My assigned activities (Student)
+16 Class documents (Owner/active Student member)
+17 My created documents (Owner/Co-owner)
+18 Creators with 2+ documents in class (Owner/Co-owner)
+19 Activities with no recipients (Owner/Co-owner)
+20 Daily submission counts, Vietnam time (Owner/Co-owner)
+0 Back
+Report choice: Class ID: Invalid report ID. Use a positive Class/Activity ID matching the prompt.
+
+Reports / SQL queries
+1 My active classes
+2 Active class members (Owner/Co-owner)
+3 Pending requests (Owner/Co-owner)
+4 Class activities (Owner/Co-owner)
+5 Activity recipients (Owner/Co-owner)
+6 Missing submissions (Owner/Co-owner)
+7 Late submissions (Owner/Co-owner)
+8 Submission counts (Owner/Co-owner)
+9 Average grade: latest GRADED per recipient (Owner)
+10 Latest graded attempts (Owner)
+11 Grade distribution (Owner)
+12 Class grade summary (Owner)
+13 My submitted attempts (Student)
+14 My latest graded results (Student)
+15 My assigned activities (Student)
+16 Class documents (Owner/active Student member)
+17 My created documents (Owner/Co-owner)
+18 Creators with 2+ documents in class (Owner/Co-owner)
+19 Activities with no recipients (Owner/Co-owner)
+20 Daily submission counts, Vietnam time (Owner/Co-owner)
+0 Back
+Report choice: Class ID: Invalid report ID. Use a positive Class/Activity ID matching the prompt.
+
+Reports / SQL queries
+1 My active classes
+2 Active class members (Owner/Co-owner)
+3 Pending requests (Owner/Co-owner)
+4 Class activities (Owner/Co-owner)
+5 Activity recipients (Owner/Co-owner)
+6 Missing submissions (Owner/Co-owner)
+7 Late submissions (Owner/Co-owner)
+8 Submission counts (Owner/Co-owner)
+9 Average grade: latest GRADED per recipient (Owner)
+10 Latest graded attempts (Owner)
+11 Grade distribution (Owner)
+12 Class grade summary (Owner)
+13 My submitted attempts (Student)
+14 My latest graded results (Student)
+15 My assigned activities (Student)
+16 Class documents (Owner/active Student member)
+17 My created documents (Owner/Co-owner)
+18 Creators with 2+ documents in class (Owner/Co-owner)
+19 Activities with no recipients (Owner/Co-owner)
+20 Daily submission counts, Vietnam time (Owner/Co-owner)
+0 Back
+Report choice: Class ID: Report: INVALID - Enter a positive Class/Activity ID.
+
+Reports / SQL queries
+1 My active classes
+2 Active class members (Owner/Co-owner)
+3 Pending requests (Owner/Co-owner)
+4 Class activities (Owner/Co-owner)
+5 Activity recipients (Owner/Co-owner)
+6 Missing submissions (Owner/Co-owner)
+7 Late submissions (Owner/Co-owner)
+8 Submission counts (Owner/Co-owner)
+9 Average grade: latest GRADED per recipient (Owner)
+10 Latest graded attempts (Owner)
+11 Grade distribution (Owner)
+12 Class grade summary (Owner)
+13 My submitted attempts (Student)
+14 My latest graded results (Student)
+15 My assigned activities (Student)
+16 Class documents (Owner/active Student member)
+17 My created documents (Owner/Co-owner)
+18 Creators with 2+ documents in class (Owner/Co-owner)
+19 Activities with no recipients (Owner/Co-owner)
+20 Daily submission counts, Vietnam time (Owner/Co-owner)
+0 Back
+Report choice: Class ID: Report: INVALID - Enter a positive Class/Activity ID.
+
+Reports / SQL queries
+1 My active classes
+2 Active class members (Owner/Co-owner)
+3 Pending requests (Owner/Co-owner)
+4 Class activities (Owner/Co-owner)
+5 Activity recipients (Owner/Co-owner)
+6 Missing submissions (Owner/Co-owner)
+7 Late submissions (Owner/Co-owner)
+8 Submission counts (Owner/Co-owner)
+9 Average grade: latest GRADED per recipient (Owner)
+10 Latest graded attempts (Owner)
+11 Grade distribution (Owner)
+12 Class grade summary (Owner)
+13 My submitted attempts (Student)
+14 My latest graded results (Student)
+15 My assigned activities (Student)
+16 Class documents (Owner/active Student member)
+17 My created documents (Owner/Co-owner)
+18 Creators with 2+ documents in class (Owner/Co-owner)
+19 Activities with no recipients (Owner/Co-owner)
+20 Daily submission counts, Vietnam time (Owner/Co-owner)
+0 Back
+Report choice: 
+Main menu
+1 Login
+2 Current session
+3 Logout
+4 Check permission (read-only)
+6 My classes / create / select
+7 Assignments (Owner)
+8 Assignment submissions (Student)
+9 Assignment grading (Owner)
+10 Results / submission status
+11 Quizzes / questions
+12 Class documents
+13 Reports / SQL queries
+14 PostgreSQL permissions demo (Admin)
+0 Exit
+Choice: Goodbye
+
+
+=== teacher01@assessment.test.local; menu inputs: [13, 4, 9223372036854775807, 8, 9223372036854775807, 1, 0, 0] ===
+LearnClass console
+
+Main menu
+1 Login
+2 Current session
+3 Logout
+4 Check permission (read-only)
+6 My classes / create / select
+7 Assignments (Owner)
+8 Assignment submissions (Student)
+9 Assignment grading (Owner)
+10 Results / submission status
+11 Quizzes / questions
+12 Class documents
+13 Reports / SQL queries
+14 PostgreSQL permissions demo (Admin)
+0 Exit
+Choice: Email: Password: Login OK: userId=1209, role=TEACHER
+
+Main menu
+1 Login
+2 Current session
+3 Logout
+4 Check permission (read-only)
+6 My classes / create / select
+7 Assignments (Owner)
+8 Assignment submissions (Student)
+9 Assignment grading (Owner)
+10 Results / submission status
+11 Quizzes / questions
+12 Class documents
+13 Reports / SQL queries
+14 PostgreSQL permissions demo (Admin)
+0 Exit
+Choice: 
+Reports / SQL queries
+1 My active classes
+2 Active class members (Owner/Co-owner)
+3 Pending requests (Owner/Co-owner)
+4 Class activities (Owner/Co-owner)
+5 Activity recipients (Owner/Co-owner)
+6 Missing submissions (Owner/Co-owner)
+7 Late submissions (Owner/Co-owner)
+8 Submission counts (Owner/Co-owner)
+9 Average grade: latest GRADED per recipient (Owner)
+10 Latest graded attempts (Owner)
+11 Grade distribution (Owner)
+12 Class grade summary (Owner)
+13 My submitted attempts (Student)
+14 My latest graded results (Student)
+15 My assigned activities (Student)
+16 Class documents (Owner/active Student member)
+17 My created documents (Owner/Co-owner)
+18 Creators with 2+ documents in class (Owner/Co-owner)
+19 Activities with no recipients (Owner/Co-owner)
+20 Daily submission counts, Vietnam time (Owner/Co-owner)
+0 Back
+Report choice: Class ID: Report: NOT_FOUND - Class not found.
+
+Reports / SQL queries
+1 My active classes
+2 Active class members (Owner/Co-owner)
+3 Pending requests (Owner/Co-owner)
+4 Class activities (Owner/Co-owner)
+5 Activity recipients (Owner/Co-owner)
+6 Missing submissions (Owner/Co-owner)
+7 Late submissions (Owner/Co-owner)
+8 Submission counts (Owner/Co-owner)
+9 Average grade: latest GRADED per recipient (Owner)
+10 Latest graded attempts (Owner)
+11 Grade distribution (Owner)
+12 Class grade summary (Owner)
+13 My submitted attempts (Student)
+14 My latest graded results (Student)
+15 My assigned activities (Student)
+16 Class documents (Owner/active Student member)
+17 My created documents (Owner/Co-owner)
+18 Creators with 2+ documents in class (Owner/Co-owner)
+19 Activities with no recipients (Owner/Co-owner)
+20 Daily submission counts, Vietnam time (Owner/Co-owner)
+0 Back
+Report choice: Activity ID (not Class ID): Report: NOT_FOUND - Activity not found. Use Activity ID, not Class ID.
+
+Reports / SQL queries
+1 My active classes
+2 Active class members (Owner/Co-owner)
+3 Pending requests (Owner/Co-owner)
+4 Class activities (Owner/Co-owner)
+5 Activity recipients (Owner/Co-owner)
+6 Missing submissions (Owner/Co-owner)
+7 Late submissions (Owner/Co-owner)
+8 Submission counts (Owner/Co-owner)
+9 Average grade: latest GRADED per recipient (Owner)
+10 Latest graded attempts (Owner)
+11 Grade distribution (Owner)
+12 Class grade summary (Owner)
+13 My submitted attempts (Student)
+14 My latest graded results (Student)
+15 My assigned activities (Student)
+16 Class documents (Owner/active Student member)
+17 My created documents (Owner/Co-owner)
+18 Creators with 2+ documents in class (Owner/Co-owner)
+19 Activities with no recipients (Owner/Co-owner)
+20 Daily submission counts, Vietnam time (Owner/Co-owner)
+0 Back
+Report choice: 
+SQL query:
+SELECT c.class_id,c.class_name,c.owner_id,CASE WHEN (actor.system_role='TEACHER' AND c.owner_id=actor.user_id) THEN 'OWNER' ELSE cm.class_role END AS relation
+FROM classes c JOIN users actor ON actor.user_id=? AND actor.status='ACTIVE'
+LEFT JOIN class_members cm ON cm.class_id=c.class_id AND cm.user_id=actor.user_id
+WHERE c.status='ACTIVE' AND ((actor.system_role='TEACHER' AND c.owner_id=actor.user_id) OR (actor.system_role='STUDENT' AND EXISTS(SELECT 1 FROM class_members scope_member WHERE scope_member.class_id=c.class_id AND scope_member.user_id=actor.user_id AND scope_member.status='ACTIVE'))) ORDER BY c.class_id;
+Parameters (in ? order): [1209]
+
+Results:
+Report: OK
+Row 1: class_id=105, class_name=Cơ sở dữ liệu - Nhóm 25, owner_id=1209, relation=OWNER
+Row 2: class_id=106, class_name=Cơ sở dữ liệu - Nhóm 13, owner_id=1209, relation=OWNER
+Row 3: class_id=107, class_name=Cơ sở dữ liệu - Nhóm 01, owner_id=1209, relation=OWNER
+
+Reports / SQL queries
+1 My active classes
+2 Active class members (Owner/Co-owner)
+3 Pending requests (Owner/Co-owner)
+4 Class activities (Owner/Co-owner)
+5 Activity recipients (Owner/Co-owner)
+6 Missing submissions (Owner/Co-owner)
+7 Late submissions (Owner/Co-owner)
+8 Submission counts (Owner/Co-owner)
+9 Average grade: latest GRADED per recipient (Owner)
+10 Latest graded attempts (Owner)
+11 Grade distribution (Owner)
+12 Class grade summary (Owner)
+13 My submitted attempts (Student)
+14 My latest graded results (Student)
+15 My assigned activities (Student)
+16 Class documents (Owner/active Student member)
+17 My created documents (Owner/Co-owner)
+18 Creators with 2+ documents in class (Owner/Co-owner)
+19 Activities with no recipients (Owner/Co-owner)
+20 Daily submission counts, Vietnam time (Owner/Co-owner)
+0 Back
+Report choice: 
+Main menu
+1 Login
+2 Current session
+3 Logout
+4 Check permission (read-only)
+6 My classes / create / select
+7 Assignments (Owner)
+8 Assignment submissions (Student)
+9 Assignment grading (Owner)
+10 Results / submission status
+11 Quizzes / questions
+12 Class documents
+13 Reports / SQL queries
+14 PostgreSQL permissions demo (Admin)
+0 Exit
+Choice: Goodbye
+
+
+=== teacher02@assessment.test.local; menu inputs: [13, 4, 105, 9, 207, 12, 105, 0, 0] ===
+LearnClass console
+
+Main menu
+1 Login
+2 Current session
+3 Logout
+4 Check permission (read-only)
+6 My classes / create / select
+7 Assignments (Owner)
+8 Assignment submissions (Student)
+9 Assignment grading (Owner)
+10 Results / submission status
+11 Quizzes / questions
+12 Class documents
+13 Reports / SQL queries
+14 PostgreSQL permissions demo (Admin)
+0 Exit
+Choice: Email: Password: Login OK: userId=1210, role=TEACHER
+
+Main menu
+1 Login
+2 Current session
+3 Logout
+4 Check permission (read-only)
+6 My classes / create / select
+7 Assignments (Owner)
+8 Assignment submissions (Student)
+9 Assignment grading (Owner)
+10 Results / submission status
+11 Quizzes / questions
+12 Class documents
+13 Reports / SQL queries
+14 PostgreSQL permissions demo (Admin)
+0 Exit
+Choice: 
+Reports / SQL queries
+1 My active classes
+2 Active class members (Owner/Co-owner)
+3 Pending requests (Owner/Co-owner)
+4 Class activities (Owner/Co-owner)
+5 Activity recipients (Owner/Co-owner)
+6 Missing submissions (Owner/Co-owner)
+7 Late submissions (Owner/Co-owner)
+8 Submission counts (Owner/Co-owner)
+9 Average grade: latest GRADED per recipient (Owner)
+10 Latest graded attempts (Owner)
+11 Grade distribution (Owner)
+12 Class grade summary (Owner)
+13 My submitted attempts (Student)
+14 My latest graded results (Student)
+15 My assigned activities (Student)
+16 Class documents (Owner/active Student member)
+17 My created documents (Owner/Co-owner)
+18 Creators with 2+ documents in class (Owner/Co-owner)
+19 Activities with no recipients (Owner/Co-owner)
+20 Daily submission counts, Vietnam time (Owner/Co-owner)
+0 Back
+Report choice: Class ID: Report: DENIED - Only this class Owner or ACTIVE Co-owner can read its status reports.
+
+Reports / SQL queries
+1 My active classes
+2 Active class members (Owner/Co-owner)
+3 Pending requests (Owner/Co-owner)
+4 Class activities (Owner/Co-owner)
+5 Activity recipients (Owner/Co-owner)
+6 Missing submissions (Owner/Co-owner)
+7 Late submissions (Owner/Co-owner)
+8 Submission counts (Owner/Co-owner)
+9 Average grade: latest GRADED per recipient (Owner)
+10 Latest graded attempts (Owner)
+11 Grade distribution (Owner)
+12 Class grade summary (Owner)
+13 My submitted attempts (Student)
+14 My latest graded results (Student)
+15 My assigned activities (Student)
+16 Class documents (Owner/active Student member)
+17 My created documents (Owner/Co-owner)
+18 Creators with 2+ documents in class (Owner/Co-owner)
+19 Activities with no recipients (Owner/Co-owner)
+20 Daily submission counts, Vietnam time (Owner/Co-owner)
+0 Back
+Report choice: Activity ID (not Class ID): Report: DENIED - Only this class Owner (Teacher) can read class grade reports.
+
+Reports / SQL queries
+1 My active classes
+2 Active class members (Owner/Co-owner)
+3 Pending requests (Owner/Co-owner)
+4 Class activities (Owner/Co-owner)
+5 Activity recipients (Owner/Co-owner)
+6 Missing submissions (Owner/Co-owner)
+7 Late submissions (Owner/Co-owner)
+8 Submission counts (Owner/Co-owner)
+9 Average grade: latest GRADED per recipient (Owner)
+10 Latest graded attempts (Owner)
+11 Grade distribution (Owner)
+12 Class grade summary (Owner)
+13 My submitted attempts (Student)
+14 My latest graded results (Student)
+15 My assigned activities (Student)
+16 Class documents (Owner/active Student member)
+17 My created documents (Owner/Co-owner)
+18 Creators with 2+ documents in class (Owner/Co-owner)
+19 Activities with no recipients (Owner/Co-owner)
+20 Daily submission counts, Vietnam time (Owner/Co-owner)
+0 Back
+Report choice: Class ID: Report: DENIED - Only this class Owner (Teacher) can read class grade reports.
+
+Reports / SQL queries
+1 My active classes
+2 Active class members (Owner/Co-owner)
+3 Pending requests (Owner/Co-owner)
+4 Class activities (Owner/Co-owner)
+5 Activity recipients (Owner/Co-owner)
+6 Missing submissions (Owner/Co-owner)
+7 Late submissions (Owner/Co-owner)
+8 Submission counts (Owner/Co-owner)
+9 Average grade: latest GRADED per recipient (Owner)
+10 Latest graded attempts (Owner)
+11 Grade distribution (Owner)
+12 Class grade summary (Owner)
+13 My submitted attempts (Student)
+14 My latest graded results (Student)
+15 My assigned activities (Student)
+16 Class documents (Owner/active Student member)
+17 My created documents (Owner/Co-owner)
+18 Creators with 2+ documents in class (Owner/Co-owner)
+19 Activities with no recipients (Owner/Co-owner)
+20 Daily submission counts, Vietnam time (Owner/Co-owner)
+0 Back
+Report choice: 
+Main menu
+1 Login
+2 Current session
+3 Logout
+4 Check permission (read-only)
+6 My classes / create / select
+7 Assignments (Owner)
+8 Assignment submissions (Student)
+9 Assignment grading (Owner)
+10 Results / submission status
+11 Quizzes / questions
+12 Class documents
+13 Reports / SQL queries
+14 PostgreSQL permissions demo (Admin)
+0 Exit
+Choice: Goodbye
+
+
+=== student0001@assessment.test.local; menu inputs: [13, 9, 10, 11, 12, 0, 0] ===
+LearnClass console
+
+Main menu
+1 Login
+2 Current session
+3 Logout
+4 Check permission (read-only)
+6 My classes / create / select
+7 Assignments (Owner)
+8 Assignment submissions (Student)
+9 Assignment grading (Owner)
+10 Results / submission status
+11 Quizzes / questions
+12 Class documents
+13 Reports / SQL queries
+14 PostgreSQL permissions demo (Admin)
+0 Exit
+Choice: Email: Password: Login OK: userId=9, role=STUDENT
+
+Main menu
+1 Login
+2 Current session
+3 Logout
+4 Check permission (read-only)
+6 My classes / create / select
+7 Assignments (Owner)
+8 Assignment submissions (Student)
+9 Assignment grading (Owner)
+10 Results / submission status
+11 Quizzes / questions
+12 Class documents
+13 Reports / SQL queries
+14 PostgreSQL permissions demo (Admin)
+0 Exit
+Choice: 
+Reports / SQL queries
+1 My active classes
+2 Active class members (Owner/Co-owner)
+3 Pending requests (Owner/Co-owner)
+4 Class activities (Owner/Co-owner)
+5 Activity recipients (Owner/Co-owner)
+6 Missing submissions (Owner/Co-owner)
+7 Late submissions (Owner/Co-owner)
+8 Submission counts (Owner/Co-owner)
+9 Average grade: latest GRADED per recipient (Owner)
+10 Latest graded attempts (Owner)
+11 Grade distribution (Owner)
+12 Class grade summary (Owner)
+13 My submitted attempts (Student)
+14 My latest graded results (Student)
+15 My assigned activities (Student)
+16 Class documents (Owner/active Student member)
+17 My created documents (Owner/Co-owner)
+18 Creators with 2+ documents in class (Owner/Co-owner)
+19 Activities with no recipients (Owner/Co-owner)
+20 Daily submission counts, Vietnam time (Owner/Co-owner)
+0 Back
+Report choice: Report: DENIED - Grade reports require the class Owner (Teacher); Co-owner cannot read other Students' grades.
+
+Reports / SQL queries
+1 My active classes
+2 Active class members (Owner/Co-owner)
+3 Pending requests (Owner/Co-owner)
+4 Class activities (Owner/Co-owner)
+5 Activity recipients (Owner/Co-owner)
+6 Missing submissions (Owner/Co-owner)
+7 Late submissions (Owner/Co-owner)
+8 Submission counts (Owner/Co-owner)
+9 Average grade: latest GRADED per recipient (Owner)
+10 Latest graded attempts (Owner)
+11 Grade distribution (Owner)
+12 Class grade summary (Owner)
+13 My submitted attempts (Student)
+14 My latest graded results (Student)
+15 My assigned activities (Student)
+16 Class documents (Owner/active Student member)
+17 My created documents (Owner/Co-owner)
+18 Creators with 2+ documents in class (Owner/Co-owner)
+19 Activities with no recipients (Owner/Co-owner)
+20 Daily submission counts, Vietnam time (Owner/Co-owner)
+0 Back
+Report choice: Report: DENIED - Grade reports require the class Owner (Teacher); Co-owner cannot read other Students' grades.
+
+Reports / SQL queries
+1 My active classes
+2 Active class members (Owner/Co-owner)
+3 Pending requests (Owner/Co-owner)
+4 Class activities (Owner/Co-owner)
+5 Activity recipients (Owner/Co-owner)
+6 Missing submissions (Owner/Co-owner)
+7 Late submissions (Owner/Co-owner)
+8 Submission counts (Owner/Co-owner)
+9 Average grade: latest GRADED per recipient (Owner)
+10 Latest graded attempts (Owner)
+11 Grade distribution (Owner)
+12 Class grade summary (Owner)
+13 My submitted attempts (Student)
+14 My latest graded results (Student)
+15 My assigned activities (Student)
+16 Class documents (Owner/active Student member)
+17 My created documents (Owner/Co-owner)
+18 Creators with 2+ documents in class (Owner/Co-owner)
+19 Activities with no recipients (Owner/Co-owner)
+20 Daily submission counts, Vietnam time (Owner/Co-owner)
+0 Back
+Report choice: Report: DENIED - Grade reports require the class Owner (Teacher); Co-owner cannot read other Students' grades.
+
+Reports / SQL queries
+1 My active classes
+2 Active class members (Owner/Co-owner)
+3 Pending requests (Owner/Co-owner)
+4 Class activities (Owner/Co-owner)
+5 Activity recipients (Owner/Co-owner)
+6 Missing submissions (Owner/Co-owner)
+7 Late submissions (Owner/Co-owner)
+8 Submission counts (Owner/Co-owner)
+9 Average grade: latest GRADED per recipient (Owner)
+10 Latest graded attempts (Owner)
+11 Grade distribution (Owner)
+12 Class grade summary (Owner)
+13 My submitted attempts (Student)
+14 My latest graded results (Student)
+15 My assigned activities (Student)
+16 Class documents (Owner/active Student member)
+17 My created documents (Owner/Co-owner)
+18 Creators with 2+ documents in class (Owner/Co-owner)
+19 Activities with no recipients (Owner/Co-owner)
+20 Daily submission counts, Vietnam time (Owner/Co-owner)
+0 Back
+Report choice: Report: DENIED - Grade reports require the class Owner (Teacher); Co-owner cannot read other Students' grades.
+
+Reports / SQL queries
+1 My active classes
+2 Active class members (Owner/Co-owner)
+3 Pending requests (Owner/Co-owner)
+4 Class activities (Owner/Co-owner)
+5 Activity recipients (Owner/Co-owner)
+6 Missing submissions (Owner/Co-owner)
+7 Late submissions (Owner/Co-owner)
+8 Submission counts (Owner/Co-owner)
+9 Average grade: latest GRADED per recipient (Owner)
+10 Latest graded attempts (Owner)
+11 Grade distribution (Owner)
+12 Class grade summary (Owner)
+13 My submitted attempts (Student)
+14 My latest graded results (Student)
+15 My assigned activities (Student)
+16 Class documents (Owner/active Student member)
+17 My created documents (Owner/Co-owner)
+18 Creators with 2+ documents in class (Owner/Co-owner)
+19 Activities with no recipients (Owner/Co-owner)
+20 Daily submission counts, Vietnam time (Owner/Co-owner)
+0 Back
+Report choice: 
+Main menu
+1 Login
+2 Current session
+3 Logout
+4 Check permission (read-only)
+6 My classes / create / select
+7 Assignments (Owner)
+8 Assignment submissions (Student)
+9 Assignment grading (Owner)
+10 Results / submission status
+11 Quizzes / questions
+12 Class documents
+13 Reports / SQL queries
+14 PostgreSQL permissions demo (Admin)
+0 Exit
+Choice: Goodbye
+
+
+=== teacher01@assessment.test.local; menu inputs: [13, 13, 14, 15, 0, 0] ===
+LearnClass console
+
+Main menu
+1 Login
+2 Current session
+3 Logout
+4 Check permission (read-only)
+6 My classes / create / select
+7 Assignments (Owner)
+8 Assignment submissions (Student)
+9 Assignment grading (Owner)
+10 Results / submission status
+11 Quizzes / questions
+12 Class documents
+13 Reports / SQL queries
+14 PostgreSQL permissions demo (Admin)
+0 Exit
+Choice: Email: Password: Login OK: userId=1209, role=TEACHER
+
+Main menu
+1 Login
+2 Current session
+3 Logout
+4 Check permission (read-only)
+6 My classes / create / select
+7 Assignments (Owner)
+8 Assignment submissions (Student)
+9 Assignment grading (Owner)
+10 Results / submission status
+11 Quizzes / questions
+12 Class documents
+13 Reports / SQL queries
+14 PostgreSQL permissions demo (Admin)
+0 Exit
+Choice: 
+Reports / SQL queries
+1 My active classes
+2 Active class members (Owner/Co-owner)
+3 Pending requests (Owner/Co-owner)
+4 Class activities (Owner/Co-owner)
+5 Activity recipients (Owner/Co-owner)
+6 Missing submissions (Owner/Co-owner)
+7 Late submissions (Owner/Co-owner)
+8 Submission counts (Owner/Co-owner)
+9 Average grade: latest GRADED per recipient (Owner)
+10 Latest graded attempts (Owner)
+11 Grade distribution (Owner)
+12 Class grade summary (Owner)
+13 My submitted attempts (Student)
+14 My latest graded results (Student)
+15 My assigned activities (Student)
+16 Class documents (Owner/active Student member)
+17 My created documents (Owner/Co-owner)
+18 Creators with 2+ documents in class (Owner/Co-owner)
+19 Activities with no recipients (Owner/Co-owner)
+20 Daily submission counts, Vietnam time (Owner/Co-owner)
+0 Back
+Report choice: Report: DENIED - This personal report requires a Student account.
+
+Reports / SQL queries
+1 My active classes
+2 Active class members (Owner/Co-owner)
+3 Pending requests (Owner/Co-owner)
+4 Class activities (Owner/Co-owner)
+5 Activity recipients (Owner/Co-owner)
+6 Missing submissions (Owner/Co-owner)
+7 Late submissions (Owner/Co-owner)
+8 Submission counts (Owner/Co-owner)
+9 Average grade: latest GRADED per recipient (Owner)
+10 Latest graded attempts (Owner)
+11 Grade distribution (Owner)
+12 Class grade summary (Owner)
+13 My submitted attempts (Student)
+14 My latest graded results (Student)
+15 My assigned activities (Student)
+16 Class documents (Owner/active Student member)
+17 My created documents (Owner/Co-owner)
+18 Creators with 2+ documents in class (Owner/Co-owner)
+19 Activities with no recipients (Owner/Co-owner)
+20 Daily submission counts, Vietnam time (Owner/Co-owner)
+0 Back
+Report choice: Report: DENIED - This personal report requires a Student account.
+
+Reports / SQL queries
+1 My active classes
+2 Active class members (Owner/Co-owner)
+3 Pending requests (Owner/Co-owner)
+4 Class activities (Owner/Co-owner)
+5 Activity recipients (Owner/Co-owner)
+6 Missing submissions (Owner/Co-owner)
+7 Late submissions (Owner/Co-owner)
+8 Submission counts (Owner/Co-owner)
+9 Average grade: latest GRADED per recipient (Owner)
+10 Latest graded attempts (Owner)
+11 Grade distribution (Owner)
+12 Class grade summary (Owner)
+13 My submitted attempts (Student)
+14 My latest graded results (Student)
+15 My assigned activities (Student)
+16 Class documents (Owner/active Student member)
+17 My created documents (Owner/Co-owner)
+18 Creators with 2+ documents in class (Owner/Co-owner)
+19 Activities with no recipients (Owner/Co-owner)
+20 Daily submission counts, Vietnam time (Owner/Co-owner)
+0 Back
+Report choice: Report: DENIED - This personal report requires a Student account.
+
+Reports / SQL queries
+1 My active classes
+2 Active class members (Owner/Co-owner)
+3 Pending requests (Owner/Co-owner)
+4 Class activities (Owner/Co-owner)
+5 Activity recipients (Owner/Co-owner)
+6 Missing submissions (Owner/Co-owner)
+7 Late submissions (Owner/Co-owner)
+8 Submission counts (Owner/Co-owner)
+9 Average grade: latest GRADED per recipient (Owner)
+10 Latest graded attempts (Owner)
+11 Grade distribution (Owner)
+12 Class grade summary (Owner)
+13 My submitted attempts (Student)
+14 My latest graded results (Student)
+15 My assigned activities (Student)
+16 Class documents (Owner/active Student member)
+17 My created documents (Owner/Co-owner)
+18 Creators with 2+ documents in class (Owner/Co-owner)
+19 Activities with no recipients (Owner/Co-owner)
+20 Daily submission counts, Vietnam time (Owner/Co-owner)
+0 Back
+Report choice: 
+Main menu
+1 Login
+2 Current session
+3 Logout
+4 Check permission (read-only)
+6 My classes / create / select
+7 Assignments (Owner)
+8 Assignment submissions (Student)
+9 Assignment grading (Owner)
+10 Results / submission status
+11 Quizzes / questions
+12 Class documents
+13 Reports / SQL queries
+14 PostgreSQL permissions demo (Admin)
+0 Exit
+Choice: Goodbye
+
+
+=== student1045@assessment.test.local; menu inputs: [13, 4, 105, 16, 105, 17, 9, 10, 11, 12, 0, 0] ===
+LearnClass console
+
+Main menu
+1 Login
+2 Current session
+3 Logout
+4 Check permission (read-only)
+6 My classes / create / select
+7 Assignments (Owner)
+8 Assignment submissions (Student)
+9 Assignment grading (Owner)
+10 Results / submission status
+11 Quizzes / questions
+12 Class documents
+13 Reports / SQL queries
+14 PostgreSQL permissions demo (Admin)
+0 Exit
+Choice: Email: Password: Login OK: userId=1053, role=STUDENT
+
+Main menu
+1 Login
+2 Current session
+3 Logout
+4 Check permission (read-only)
+6 My classes / create / select
+7 Assignments (Owner)
+8 Assignment submissions (Student)
+9 Assignment grading (Owner)
+10 Results / submission status
+11 Quizzes / questions
+12 Class documents
+13 Reports / SQL queries
+14 PostgreSQL permissions demo (Admin)
+0 Exit
+Choice: 
+Reports / SQL queries
+1 My active classes
+2 Active class members (Owner/Co-owner)
+3 Pending requests (Owner/Co-owner)
+4 Class activities (Owner/Co-owner)
+5 Activity recipients (Owner/Co-owner)
+6 Missing submissions (Owner/Co-owner)
+7 Late submissions (Owner/Co-owner)
+8 Submission counts (Owner/Co-owner)
+9 Average grade: latest GRADED per recipient (Owner)
+10 Latest graded attempts (Owner)
+11 Grade distribution (Owner)
+12 Class grade summary (Owner)
+13 My submitted attempts (Student)
+14 My latest graded results (Student)
+15 My assigned activities (Student)
+16 Class documents (Owner/active Student member)
+17 My created documents (Owner/Co-owner)
+18 Creators with 2+ documents in class (Owner/Co-owner)
+19 Activities with no recipients (Owner/Co-owner)
+20 Daily submission counts, Vietnam time (Owner/Co-owner)
+0 Back
+Report choice: Class ID: 
+SQL query:
+SELECT a.activity_id,a.title,a.type,a.status,a.deadline,a.max_score
+FROM activities a JOIN classes c USING(class_id) JOIN users actor ON actor.user_id=? AND actor.status='ACTIVE'
+WHERE c.class_id=? AND c.status='ACTIVE' AND ((actor.system_role='TEACHER' AND c.owner_id=actor.user_id) OR (actor.system_role='STUDENT' AND EXISTS(SELECT 1 FROM class_members scope_member WHERE scope_member.class_id=c.class_id AND scope_member.user_id=actor.user_id AND scope_member.status='ACTIVE' AND scope_member.class_role='CO_OWNER'))) AND (actor.system_role='TEACHER' OR a.status IN ('PUBLISHED','CLOSED')) ORDER BY a.activity_id;
+Parameters (in ? order): [1053, 105]
+
+Results:
+Report: OK
+Row 1: activity_id=207, title=Assignment 1 - LC0025, type=ASSIGNMENT, status=CLOSED, deadline=2026-09-27T16:59:00Z, max_score=10
+Row 2: activity_id=237, title=Assignment 2 - LC0025, type=ASSIGNMENT, status=CLOSED, deadline=2026-10-04T16:59:00Z, max_score=10
+Row 3: activity_id=267, title=Quiz 3 - LC0025, type=QUIZ, status=CLOSED, deadline=2026-10-11T16:59:00Z, max_score=10
+Row 4: activity_id=297, title=Assignment 4 - LC0025, type=ASSIGNMENT, status=PUBLISHED, deadline=2026-10-18T16:59:00Z, max_score=10
+Row 5: activity_id=327, title=Assignment 5 - LC0025, type=ASSIGNMENT, status=PUBLISHED, deadline=2026-10-25T16:59:00Z, max_score=10
+Row 6: activity_id=357, title=Quiz 6 - LC0025, type=QUIZ, status=PUBLISHED, deadline=2026-11-01T16:59:00Z, max_score=10
+Row 7: activity_id=387, title=Assignment 7 - LC0025, type=ASSIGNMENT, status=PUBLISHED, deadline=2026-11-08T16:59:00Z, max_score=10
+Row 8: activity_id=417, title=Assignment 8 - LC0025, type=ASSIGNMENT, status=PUBLISHED, deadline=2026-11-15T16:59:00Z, max_score=10
+Row 9: activity_id=447, title=Quiz 9 - LC0025, type=QUIZ, status=PUBLISHED, deadline=2026-11-22T16:59:00Z, max_score=10
+
+Reports / SQL queries
+1 My active classes
+2 Active class members (Owner/Co-owner)
+3 Pending requests (Owner/Co-owner)
+4 Class activities (Owner/Co-owner)
+5 Activity recipients (Owner/Co-owner)
+6 Missing submissions (Owner/Co-owner)
+7 Late submissions (Owner/Co-owner)
+8 Submission counts (Owner/Co-owner)
+9 Average grade: latest GRADED per recipient (Owner)
+10 Latest graded attempts (Owner)
+11 Grade distribution (Owner)
+12 Class grade summary (Owner)
+13 My submitted attempts (Student)
+14 My latest graded results (Student)
+15 My assigned activities (Student)
+16 Class documents (Owner/active Student member)
+17 My created documents (Owner/Co-owner)
+18 Creators with 2+ documents in class (Owner/Co-owner)
+19 Activities with no recipients (Owner/Co-owner)
+20 Daily submission counts, Vietnam time (Owner/Co-owner)
+0 Back
+Report choice: Class ID: 
+SQL query:
+SELECT d.document_id,d.title,d.file_url,d.created_by,cd.shared_at
+FROM class_documents cd JOIN classes c USING(class_id) JOIN users actor ON actor.user_id=? AND actor.status='ACTIVE' JOIN documents d USING(document_id)
+WHERE c.class_id=? AND c.status='ACTIVE' AND ((actor.system_role='TEACHER' AND c.owner_id=actor.user_id) OR (actor.system_role='STUDENT' AND EXISTS(SELECT 1 FROM class_members scope_member WHERE scope_member.class_id=c.class_id AND scope_member.user_id=actor.user_id AND scope_member.status='ACTIVE'))) ORDER BY d.document_id;
+Parameters (in ? order): [1053, 105]
+
+Results:
+Report: OK
+Row 1: document_id=902, title=Học liệu 1 - GV 1, file_url=demo://assessment/teacher-1/resource-1.pdf, created_by=1209, shared_at=2026-09-03T02:00:00Z
+Row 2: document_id=914, title=Học liệu 2 - GV 1, file_url=demo://assessment/teacher-1/resource-2.pdf, created_by=1209, shared_at=2026-09-04T02:00:00Z
+Row 3: document_id=926, title=Học liệu 3 - GV 1, file_url=demo://assessment/teacher-1/resource-3.pdf, created_by=1209, shared_at=2026-09-05T02:00:00Z
+Row 4: document_id=938, title=Học liệu 4 - GV 1, file_url=demo://assessment/teacher-1/resource-4.pdf, created_by=1209, shared_at=2026-09-06T02:00:00Z
+
+Reports / SQL queries
+1 My active classes
+2 Active class members (Owner/Co-owner)
+3 Pending requests (Owner/Co-owner)
+4 Class activities (Owner/Co-owner)
+5 Activity recipients (Owner/Co-owner)
+6 Missing submissions (Owner/Co-owner)
+7 Late submissions (Owner/Co-owner)
+8 Submission counts (Owner/Co-owner)
+9 Average grade: latest GRADED per recipient (Owner)
+10 Latest graded attempts (Owner)
+11 Grade distribution (Owner)
+12 Class grade summary (Owner)
+13 My submitted attempts (Student)
+14 My latest graded results (Student)
+15 My assigned activities (Student)
+16 Class documents (Owner/active Student member)
+17 My created documents (Owner/Co-owner)
+18 Creators with 2+ documents in class (Owner/Co-owner)
+19 Activities with no recipients (Owner/Co-owner)
+20 Daily submission counts, Vietnam time (Owner/Co-owner)
+0 Back
+Report choice: 
+SQL query:
+SELECT d.document_id,d.title,d.file_url,d.created_at
+FROM documents d JOIN users actor ON actor.user_id=? AND actor.status='ACTIVE' WHERE d.created_by=actor.user_id
+AND EXISTS(SELECT 1 FROM classes c WHERE c.status='ACTIVE' AND ((actor.system_role='TEACHER' AND c.owner_id=actor.user_id) OR (actor.system_role='STUDENT' AND EXISTS(SELECT 1 FROM class_members scope_member WHERE scope_member.class_id=c.class_id AND scope_member.user_id=actor.user_id AND scope_member.status='ACTIVE' AND scope_member.class_role='CO_OWNER')))) ORDER BY d.document_id;
+Parameters (in ? order): [1053]
+
+Results:
+Report: OK
+No matching rows.
+
+Reports / SQL queries
+1 My active classes
+2 Active class members (Owner/Co-owner)
+3 Pending requests (Owner/Co-owner)
+4 Class activities (Owner/Co-owner)
+5 Activity recipients (Owner/Co-owner)
+6 Missing submissions (Owner/Co-owner)
+7 Late submissions (Owner/Co-owner)
+8 Submission counts (Owner/Co-owner)
+9 Average grade: latest GRADED per recipient (Owner)
+10 Latest graded attempts (Owner)
+11 Grade distribution (Owner)
+12 Class grade summary (Owner)
+13 My submitted attempts (Student)
+14 My latest graded results (Student)
+15 My assigned activities (Student)
+16 Class documents (Owner/active Student member)
+17 My created documents (Owner/Co-owner)
+18 Creators with 2+ documents in class (Owner/Co-owner)
+19 Activities with no recipients (Owner/Co-owner)
+20 Daily submission counts, Vietnam time (Owner/Co-owner)
+0 Back
+Report choice: Report: DENIED - Grade reports require the class Owner (Teacher); Co-owner cannot read other Students' grades.
+
+Reports / SQL queries
+1 My active classes
+2 Active class members (Owner/Co-owner)
+3 Pending requests (Owner/Co-owner)
+4 Class activities (Owner/Co-owner)
+5 Activity recipients (Owner/Co-owner)
+6 Missing submissions (Owner/Co-owner)
+7 Late submissions (Owner/Co-owner)
+8 Submission counts (Owner/Co-owner)
+9 Average grade: latest GRADED per recipient (Owner)
+10 Latest graded attempts (Owner)
+11 Grade distribution (Owner)
+12 Class grade summary (Owner)
+13 My submitted attempts (Student)
+14 My latest graded results (Student)
+15 My assigned activities (Student)
+16 Class documents (Owner/active Student member)
+17 My created documents (Owner/Co-owner)
+18 Creators with 2+ documents in class (Owner/Co-owner)
+19 Activities with no recipients (Owner/Co-owner)
+20 Daily submission counts, Vietnam time (Owner/Co-owner)
+0 Back
+Report choice: Report: DENIED - Grade reports require the class Owner (Teacher); Co-owner cannot read other Students' grades.
+
+Reports / SQL queries
+1 My active classes
+2 Active class members (Owner/Co-owner)
+3 Pending requests (Owner/Co-owner)
+4 Class activities (Owner/Co-owner)
+5 Activity recipients (Owner/Co-owner)
+6 Missing submissions (Owner/Co-owner)
+7 Late submissions (Owner/Co-owner)
+8 Submission counts (Owner/Co-owner)
+9 Average grade: latest GRADED per recipient (Owner)
+10 Latest graded attempts (Owner)
+11 Grade distribution (Owner)
+12 Class grade summary (Owner)
+13 My submitted attempts (Student)
+14 My latest graded results (Student)
+15 My assigned activities (Student)
+16 Class documents (Owner/active Student member)
+17 My created documents (Owner/Co-owner)
+18 Creators with 2+ documents in class (Owner/Co-owner)
+19 Activities with no recipients (Owner/Co-owner)
+20 Daily submission counts, Vietnam time (Owner/Co-owner)
+0 Back
+Report choice: Report: DENIED - Grade reports require the class Owner (Teacher); Co-owner cannot read other Students' grades.
+
+Reports / SQL queries
+1 My active classes
+2 Active class members (Owner/Co-owner)
+3 Pending requests (Owner/Co-owner)
+4 Class activities (Owner/Co-owner)
+5 Activity recipients (Owner/Co-owner)
+6 Missing submissions (Owner/Co-owner)
+7 Late submissions (Owner/Co-owner)
+8 Submission counts (Owner/Co-owner)
+9 Average grade: latest GRADED per recipient (Owner)
+10 Latest graded attempts (Owner)
+11 Grade distribution (Owner)
+12 Class grade summary (Owner)
+13 My submitted attempts (Student)
+14 My latest graded results (Student)
+15 My assigned activities (Student)
+16 Class documents (Owner/active Student member)
+17 My created documents (Owner/Co-owner)
+18 Creators with 2+ documents in class (Owner/Co-owner)
+19 Activities with no recipients (Owner/Co-owner)
+20 Daily submission counts, Vietnam time (Owner/Co-owner)
+0 Back
+Report choice: Report: DENIED - Grade reports require the class Owner (Teacher); Co-owner cannot read other Students' grades.
+
+Reports / SQL queries
+1 My active classes
+2 Active class members (Owner/Co-owner)
+3 Pending requests (Owner/Co-owner)
+4 Class activities (Owner/Co-owner)
+5 Activity recipients (Owner/Co-owner)
+6 Missing submissions (Owner/Co-owner)
+7 Late submissions (Owner/Co-owner)
+8 Submission counts (Owner/Co-owner)
+9 Average grade: latest GRADED per recipient (Owner)
+10 Latest graded attempts (Owner)
+11 Grade distribution (Owner)
+12 Class grade summary (Owner)
+13 My submitted attempts (Student)
+14 My latest graded results (Student)
+15 My assigned activities (Student)
+16 Class documents (Owner/active Student member)
+17 My created documents (Owner/Co-owner)
+18 Creators with 2+ documents in class (Owner/Co-owner)
+19 Activities with no recipients (Owner/Co-owner)
+20 Daily submission counts, Vietnam time (Owner/Co-owner)
+0 Back
+Report choice: 
+Main menu
+1 Login
+2 Current session
+3 Logout
+4 Check permission (read-only)
+6 My classes / create / select
+7 Assignments (Owner)
+8 Assignment submissions (Student)
+9 Assignment grading (Owner)
+10 Results / submission status
+11 Quizzes / questions
+12 Class documents
+13 Reports / SQL queries
+14 PostgreSQL permissions demo (Admin)
+0 Exit
+Choice: Goodbye
+
+
+=== student1182@assessment.test.local; menu inputs: [13, 16, 105, 4, 105, 0, 0] ===
+LearnClass console
+
+Main menu
+1 Login
+2 Current session
+3 Logout
+4 Check permission (read-only)
+6 My classes / create / select
+7 Assignments (Owner)
+8 Assignment submissions (Student)
+9 Assignment grading (Owner)
+10 Results / submission status
+11 Quizzes / questions
+12 Class documents
+13 Reports / SQL queries
+14 PostgreSQL permissions demo (Admin)
+0 Exit
+Choice: Email: Password: Login OK: userId=1190, role=STUDENT
+
+Main menu
+1 Login
+2 Current session
+3 Logout
+4 Check permission (read-only)
+6 My classes / create / select
+7 Assignments (Owner)
+8 Assignment submissions (Student)
+9 Assignment grading (Owner)
+10 Results / submission status
+11 Quizzes / questions
+12 Class documents
+13 Reports / SQL queries
+14 PostgreSQL permissions demo (Admin)
+0 Exit
+Choice: 
+Reports / SQL queries
+1 My active classes
+2 Active class members (Owner/Co-owner)
+3 Pending requests (Owner/Co-owner)
+4 Class activities (Owner/Co-owner)
+5 Activity recipients (Owner/Co-owner)
+6 Missing submissions (Owner/Co-owner)
+7 Late submissions (Owner/Co-owner)
+8 Submission counts (Owner/Co-owner)
+9 Average grade: latest GRADED per recipient (Owner)
+10 Latest graded attempts (Owner)
+11 Grade distribution (Owner)
+12 Class grade summary (Owner)
+13 My submitted attempts (Student)
+14 My latest graded results (Student)
+15 My assigned activities (Student)
+16 Class documents (Owner/active Student member)
+17 My created documents (Owner/Co-owner)
+18 Creators with 2+ documents in class (Owner/Co-owner)
+19 Activities with no recipients (Owner/Co-owner)
+20 Daily submission counts, Vietnam time (Owner/Co-owner)
+0 Back
+Report choice: Class ID: 
+SQL query:
+SELECT d.document_id,d.title,d.file_url,d.created_by,cd.shared_at
+FROM class_documents cd JOIN classes c USING(class_id) JOIN users actor ON actor.user_id=? AND actor.status='ACTIVE' JOIN documents d USING(document_id)
+WHERE c.class_id=? AND c.status='ACTIVE' AND ((actor.system_role='TEACHER' AND c.owner_id=actor.user_id) OR (actor.system_role='STUDENT' AND EXISTS(SELECT 1 FROM class_members scope_member WHERE scope_member.class_id=c.class_id AND scope_member.user_id=actor.user_id AND scope_member.status='ACTIVE'))) ORDER BY d.document_id;
+Parameters (in ? order): [1190, 105]
+
+Results:
+Report: OK
+Row 1: document_id=902, title=Học liệu 1 - GV 1, file_url=demo://assessment/teacher-1/resource-1.pdf, created_by=1209, shared_at=2026-09-03T02:00:00Z
+Row 2: document_id=914, title=Học liệu 2 - GV 1, file_url=demo://assessment/teacher-1/resource-2.pdf, created_by=1209, shared_at=2026-09-04T02:00:00Z
+Row 3: document_id=926, title=Học liệu 3 - GV 1, file_url=demo://assessment/teacher-1/resource-3.pdf, created_by=1209, shared_at=2026-09-05T02:00:00Z
+Row 4: document_id=938, title=Học liệu 4 - GV 1, file_url=demo://assessment/teacher-1/resource-4.pdf, created_by=1209, shared_at=2026-09-06T02:00:00Z
+
+Reports / SQL queries
+1 My active classes
+2 Active class members (Owner/Co-owner)
+3 Pending requests (Owner/Co-owner)
+4 Class activities (Owner/Co-owner)
+5 Activity recipients (Owner/Co-owner)
+6 Missing submissions (Owner/Co-owner)
+7 Late submissions (Owner/Co-owner)
+8 Submission counts (Owner/Co-owner)
+9 Average grade: latest GRADED per recipient (Owner)
+10 Latest graded attempts (Owner)
+11 Grade distribution (Owner)
+12 Class grade summary (Owner)
+13 My submitted attempts (Student)
+14 My latest graded results (Student)
+15 My assigned activities (Student)
+16 Class documents (Owner/active Student member)
+17 My created documents (Owner/Co-owner)
+18 Creators with 2+ documents in class (Owner/Co-owner)
+19 Activities with no recipients (Owner/Co-owner)
+20 Daily submission counts, Vietnam time (Owner/Co-owner)
+0 Back
+Report choice: Class ID: Report: DENIED - Only this class Owner or ACTIVE Co-owner can read its status reports.
+
+Reports / SQL queries
+1 My active classes
+2 Active class members (Owner/Co-owner)
+3 Pending requests (Owner/Co-owner)
+4 Class activities (Owner/Co-owner)
+5 Activity recipients (Owner/Co-owner)
+6 Missing submissions (Owner/Co-owner)
+7 Late submissions (Owner/Co-owner)
+8 Submission counts (Owner/Co-owner)
+9 Average grade: latest GRADED per recipient (Owner)
+10 Latest graded attempts (Owner)
+11 Grade distribution (Owner)
+12 Class grade summary (Owner)
+13 My submitted attempts (Student)
+14 My latest graded results (Student)
+15 My assigned activities (Student)
+16 Class documents (Owner/active Student member)
+17 My created documents (Owner/Co-owner)
+18 Creators with 2+ documents in class (Owner/Co-owner)
+19 Activities with no recipients (Owner/Co-owner)
+20 Daily submission counts, Vietnam time (Owner/Co-owner)
+0 Back
+Report choice: 
+Main menu
+1 Login
+2 Current session
+3 Logout
+4 Check permission (read-only)
+6 My classes / create / select
+7 Assignments (Owner)
+8 Assignment submissions (Student)
+9 Assignment grading (Owner)
+10 Results / submission status
+11 Quizzes / questions
+12 Class documents
+13 Reports / SQL queries
+14 PostgreSQL permissions demo (Admin)
+0 Exit
+Choice: Goodbye
+
+
+=== teacher01@assessment.test.local; menu inputs: [13, 8, 477, 0, 0] ===
+LearnClass console
+
+Main menu
+1 Login
+2 Current session
+3 Logout
+4 Check permission (read-only)
+6 My classes / create / select
+7 Assignments (Owner)
+8 Assignment submissions (Student)
+9 Assignment grading (Owner)
+10 Results / submission status
+11 Quizzes / questions
+12 Class documents
+13 Reports / SQL queries
+14 PostgreSQL permissions demo (Admin)
+0 Exit
+Choice: Email: Password: Login OK: userId=1209, role=TEACHER
+
+Main menu
+1 Login
+2 Current session
+3 Logout
+4 Check permission (read-only)
+6 My classes / create / select
+7 Assignments (Owner)
+8 Assignment submissions (Student)
+9 Assignment grading (Owner)
+10 Results / submission status
+11 Quizzes / questions
+12 Class documents
+13 Reports / SQL queries
+14 PostgreSQL permissions demo (Admin)
+0 Exit
+Choice: 
+Reports / SQL queries
+1 My active classes
+2 Active class members (Owner/Co-owner)
+3 Pending requests (Owner/Co-owner)
+4 Class activities (Owner/Co-owner)
+5 Activity recipients (Owner/Co-owner)
+6 Missing submissions (Owner/Co-owner)
+7 Late submissions (Owner/Co-owner)
+8 Submission counts (Owner/Co-owner)
+9 Average grade: latest GRADED per recipient (Owner)
+10 Latest graded attempts (Owner)
+11 Grade distribution (Owner)
+12 Class grade summary (Owner)
+13 My submitted attempts (Student)
+14 My latest graded results (Student)
+15 My assigned activities (Student)
+16 Class documents (Owner/active Student member)
+17 My created documents (Owner/Co-owner)
+18 Creators with 2+ documents in class (Owner/Co-owner)
+19 Activities with no recipients (Owner/Co-owner)
+20 Daily submission counts, Vietnam time (Owner/Co-owner)
+0 Back
+Report choice: Activity ID (not Class ID): Report: DENIED - This report requires a PUBLISHED/CLOSED activity.
+
+Reports / SQL queries
+1 My active classes
+2 Active class members (Owner/Co-owner)
+3 Pending requests (Owner/Co-owner)
+4 Class activities (Owner/Co-owner)
+5 Activity recipients (Owner/Co-owner)
+6 Missing submissions (Owner/Co-owner)
+7 Late submissions (Owner/Co-owner)
+8 Submission counts (Owner/Co-owner)
+9 Average grade: latest GRADED per recipient (Owner)
+10 Latest graded attempts (Owner)
+11 Grade distribution (Owner)
+12 Class grade summary (Owner)
+13 My submitted attempts (Student)
+14 My latest graded results (Student)
+15 My assigned activities (Student)
+16 Class documents (Owner/active Student member)
+17 My created documents (Owner/Co-owner)
+18 Creators with 2+ documents in class (Owner/Co-owner)
+19 Activities with no recipients (Owner/Co-owner)
+20 Daily submission counts, Vietnam time (Owner/Co-owner)
+0 Back
+Report choice: 
+Main menu
+1 Login
+2 Current session
+3 Logout
+4 Check permission (read-only)
+6 My classes / create / select
+7 Assignments (Owner)
+8 Assignment submissions (Student)
+9 Assignment grading (Owner)
+10 Results / submission status
+11 Quizzes / questions
+12 Class documents
+13 Reports / SQL queries
+14 PostgreSQL permissions demo (Admin)
+0 Exit
+Choice: Goodbye
+
+
+=== teacher06@assessment.test.local; menu inputs: [13, 4, 120, 0, 0] ===
+LearnClass console
+
+Main menu
+1 Login
+2 Current session
+3 Logout
+4 Check permission (read-only)
+6 My classes / create / select
+7 Assignments (Owner)
+8 Assignment submissions (Student)
+9 Assignment grading (Owner)
+10 Results / submission status
+11 Quizzes / questions
+12 Class documents
+13 Reports / SQL queries
+14 PostgreSQL permissions demo (Admin)
+0 Exit
+Choice: Email: Password: Login OK: userId=1214, role=TEACHER
+
+Main menu
+1 Login
+2 Current session
+3 Logout
+4 Check permission (read-only)
+6 My classes / create / select
+7 Assignments (Owner)
+8 Assignment submissions (Student)
+9 Assignment grading (Owner)
+10 Results / submission status
+11 Quizzes / questions
+12 Class documents
+13 Reports / SQL queries
+14 PostgreSQL permissions demo (Admin)
+0 Exit
+Choice: 
+Reports / SQL queries
+1 My active classes
+2 Active class members (Owner/Co-owner)
+3 Pending requests (Owner/Co-owner)
+4 Class activities (Owner/Co-owner)
+5 Activity recipients (Owner/Co-owner)
+6 Missing submissions (Owner/Co-owner)
+7 Late submissions (Owner/Co-owner)
+8 Submission counts (Owner/Co-owner)
+9 Average grade: latest GRADED per recipient (Owner)
+10 Latest graded attempts (Owner)
+11 Grade distribution (Owner)
+12 Class grade summary (Owner)
+13 My submitted attempts (Student)
+14 My latest graded results (Student)
+15 My assigned activities (Student)
+16 Class documents (Owner/active Student member)
+17 My created documents (Owner/Co-owner)
+18 Creators with 2+ documents in class (Owner/Co-owner)
+19 Activities with no recipients (Owner/Co-owner)
+20 Daily submission counts, Vietnam time (Owner/Co-owner)
+0 Back
+Report choice: Class ID: Report: DENIED - This class is disabled.
+
+Reports / SQL queries
+1 My active classes
+2 Active class members (Owner/Co-owner)
+3 Pending requests (Owner/Co-owner)
+4 Class activities (Owner/Co-owner)
+5 Activity recipients (Owner/Co-owner)
+6 Missing submissions (Owner/Co-owner)
+7 Late submissions (Owner/Co-owner)
+8 Submission counts (Owner/Co-owner)
+9 Average grade: latest GRADED per recipient (Owner)
+10 Latest graded attempts (Owner)
+11 Grade distribution (Owner)
+12 Class grade summary (Owner)
+13 My submitted attempts (Student)
+14 My latest graded results (Student)
+15 My assigned activities (Student)
+16 Class documents (Owner/active Student member)
+17 My created documents (Owner/Co-owner)
+18 Creators with 2+ documents in class (Owner/Co-owner)
+19 Activities with no recipients (Owner/Co-owner)
+20 Daily submission counts, Vietnam time (Owner/Co-owner)
+0 Back
+Report choice: 
+Main menu
+1 Login
+2 Current session
+3 Logout
+4 Check permission (read-only)
+6 My classes / create / select
+7 Assignments (Owner)
+8 Assignment submissions (Student)
+9 Assignment grading (Owner)
+10 Results / submission status
+11 Quizzes / questions
+12 Class documents
+13 Reports / SQL queries
+14 PostgreSQL permissions demo (Admin)
+0 Exit
+Choice: Goodbye
+
+
+=== teacher01@assessment.test.local; menu inputs: [2, 0] ===
+LearnClass console
+
+Main menu
+1 Login
+2 Current session
+3 Logout
+4 Check permission (read-only)
+6 My classes / create / select
+7 Assignments (Owner)
+8 Assignment submissions (Student)
+9 Assignment grading (Owner)
+10 Results / submission status
+11 Quizzes / questions
+12 Class documents
+13 Reports / SQL queries
+14 PostgreSQL permissions demo (Admin)
+0 Exit
+Choice: Email: Password: Login OK: userId=1209, role=TEACHER
+
+Main menu
+1 Login
+2 Current session
+3 Logout
+4 Check permission (read-only)
+6 My classes / create / select
+7 Assignments (Owner)
+8 Assignment submissions (Student)
+9 Assignment grading (Owner)
+10 Results / submission status
+11 Quizzes / questions
+12 Class documents
+13 Reports / SQL queries
+14 PostgreSQL permissions demo (Admin)
+0 Exit
+Choice: Current: userId=1209, role=TEACHER
+
+Main menu
+1 Login
+2 Current session
+3 Logout
+4 Check permission (read-only)
+6 My classes / create / select
+7 Assignments (Owner)
+8 Assignment submissions (Student)
+9 Assignment grading (Owner)
+10 Results / submission status
+11 Quizzes / questions
+12 Class documents
+13 Reports / SQL queries
+14 PostgreSQL permissions demo (Admin)
+0 Exit
+Choice: Goodbye
+
+
+=== Anonymous report access ===
+LearnClass console
+
+Main menu
+1 Login
+2 Current session
+3 Logout
+4 Check permission (read-only)
+6 My classes / create / select
+7 Assignments (Owner)
+8 Assignment submissions (Student)
+9 Assignment grading (Owner)
+10 Results / submission status
+11 Quizzes / questions
+12 Class documents
+13 Reports / SQL queries
+14 PostgreSQL permissions demo (Admin)
+0 Exit
+Choice: Reports: DENIED - Sign in as an active Teacher Owner or Student.
+
+Main menu
+1 Login
+2 Current session
+3 Logout
+4 Check permission (read-only)
+6 My classes / create / select
+7 Assignments (Owner)
+8 Assignment submissions (Student)
+9 Assignment grading (Owner)
+10 Results / submission status
+11 Quizzes / questions
+12 Class documents
+13 Reports / SQL queries
+14 PostgreSQL permissions demo (Admin)
+0 Exit
+Choice: Goodbye
