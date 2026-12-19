@@ -1,8 +1,7 @@
--- LEARNCLASS | THÀNH VIÊN 1 | Người dùng, lớp học và thành viên
--- Họ tên/MSSV: Thành viên 1 (điền thông tin thật trước khi nộp).
--- Nguồn: learnclass_demo_test sau khi nạp 01_schema, 02_seed, 07_seed_large.
--- Chạy từng khối trong pgAdmin; câu 19 cần DB admin, câu 20 chạy Terminal.
--- Khối có ROLLBACK dùng để luyện tập nhiều lần. Chụp kết quả trước khi hoàn tất khối.
+-- LEARNCLASS | Lưu Thành Trung | Người dùng, lớp học và thành viên
+SELECT '202417210' AS student_id,
+       now() AS captured_at,
+       (SELECT system_identifier FROM pg_control_system()) AS cluster_id;
 
 -- CÂU 01 | CB | SELECT
 -- Yêu cầu: Liệt kê 20 sinh viên đang hoạt động, theo mã sinh viên tăng dần.
@@ -20,13 +19,12 @@ JOIN users u ON u.user_id = c.owner_id
 ORDER BY c.class_id;
 
 -- CÂU 03 | CB | SELECT, JOIN
--- Yêu cầu: Liệt kê thành viên có trạng thái ACTIVE trong lớp LC0001,
--- kèm tên sinh viên, vai trò trong lớp và ngày tham gia.
+-- Yêu cầu: Liệt kê sinh viên có tài khoản và membership ACTIVE trong lớp 101.
 SELECT u.user_id, u.full_name, m.class_role, m.joined_at
 FROM class_members m
-JOIN classes c ON c.class_id = m.class_id
 JOIN users u ON u.user_id = m.user_id
-WHERE c.join_code = 'LC0001' AND m.status = 'ACTIVE' AND u.status = 'ACTIVE'
+WHERE m.class_id = 101 AND m.status = 'ACTIVE' AND u.status = 'ACTIVE'
+  AND u.system_role = 'STUDENT'
 ORDER BY u.user_id;
 
 -- CÂU 04 | CB | SELECT, GROUP BY
@@ -37,16 +35,12 @@ GROUP BY system_role, status
 ORDER BY system_role, status;
 
 -- CÂU 05 | CB | SELECT, GROUP BY
--- Yêu cầu: Thống kê số sinh viên đang học thực tế trong mỗi lớp hoạt động,
--- kể cả lớp chưa có sinh viên.
-SELECT c.class_id, c.class_name, COUNT(u.user_id) AS active_students
+-- Yêu cầu: Đếm số membership ACTIVE của mỗi lớp, kể cả lớp chưa có thành viên.
+SELECT c.class_id, c.class_name, COUNT(m.user_id) AS active_members
 FROM classes c
 LEFT JOIN class_members m ON m.class_id = c.class_id AND m.status = 'ACTIVE'
-LEFT JOIN users u ON u.user_id = m.user_id AND u.status = 'ACTIVE'
-    AND u.system_role = 'STUDENT'
-WHERE c.status = 'ACTIVE'
 GROUP BY c.class_id, c.class_name
-ORDER BY active_students DESC, c.class_id;
+ORDER BY active_members DESC, c.class_id;
 
 -- CÂU 06 | CB | SELECT, GROUP BY, HAVING
 -- Yêu cầu: Tìm giảng viên đang sở hữu ít nhất hai lớp hoạt động.
@@ -59,23 +53,23 @@ HAVING COUNT(c.class_id) >= 2
 ORDER BY class_count DESC, u.user_id;
 
 -- CÂU 07 | CB | SELECT, GROUP BY, HAVING
--- Yêu cầu: Tìm những lớp có ít nhất một yêu cầu tham gia đang chờ duyệt.
-SELECT c.class_id, c.class_name, COUNT(*) AS pending_requests
-FROM classes c
-JOIN class_members m ON m.class_id = c.class_id
-JOIN users u ON u.user_id = m.user_id
-WHERE m.status = 'PENDING' AND c.status = 'ACTIVE' AND u.status = 'ACTIVE'
-GROUP BY c.class_id, c.class_name
-HAVING COUNT(*) >= 1
-ORDER BY pending_requests DESC, c.class_id;
+-- Yêu cầu: Tìm mã lớp có ít nhất hai yêu cầu tham gia đang chờ duyệt.
+SELECT class_id, COUNT(*) AS pending_requests
+FROM class_members
+WHERE status = 'PENDING'
+GROUP BY class_id
+HAVING COUNT(*) >= 2
+ORDER BY pending_requests DESC, class_id;
 
 -- CÂU 08 | CB | INSERT
 -- Yêu cầu: Tạo một lớp mới do giảng viên mã 2 sở hữu, cần duyệt tham gia.
--- RETURNING chứng minh lớp được tạo, ROLLBACK giữ nguyên seed.
 BEGIN;
 INSERT INTO classes(owner_id, class_name, description, join_code, join_policy, status)
-VALUES (2, 'Lớp thử TV1', 'Lớp luyện SQL', 'TV1CB8', 'APPROVAL', 'ACTIVE')
-RETURNING class_id, class_name, join_code, join_policy, status;
+VALUES (2, 'Lớp thử TV1', 'Lớp luyện SQL', 'TV1CB8', 'APPROVAL', 'ACTIVE');
+
+SELECT class_id, class_name, join_code, join_policy, status
+FROM classes
+WHERE join_code = 'TV1CB8';
 ROLLBACK;
 
 -- CÂU 09 | CB | UPDATE
@@ -83,114 +77,100 @@ ROLLBACK;
 BEGIN;
 UPDATE classes
 SET join_policy = 'OPEN'
-WHERE class_id = 101 AND join_policy = 'APPROVAL'
-RETURNING class_id, class_name, join_policy;
+WHERE class_id = 101 AND join_policy = 'APPROVAL';
+
+SELECT class_id, class_name, join_policy
+FROM classes
+WHERE class_id = 101;
 ROLLBACK;
 
 -- CÂU 10 | CB | DELETE
 -- Yêu cầu: Xóa yêu cầu đang chờ duyệt của sinh viên 6 ở lớp 101.
 BEGIN;
+SELECT class_id, user_id, status
+FROM class_members
+WHERE class_id = 101 AND user_id = 6;
+
 DELETE FROM class_members
-WHERE class_id = 101 AND user_id = 6 AND status = 'PENDING'
-RETURNING class_id, user_id, status;
+WHERE class_id = 101 AND user_id = 6 AND status = 'PENDING';
+
+SELECT COUNT(*) AS remaining_memberships
+FROM class_members
+WHERE class_id = 101 AND user_id = 6;
 ROLLBACK;
 
 -- CÂU 11 | NC | Truy vấn lồng
--- Yêu cầu: Tìm 20 sinh viên đang hoạt động chưa tham gia lớp nào với trạng thái ACTIVE.
-SELECT u.user_id, u.full_name, u.email
-FROM users u
-WHERE u.system_role = 'STUDENT' AND u.status = 'ACTIVE'
-  AND NOT EXISTS (
-      SELECT 1
-      FROM class_members m
-      JOIN classes c ON c.class_id = m.class_id
-      WHERE m.user_id = u.user_id AND m.status = 'ACTIVE' AND c.status = 'ACTIVE'
-  )
-ORDER BY u.user_id
+-- Yêu cầu: Tìm tối đa 20 sinh viên ACTIVE chưa có bản ghi tham gia lớp 101.
+SELECT user_id, full_name, email
+FROM users
+WHERE system_role = 'STUDENT' AND status = 'ACTIVE'
+  AND user_id NOT IN (SELECT user_id FROM class_members WHERE class_id = 101)
+ORDER BY user_id
 LIMIT 20;
 
 -- CÂU 12 | NC | CTE (WITH)
--- Yêu cầu: Tính số yêu cầu đã duyệt và số còn chờ theo lớp, sau đó tính tỷ lệ đã duyệt.
-WITH membership_stats AS (
-    SELECT class_id,
-           COUNT(*) FILTER (WHERE status = 'ACTIVE') AS approved,
-           COUNT(*) FILTER (WHERE status = 'PENDING') AS pending
+-- Yêu cầu: Đếm tổng số membership theo lớp bằng CTE và lấy lớp có ít nhất 10 membership.
+WITH stats AS (
+    SELECT class_id, COUNT(*) AS total_members
     FROM class_members
     GROUP BY class_id
 )
-SELECT c.class_name, s.approved, s.pending,
-       ROUND(100.0 * s.approved / NULLIF(s.approved + s.pending, 0), 2) AS approval_rate
-FROM membership_stats s
-JOIN classes c ON c.class_id = s.class_id
-WHERE c.status = 'ACTIVE'
-ORDER BY approval_rate DESC NULLS LAST, c.class_id;
+SELECT * FROM stats
+WHERE total_members >= 10
+ORDER BY class_id;
 
 -- CÂU 13 | NC | View
--- Yêu cầu: Tạo view danh sách Co-owner đang hoạt động theo lớp và truy vấn từ view.
+-- Yêu cầu: Tạo view danh sách giảng viên có tài khoản ACTIVE và truy vấn từ view.
 BEGIN;
-CREATE OR REPLACE VIEW tv1_active_coowners AS
-SELECT c.class_id, c.class_name, u.user_id, u.full_name, m.joined_at
-FROM class_members m
-JOIN classes c ON c.class_id = m.class_id
-JOIN users u ON u.user_id = m.user_id
-WHERE m.class_role = 'CO_OWNER' AND m.status = 'ACTIVE'
-  AND c.status = 'ACTIVE' AND u.status = 'ACTIVE' AND u.system_role = 'STUDENT';
+CREATE OR REPLACE VIEW tv1_active_teachers AS
+SELECT user_id, full_name, email
+FROM users
+WHERE system_role = 'TEACHER' AND status = 'ACTIVE';
 
-SELECT * FROM tv1_active_coowners ORDER BY class_id, user_id LIMIT 20;
+SELECT * FROM tv1_active_teachers ORDER BY user_id;
 ROLLBACK;
 
 -- CÂU 14 | NC | Index
--- Yêu cầu: Tạo chỉ mục cho truy vấn tìm các yêu cầu PENDING theo lớp.
+-- Yêu cầu: Tạo chỉ mục trên users.status để hỗ trợ tìm các tài khoản BLOCKED.
 -- So sánh EXPLAIN trước/sau và kiểm tra pg_indexes. Có thể PostgreSQL vẫn chọn Seq Scan.
 BEGIN;
-EXPLAIN SELECT class_id, user_id, requested_at FROM class_members
-WHERE class_id = 101 AND status = 'PENDING';
+EXPLAIN SELECT user_id, full_name FROM users WHERE status = 'BLOCKED';
 
-CREATE INDEX tv1_idx_member_class_status ON class_members(class_id, status);
+CREATE INDEX tv1_idx_user_status ON users(status);
 
 SELECT indexname, indexdef FROM pg_indexes
-WHERE schemaname = 'public' AND indexname = 'tv1_idx_member_class_status';
+WHERE schemaname = 'public' AND indexname = 'tv1_idx_user_status';
 
-EXPLAIN SELECT class_id, user_id, requested_at FROM class_members
-WHERE class_id = 101 AND status = 'PENDING';
+EXPLAIN SELECT user_id, full_name FROM users WHERE status = 'BLOCKED';
 
-SELECT class_id, user_id, requested_at FROM class_members
-WHERE class_id = 101 AND status = 'PENDING';
+SELECT user_id, full_name FROM users WHERE status = 'BLOCKED' ORDER BY user_id;
 ROLLBACK;
 
 -- CÂU 15 | NC | Function
--- Yêu cầu: Viết hàm nhận mã lớp, trả về số sinh viên ACTIVE của lớp đó.
+-- Yêu cầu: Viết hàm nhận mã lớp, trả về số membership ACTIVE của lớp đó.
 BEGIN;
-CREATE OR REPLACE FUNCTION tv1_count_active_students(p_class_id bigint)
+CREATE OR REPLACE FUNCTION tv1_count_active_members(p_class_id bigint)
 RETURNS bigint
 LANGUAGE sql STABLE
 AS $$
     SELECT COUNT(*)
-    FROM class_members m
-    JOIN classes c ON c.class_id = m.class_id
-    JOIN users u ON u.user_id = m.user_id
-    WHERE m.class_id = p_class_id AND m.status = 'ACTIVE'
-      AND c.status = 'ACTIVE' AND u.status = 'ACTIVE' AND u.system_role = 'STUDENT';
+    FROM class_members
+    WHERE class_id = p_class_id AND status = 'ACTIVE';
 $$;
 
-SELECT tv1_count_active_students(101) AS active_students_class_101;
+SELECT tv1_count_active_members(101) AS active_members_class_101;
 ROLLBACK;
 
 -- CÂU 16 | NC | Procedure
--- Yêu cầu: Viết thủ tục duyệt một yêu cầu PENDING khi lớp và sinh viên còn ACTIVE.
+-- Yêu cầu: Viết thủ tục chuyển yêu cầu PENDING thành ACTIVE và ghi thời điểm tham gia.
+-- Dùng lớp 101 và sinh viên 6 đang ACTIVE trên seed sạch, chạy bằng account quản lý DB.
 BEGIN;
 CREATE OR REPLACE PROCEDURE tv1_approve_member(p_class_id bigint, p_user_id bigint)
-LANGUAGE plpgsql
+LANGUAGE sql
 AS $$
-BEGIN
-    UPDATE class_members m
+    UPDATE class_members
     SET status = 'ACTIVE', joined_at = CURRENT_TIMESTAMP
-    FROM classes c, users u
-    WHERE m.class_id = p_class_id AND m.user_id = p_user_id
-      AND c.class_id = m.class_id AND u.user_id = m.user_id
-      AND m.status = 'PENDING' AND c.status = 'ACTIVE'
-      AND u.status = 'ACTIVE' AND u.system_role = 'STUDENT';
-END;
+    WHERE class_id = p_class_id AND user_id = p_user_id AND status = 'PENDING';
 $$;
 
 SELECT class_id, user_id, status, joined_at FROM class_members WHERE class_id = 101 AND user_id = 6;
@@ -199,60 +179,50 @@ SELECT class_id, user_id, status, joined_at FROM class_members WHERE class_id = 
 ROLLBACK;
 
 -- CÂU 17 | NC | Trigger
--- Yêu cầu: Khi tạo tài khoản mới, tự chuẩn hóa email thành chữ thường và bỏ khoảng trắng.
+-- Yêu cầu: Khi cập nhật tên lớp, tự động loại bỏ khoảng trắng đầu và cuối.
 BEGIN;
-CREATE OR REPLACE FUNCTION tv1_normalize_email() RETURNS trigger
+CREATE OR REPLACE FUNCTION tv1_trim_class_name() RETURNS trigger
 LANGUAGE plpgsql AS $$
 BEGIN
-    NEW.email := LOWER(BTRIM(NEW.email));
+    NEW.class_name := BTRIM(NEW.class_name);
     RETURN NEW;
 END;
 $$;
 
-CREATE TRIGGER tv1_normalize_email_trigger
-BEFORE INSERT ON users
-FOR EACH ROW EXECUTE FUNCTION tv1_normalize_email();
+CREATE TRIGGER tv1_trim_class_name_trigger
+BEFORE UPDATE OF class_name ON classes
+FOR EACH ROW EXECUTE FUNCTION tv1_trim_class_name();
 
-INSERT INTO users(full_name, email, password_hash, system_role, status)
-SELECT 'TV1 thử trigger', '  TV1_TRIGGER@PRACTICE.TEST.LOCAL  ', password_hash, 'STUDENT', 'ACTIVE'
-FROM users WHERE user_id = 4
-RETURNING user_id, email;
+UPDATE classes SET class_name = '  Lop TV1  '
+WHERE class_id = 101;
+
+SELECT class_id, class_name, LENGTH(class_name) AS name_length
+FROM classes
+WHERE class_id = 101;
 ROLLBACK;
 
 -- CÂU 18 | NC | Transaction
--- Yêu cầu: Tạo một sinh viên thực hành và cho tham gia lớp 103 trong cùng transaction.
--- COMMIT nhánh hợp lệ; ROLLBACK nhánh hủy thử khóa tài khoản và membership.
--- Chạy toàn bộ khối, bao gồm phần dọn cuối, để không giữ dữ liệu thực hành.
+-- Yêu cầu: Khóa tài khoản sinh viên 6 bằng COMMIT, thử mở khóa rồi hủy bằng ROLLBACK.
+-- Chạy trên seed sạch khi sinh viên 6 đang ACTIVE. Kết thúc bằng mở khóa để trả lại trạng thái ban đầu.
+SELECT user_id, status FROM users WHERE user_id = 6;
 BEGIN;
-INSERT INTO users(full_name, email, password_hash, system_role, status)
-SELECT 'TV1 Transaction', 'tv1_transaction@practice.test.local', password_hash, 'STUDENT', 'ACTIVE'
-FROM users WHERE user_id = 4;
-
-INSERT INTO class_members(class_id, user_id, class_role, status, joined_at)
-SELECT 103, user_id, 'MEMBER', 'ACTIVE', CURRENT_TIMESTAMP FROM users
-WHERE email = 'tv1_transaction@practice.test.local';
+UPDATE users SET status = 'BLOCKED' WHERE user_id = 6;
 COMMIT;
 
-SELECT u.email, u.status AS user_status, m.status AS membership_status
-FROM users u JOIN class_members m USING(user_id) WHERE u.email = 'tv1_transaction@practice.test.local';
+SELECT user_id, status FROM users WHERE user_id = 6;
 
 BEGIN;
-UPDATE users SET status = 'BLOCKED' WHERE email = 'tv1_transaction@practice.test.local';
-UPDATE class_members SET status = 'BLOCKED' WHERE class_id = 103
-AND user_id = (SELECT user_id FROM users WHERE email = 'tv1_transaction@practice.test.local');
-SELECT u.email, u.status AS user_status, m.status AS membership_status
-FROM users u JOIN class_members m USING(user_id) WHERE u.email = 'tv1_transaction@practice.test.local';
+UPDATE users SET status = 'ACTIVE' WHERE user_id = 6;
+SELECT user_id, status FROM users WHERE user_id = 6;
 ROLLBACK;
 
-SELECT u.email, u.status AS user_status, m.status AS membership_status
-FROM users u JOIN class_members m USING(user_id) WHERE u.email = 'tv1_transaction@practice.test.local';
+SELECT user_id, status FROM users WHERE user_id = 6;
 
--- Dọn bản ghi thực hành do chính câu 18 tạo.
+-- Khôi phục trạng thái seed ban đầu của sinh viên 6.
 BEGIN;
-DELETE FROM class_members WHERE class_id = 103
-AND user_id = (SELECT user_id FROM users WHERE email = 'tv1_transaction@practice.test.local');
-DELETE FROM users WHERE email = 'tv1_transaction@practice.test.local';
+UPDATE users SET status = 'ACTIVE' WHERE user_id = 6;
 COMMIT;
+SELECT user_id, status FROM users WHERE user_id = 6;
 
 -- CÂU 19 | NC | Role/Permission
 -- Yêu cầu: Tạo role tra cứu lớp, cấp SELECT trên classes rồi thu hồi và kiểm tra.
@@ -281,11 +251,9 @@ SELECT COUNT(*) AS membership_count, SUM(class_id) AS class_id_total,
 -- Các lệnh tiếp theo chạy trong Terminal Windows, không dán vào Query Tool.
 -- Tạo database kiemtra TRỐNG trên máy riêng; PostgreSQL admin có quyền tạo database.
 -- Mỗi thành viên dùng kiemtra riêng của mình. pg_dump và psql phải có trong PATH.
--- Dùng PostgreSQL password của postgres, không dùng mật khẩu Java 123456.
+-- $env:Path = 'C:\Program Files\PostgreSQL\18\bin;' + $env:Path
 -- createdb -h localhost -p 5432 -U postgres kiemtra
--- pg_dump -h localhost -p 5432 -U postgres -t public.users -t public.classes --no-owner --no-privileges -f tv1_phu_thuoc.sql learnclass_demo_test
--- pg_dump -h localhost -p 5432 -U postgres -t public.class_members --no-owner --no-privileges -f tv1_class_members.sql learnclass_demo_test
--- psql -h localhost -p 5432 -U postgres -d kiemtra -v ON_ERROR_STOP=1 -f tv1_phu_thuoc.sql
+-- pg_dump -h localhost -p 5432 -U postgres -t public.users -t public.classes -t public.class_members --no-owner --no-privileges -f tv1_class_members.sql learnclass_demo_test
 -- psql -h localhost -p 5432 -U postgres -d kiemtra -v ON_ERROR_STOP=1 -f tv1_class_members.sql
--- pg_dump file phụ thuộc chỉ phục vụ khôi phục hai FK tới users và classes.
+-- users và classes là hai bảng phụ thuộc cần có để khôi phục FK của class_members.
 -- Mở Query Tool của kiemtra, chạy lại đúng SELECT ở đầu câu 20 để so sánh cả ba giá trị.
