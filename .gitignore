@@ -1,0 +1,26 @@
+bin/
+.build-*/
+config/application.properties
+*.log
+
+# Local credentials and environment files
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Generated files and local tooling
+__pycache__/
+*.py[cod]
+.github/modernize/.runtime/
+
+# Editor, Office and operating-system temporary files
+~$*
+*.tmp
+*.swp
+.DS_Store
+Thumbs.db
+desktop.ini

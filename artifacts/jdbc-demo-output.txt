@@ -1,0 +1,69 @@
+LEARNCLASS | JAVA + JDBC + POSTGRESQL
+Du lieu va ket qua ben duoi duoc truy van truc tiep tu PostgreSQL.
+
+[1/4] KET NOI JDBC THANH CONG
+Java       : 25.0.2
+Driver     : PostgreSQL JDBC Driver 42.7.8
+PostgreSQL : 18.4
+
+SQL:
+SELECT current_database() AS database, current_user AS db_user;
+database                    db_user                     
+--------------------------------------------------------
+learnclass_demo_test        learnclass_demo_app         
+(1 rows)
+
+[2/4] THONG KE DU LIEU HIEN TAI
+
+SQL:
+SELECT 'users' AS table_name, count(*) AS row_count FROM users
+UNION ALL SELECT 'classes', count(*) FROM classes
+UNION ALL SELECT 'class_members', count(*) FROM class_members
+UNION ALL SELECT 'activities', count(*) FROM activities
+UNION ALL SELECT 'submissions', count(*) FROM submissions;
+table_name                  row_count                   
+--------------------------------------------------------
+users                       1220                        
+classes                     34                          
+class_members               2406                        
+activities                  306                         
+submissions                 17084                       
+(5 rows)
+
+[3/4] SELECT + JOIN + GROUP BY: 5 LOP DAU TIEN
+
+SQL:
+SELECT c.class_id, c.class_name, count(m.user_id) AS active_members
+FROM classes c
+LEFT JOIN class_members m ON m.class_id = c.class_id AND m.status = 'ACTIVE'
+WHERE c.join_code LIKE 'LC%'
+GROUP BY c.class_id, c.class_name
+ORDER BY c.class_id LIMIT 5;
+class_id                    class_name                  active_members              
+------------------------------------------------------------------------------------
+105                         Cơ sở dữ liệu - Nhóm 25     73                          
+106                         Cơ sở dữ liệu - Nhóm 13     69                          
+107                         Cơ sở dữ liệu - Nhóm 01     73                          
+108                         Lập trình Java - Nhóm 26    72                          
+109                         Lập trình Java - Nhóm 14    72                          
+(5 rows)
+
+[4/4] PREPARED STATEMENT: TRUY VAN CO THAM SO
+
+SQL:
+SELECT activity_id, title, type, status
+FROM activities WHERE class_id = ?
+ORDER BY activity_id LIMIT 6;
+Bind parameter 1 = 105 (PreparedStatement.setLong)
+activity_id                 title                       type                        status                      
+----------------------------------------------------------------------------------------------------------------
+207                         Assignment 1 - LC0025       ASSIGNMENT                  CLOSED                      
+237                         Assignment 2 - LC0025       ASSIGNMENT                  CLOSED                      
+267                         Quiz 3 - LC0025             QUIZ                        CLOSED                      
+297                         Assignment 4 - LC0025       ASSIGNMENT                  PUBLISHED                   
+327                         Assignment 5 - LC0025       ASSIGNMENT                  PUBLISHED                   
+357                         Quiz 6 - LC0025             QUIZ                        PUBLISHED                   
+(6 rows)
+
+HOAN TAT: ket noi, truy van va dong tai nguyen JDBC thanh cong.
+Toan bo truy van trong demo chi doc du lieu.

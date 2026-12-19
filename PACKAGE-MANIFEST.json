@@ -1,0 +1,590 @@
+{
+  "format": 2,
+  "layout": "src-bin-lib",
+  "built_at": "2026-12-12T11:06:06.104859+00:00",
+  "source_sha256": "74ab227bdde2cfdf7e20dd51095576b024a68c1e728af8a884cc4f854bed66ea",
+  "java_release": 17,
+  "postgresql_minimum": 17,
+  "jdbc_driver": "42.7.8",
+  "files": [
+    {
+      "path": ".gitignore",
+      "bytes": 51,
+      "sha256": "1da995d4ca9a0654effc1212cb6222027b4c7a6b6f265097447d5a071cba3f02",
+      "source": "scripts/distribution/.gitignore"
+    },
+    {
+      "path": ".vscode/launch.json",
+      "bytes": 297,
+      "sha256": "200aac9557822055f6daf979ad2769339b16188a590f0211e80e85bc65a070a7",
+      "source": "scripts/distribution/.vscode/launch.json"
+    },
+    {
+      "path": ".vscode/settings.json",
+      "bytes": 162,
+      "sha256": "bd4393b3e7d43a1e39ec88727d88afa947c74f4cf849385c2ccb9bdbf12b714d",
+      "source": "scripts/distribution/.vscode/settings.json"
+    },
+    {
+      "path": "bin/learnclass/ActivityService$DraftValues.class",
+      "bytes": 1800,
+      "sha256": "6d4d4cf53047d8d216f275b9b4355b78be6ae30ebe2907a2665e26887c967600",
+      "generated_by": "build.ps1 (javac --release 17)"
+    },
+    {
+      "path": "bin/learnclass/ActivityService.class",
+      "bytes": 26644,
+      "sha256": "541504d80da0ba87b496e88bf25ddbd53422ac34ad2dcf476097a08ab69a6f1f",
+      "generated_by": "build.ps1 (javac --release 17)"
+    },
+    {
+      "path": "bin/learnclass/AdminService.class",
+      "bytes": 4399,
+      "sha256": "cf8e628a9bb73967dc2acdabc2561ad212b716615055412640169cee6d784cac",
+      "generated_by": "build.ps1 (javac --release 17)"
+    },
+    {
+      "path": "bin/learnclass/ApplicationConfig.class",
+      "bytes": 2695,
+      "sha256": "97af9253ff4eea8adefcaf70df493fa4d0c206d3281963235ca5201c5cf06cdd",
+      "generated_by": "build.ps1 (javac --release 17)"
+    },
+    {
+      "path": "bin/learnclass/AuthService.class",
+      "bytes": 5543,
+      "sha256": "9cbec2004fa11f08906ac3e935fdab89dca3ef74fcba38cb97d26460008754d6",
+      "generated_by": "build.ps1 (javac --release 17)"
+    },
+    {
+      "path": "bin/learnclass/ClassService.class",
+      "bytes": 17880,
+      "sha256": "bef3393846ba533957032fd48c5e9f289ef1511da2914083f23fde9ca70a5e8c",
+      "generated_by": "build.ps1 (javac --release 17)"
+    },
+    {
+      "path": "bin/learnclass/DatabaseCheck.class",
+      "bytes": 2814,
+      "sha256": "0043c2011492559805c8031ccea5012f0c43f41e25d55371624e25be3097ed2e",
+      "generated_by": "build.ps1 (javac --release 17)"
+    },
+    {
+      "path": "bin/learnclass/DatabaseConnection.class",
+      "bytes": 3650,
+      "sha256": "e7e679f9d28ceffbffe1dc65f182e3aff6cd6d5491673b3a6e586d813c59bfa6",
+      "generated_by": "build.ps1 (javac --release 17)"
+    },
+    {
+      "path": "bin/learnclass/DclService.class",
+      "bytes": 10205,
+      "sha256": "01c0156fdb32ff72fdea07fabb9e5ccf4a792cfc17fbbd742701576eb5f29a89",
+      "generated_by": "build.ps1 (javac --release 17)"
+    },
+    {
+      "path": "bin/learnclass/DocumentService$Work.class",
+      "bytes": 452,
+      "sha256": "ae1a30f9d4734503f2fb053724208eabccb38f28740344c80872c83d525ace40",
+      "generated_by": "build.ps1 (javac --release 17)"
+    },
+    {
+      "path": "bin/learnclass/DocumentService.class",
+      "bytes": 16487,
+      "sha256": "ad139b55d9feb994a7366a9613e71be3ffcef9846bacf6d54d7860b770508cd0",
+      "generated_by": "build.ps1 (javac --release 17)"
+    },
+    {
+      "path": "bin/learnclass/Main.class",
+      "bytes": 63834,
+      "sha256": "78b12299ca74cc17ec418ab094b7839c1cfa9aaf4a5acc21ade6cacbe9ed3852",
+      "generated_by": "build.ps1 (javac --release 17)"
+    },
+    {
+      "path": "bin/learnclass/PasswordHash.class",
+      "bytes": 1875,
+      "sha256": "7f79c55d778a3e0293f7881593493aca1180225b3236d38a4cc8bc36575791dc",
+      "generated_by": "build.ps1 (javac --release 17)"
+    },
+    {
+      "path": "bin/learnclass/PermissionService$Action.class",
+      "bytes": 1329,
+      "sha256": "55141019c0281e62632052169ee094ea4a8d246770495f352bcee2da5ab6f3b5",
+      "generated_by": "build.ps1 (javac --release 17)"
+    },
+    {
+      "path": "bin/learnclass/PermissionService.class",
+      "bytes": 3970,
+      "sha256": "5661ca9de27687a6a2babf837be180dcd3336e64b15689bf9062598b42268143",
+      "generated_by": "build.ps1 (javac --release 17)"
+    },
+    {
+      "path": "bin/learnclass/QuizService$Work.class",
+      "bytes": 440,
+      "sha256": "e420dc6788d8d873315f6ade90a949b2dbb4d2d5bf8e8e72bc0d8525138885ef",
+      "generated_by": "build.ps1 (javac --release 17)"
+    },
+    {
+      "path": "bin/learnclass/QuizService.class",
+      "bytes": 19370,
+      "sha256": "116f6e08b6f2cdf8bd6905157b9d24d23558b5b2ea0c68bd9a250af00982d601",
+      "generated_by": "build.ps1 (javac --release 17)"
+    },
+    {
+      "path": "bin/learnclass/ReportService$Definition.class",
+      "bytes": 1760,
+      "sha256": "1c6018b2d62bce24770436709311fb365ec6eddfcb6cb709e8304478e8d94769",
+      "generated_by": "build.ps1 (javac --release 17)"
+    },
+    {
+      "path": "bin/learnclass/ReportService$Scope.class",
+      "bytes": 1434,
+      "sha256": "734b78582ffbf618463317e61c7fce78999f9c32a892a481c8ec937cd86167ed",
+      "generated_by": "build.ps1 (javac --release 17)"
+    },
+    {
+      "path": "bin/learnclass/ReportService.class",
+      "bytes": 15624,
+      "sha256": "f5f540476463ef20fde6176403face11491a13ca2b9c0132d1b9ae1593e3bac2",
+      "generated_by": "build.ps1 (javac --release 17)"
+    },
+    {
+      "path": "bin/learnclass/Session.class",
+      "bytes": 1552,
+      "sha256": "098efa588245d813ce7990dcd43efcacdb13f1a44724737d55241e3f2b4a7beb",
+      "generated_by": "build.ps1 (javac --release 17)"
+    },
+    {
+      "path": "bin/learnclass/SubmissionService$QuizOption.class",
+      "bytes": 1409,
+      "sha256": "cbae56094f743e2fa92b760bea94d8b264eaf393f25af1b3957871dec3275c73",
+      "generated_by": "build.ps1 (javac --release 17)"
+    },
+    {
+      "path": "bin/learnclass/SubmissionService$TransactionWork.class",
+      "bytes": 480,
+      "sha256": "968cb38d8e80c4efba053fadbf1b832d9ef2925697feb0278e579eac1a07cad7",
+      "generated_by": "build.ps1 (javac --release 17)"
+    },
+    {
+      "path": "bin/learnclass/SubmissionService.class",
+      "bytes": 36422,
+      "sha256": "34ac5ca2965f256ca878e3d69f0e1e17643877db7196daaaef23654085e29087",
+      "generated_by": "build.ps1 (javac --release 17)"
+    },
+    {
+      "path": "build.ps1",
+      "bytes": 1873,
+      "sha256": "5fa6a4dae531caf3934931af9070df867d902f3b838b7909be9b0a23d9b32386",
+      "source": "scripts/distribution/build.ps1"
+    },
+    {
+      "path": "config/application.properties.example",
+      "bytes": 721,
+      "sha256": "5fea7aef8931f638fe9892f9aabef86d93ec6fa19a6145a8e0dd1fa89216b162",
+      "source": "config/application.properties.example"
+    },
+    {
+      "path": "diagram/01_ERD_Chen.svg",
+      "bytes": 25282,
+      "sha256": "275c25d1b58d8e819f1229937ca9b03627792fbbeac62247715841ba777d21d2",
+      "source": "diagrams/01_ERD_Chen.svg"
+    },
+    {
+      "path": "diagram/01_ERD_Chen_LearnClass.drawio",
+      "bytes": 129675,
+      "sha256": "b24906b580f0ad6f0020c5d7aa5f02dc6ff1e81b10bad06c3e5e8d7d1b80e3cc",
+      "source": "diagrams/01_ERD_Chen_LearnClass.drawio"
+    },
+    {
+      "path": "diagram/01_Luong_chuong_trinh.svg",
+      "bytes": 11614,
+      "sha256": "e8f23b88cc0e61d291629cb2a198ac629110447a9b7ac76e23a13bb0e6b4b62f",
+      "source": "diagrams/01_Luong_chuong_trinh.svg"
+    },
+    {
+      "path": "diagram/01_Thuoc_tinh_Chen.svg",
+      "bytes": 24916,
+      "sha256": "38dd92f5ddc6766799a295d77a19d680f6aed0aad9f7c585bff35a2db4c0a268",
+      "source": "diagrams/01_Thuoc_tinh_Chen.svg"
+    },
+    {
+      "path": "diagram/02_Lien_ket_va_rang_buoc.svg",
+      "bytes": 22301,
+      "sha256": "058925296c479c2bc14ed358623dba807de8b300825833cbf8f3cb6a277343a2",
+      "source": "diagrams/02_Lien_ket_va_rang_buoc.svg"
+    },
+    {
+      "path": "diagram/02_So_do_bang.svg",
+      "bytes": 68545,
+      "sha256": "e0ed7d3bd1a2e3a14930c71dfe3115a71038a23e6d7db90e287b479ce083545a",
+      "source": "diagrams/02_So_do_bang.svg"
+    },
+    {
+      "path": "diagram/02_So_do_bang_LearnClass.drawio",
+      "bytes": 171331,
+      "sha256": "fe395595f128984c557a068b6f2687bdc49fad2a112acbf6d0f9037a634af098",
+      "source": "diagrams/02_So_do_bang_LearnClass.drawio"
+    },
+    {
+      "path": "diagram/README.md",
+      "bytes": 969,
+      "sha256": "a1fa8c8b1374a948a5a841a82dd4b2ea7fbd2987718645bcdb9cfab98938c602",
+      "source": "scripts/distribution/diagram/README.md.in"
+    },
+    {
+      "path": "docs/demo-walkthrough.md",
+      "bytes": 3856,
+      "sha256": "9e77c966722b1f7c569c9d7b4aa629f86e2f0ea2328ad7464374648d748de5ec",
+      "source": "docs/demo-walkthrough.md"
+    },
+    {
+      "path": "docs/erd.md",
+      "bytes": 4638,
+      "sha256": "869cc3caa2f6227ead8300d9c81a2a9676eeec6b0d4f15f9bac85787d08063c7",
+      "source": "docs/erd.md"
+    },
+    {
+      "path": "docs/install.md",
+      "bytes": 6212,
+      "sha256": "e9a1075fc90d75ee35502bd17f408e28b9610c1c3c38cc08604a2cd70140683d",
+      "source": "docs/quickstart.md"
+    },
+    {
+      "path": "docs/LearnClass_Huong_dan_su_dung.docx",
+      "bytes": 66014,
+      "sha256": "b0873f21fbe686b67a09c71c8aab6ae23c4cc047b86c056a8573d53960aa9cea",
+      "source": "docs/LearnClass_Huong_dan_su_dung.docx"
+    },
+    {
+      "path": "docs/LearnClass_Huong_dan_su_dung.md",
+      "bytes": 52236,
+      "sha256": "43558094f080d4e7cd6439888a783f62df52c22de47fb7de86478b9c218d47c1",
+      "source": "docs/LearnClass_Huong_dan_su_dung.md"
+    },
+    {
+      "path": "docs/postgresql-permissions.md",
+      "bytes": 10454,
+      "sha256": "0fd62781c157104772740dfc49c4483abd97f31c20148b6a95508c8acedfb1c5",
+      "source": "docs/postgresql-permissions.md"
+    },
+    {
+      "path": "docs/quickstart.md",
+      "bytes": 6212,
+      "sha256": "e9a1075fc90d75ee35502bd17f408e28b9610c1c3c38cc08604a2cd70140683d",
+      "source": "docs/quickstart.md"
+    },
+    {
+      "path": "docs/report-queries.md",
+      "bytes": 4558,
+      "sha256": "77e3e14f50758270a4e9fab50f013d3673a998cc6166ea70ed97a3ae449183e9",
+      "source": "docs/report-queries.md"
+    },
+    {
+      "path": "docs/report.md",
+      "bytes": 5813,
+      "sha256": "4b54f0de1556d616d6a90a22ef03633a26fb38bf2d30519149b09405dfec3a4e",
+      "source": "docs/report.md"
+    },
+    {
+      "path": "lib/licenses/META-INF/LICENSE",
+      "bytes": 1708,
+      "sha256": "08bb580d3cb8f9a4a05f008466a294fdb019e0e177d03a035d46f1eb94077de5",
+      "source": "lib/licenses/META-INF/LICENSE"
+    },
+    {
+      "path": "lib/licenses/META-INF/licenses/com.ongres.scram/scram-client-3.2/META-INF/LICENSE",
+      "bytes": 1269,
+      "sha256": "7c89807167a03a92d2fbfc936aff4f87d8ce31434637381c89e38282c8c99198",
+      "source": "lib/licenses/META-INF/licenses/com.ongres.scram/scram-client-3.2/META-INF/LICENSE"
+    },
+    {
+      "path": "lib/licenses/META-INF/licenses/com.ongres.scram/scram-common-3.2/META-INF/LICENSE",
+      "bytes": 1269,
+      "sha256": "7c89807167a03a92d2fbfc936aff4f87d8ce31434637381c89e38282c8c99198",
+      "source": "lib/licenses/META-INF/licenses/com.ongres.scram/scram-common-3.2/META-INF/LICENSE"
+    },
+    {
+      "path": "lib/licenses/META-INF/licenses/com.ongres.stringprep/saslprep-2.2/META-INF/LICENSE",
+      "bytes": 1269,
+      "sha256": "5c49fc155ebccd206277e0d1f424aadbf365f0a9ccfb54d400d728a375d523f9",
+      "source": "lib/licenses/META-INF/licenses/com.ongres.stringprep/saslprep-2.2/META-INF/LICENSE"
+    },
+    {
+      "path": "lib/licenses/META-INF/licenses/com.ongres.stringprep/stringprep-2.2/META-INF/LICENSE",
+      "bytes": 1269,
+      "sha256": "5c49fc155ebccd206277e0d1f424aadbf365f0a9ccfb54d400d728a375d523f9",
+      "source": "lib/licenses/META-INF/licenses/com.ongres.stringprep/stringprep-2.2/META-INF/LICENSE"
+    },
+    {
+      "path": "lib/postgresql-42.7.8.jar",
+      "bytes": 1116727,
+      "sha256": "2a32a9dcbc42d67a50ad3a0de5efd102c8d2be46720045f2cbd6689f160ab7c7",
+      "source": "lib/postgresql-42.7.8.jar"
+    },
+    {
+      "path": "lib/README.md",
+      "bytes": 648,
+      "sha256": "dd8e3f169757ac975447fa4795ec67f7456b0147627fff1d843c9fc56948dd8d",
+      "source": "lib/README.md"
+    },
+    {
+      "path": "README.md",
+      "bytes": 3711,
+      "sha256": "c109643d1f188091692608a9d879fa10b97df3af1e23f83409e3d485b616dfe9",
+      "source": "scripts/distribution/README.md.in"
+    },
+    {
+      "path": "run.ps1",
+      "bytes": 936,
+      "sha256": "43fd12f7b0bf068b1a5f957b27a7c56c98ef9264a0813ddcbac27c18ab5702f7",
+      "source": "scripts/distribution/run.ps1"
+    },
+    {
+      "path": "sql/00_create_database.sql",
+      "bytes": 1944,
+      "sha256": "94d91b5a1f7dd7dbfa14c21f641d4a0e406e4ef09994c203d9a196e8663e9615",
+      "source": "sql/00_create_database.sql"
+    },
+    {
+      "path": "sql/01_schema.sql",
+      "bytes": 5155,
+      "sha256": "f1afd3a590879d8c6258dc6b456ff466d04e6af85016d1d1534ff7d6d9ad43c2",
+      "source": "sql/01_schema.sql"
+    },
+    {
+      "path": "sql/02_seed.sql",
+      "bytes": 5484,
+      "sha256": "386ff8cefcaaa2443925b66dadab5fb30c405454ebb770e06fb2846168a465e8",
+      "source": "sql/02_seed.sql"
+    },
+    {
+      "path": "sql/03_queries.sql",
+      "bytes": 16747,
+      "sha256": "d2beb5bddfb78684540bbf410010a7439cd96b01b843946a054af28d277cd8cd",
+      "source": "sql/03_queries.sql"
+    },
+    {
+      "path": "sql/04_views_routines.sql",
+      "bytes": 1186,
+      "sha256": "5bc89c48bbda9f99b5972769fc755e884c901d2f7aa84b31102c1146973fb00f",
+      "source": "sql/04_views_routines.sql"
+    },
+    {
+      "path": "sql/05_permissions.sql",
+      "bytes": 3446,
+      "sha256": "5292319361fa1713020fbc6ca9b29b14edd29470de2e3066ca8b160ffec85d67",
+      "source": "sql/05_permissions.sql"
+    },
+    {
+      "path": "sql/06_transactions.sql",
+      "bytes": 1530,
+      "sha256": "fde0d98bb16e53118d994c5de7145cd27801a8aae980d531ad6bea882785a655",
+      "source": "sql/06_transactions.sql"
+    },
+    {
+      "path": "sql/checks/t01_manual.sql",
+      "bytes": 2679,
+      "sha256": "0842f7d6127995f6ae6c73d76b69def3820d722ca082cd5bad03e96e92176e21",
+      "source": "sql/checks/t01_manual.sql"
+    },
+    {
+      "path": "sql/checks/t02_manual.sql",
+      "bytes": 728,
+      "sha256": "8f542e4dc1441112130a714ac01f95e9716c1adb4bfbcdd7c8893389499d3ab6",
+      "source": "sql/checks/t02_manual.sql"
+    },
+    {
+      "path": "sql/checks/t05_restore_test.sql",
+      "bytes": 562,
+      "sha256": "a11038b303ee658c25b56decc1ccd3edd7730f07bc2b9fde20c946b4b76d1780",
+      "source": "sql/checks/t05_restore_test.sql"
+    },
+    {
+      "path": "sql/checks/t07_restore_test.sql",
+      "bytes": 995,
+      "sha256": "81b93f3e5129db33e5c9d47038b6c221db086bbc3898858d22b68f8f4eb4b8d6",
+      "source": "sql/checks/t07_restore_test.sql"
+    },
+    {
+      "path": "sql/checks/t08_restore_test.sql",
+      "bytes": 892,
+      "sha256": "b25d817d64db7db26a3ed07f527097817d73d74e17b8f7581e9be5ed860db1ea",
+      "source": "sql/checks/t08_restore_test.sql"
+    },
+    {
+      "path": "sql/checks/t09_restore_test.sql",
+      "bytes": 903,
+      "sha256": "c835324e25a8f1fc4d4749c3f8e8c670863b31a78acb4012257558f1c37e60c2",
+      "source": "sql/checks/t09_restore_test.sql"
+    },
+    {
+      "path": "sql/checks/t11_cleanup_test.sql",
+      "bytes": 1438,
+      "sha256": "e9594bc11c12b3a37c57e972ade1f8af9a0ecc6b041cac73666805370edca757",
+      "source": "sql/checks/t11_cleanup_test.sql"
+    },
+    {
+      "path": "sql/checks/t12_cleanup_test.sql",
+      "bytes": 1979,
+      "sha256": "a0a029f15168edfb7c2d36f1c5155a3921357ee8b3fb33202f80c1c948fc9dce",
+      "source": "sql/checks/t12_cleanup_test.sql"
+    },
+    {
+      "path": "sql/checks/t12_manual_readonly.sql",
+      "bytes": 1242,
+      "sha256": "93da750014a2634be9aa038bbb49fac7da97d862a00c32a245f2622397e62ee6",
+      "source": "sql/checks/t12_manual_readonly.sql"
+    },
+    {
+      "path": "sql/checks/t13_manual_readonly.sql",
+      "bytes": 785,
+      "sha256": "c4bc90f7610aed634b26beb68aa26df379f873a78b57d162ab205b3ce58a5360",
+      "source": "sql/checks/t13_manual_readonly.sql"
+    },
+    {
+      "path": "sql/checks/t14_manual_readonly.sql",
+      "bytes": 2005,
+      "sha256": "6f6d748b9467ebbbb14f890ca7beb4467fe304e4571a1a104284567a80d177db",
+      "source": "sql/checks/t14_manual_readonly.sql"
+    },
+    {
+      "path": "sql/checks/t15_cleanup_test.sql",
+      "bytes": 1257,
+      "sha256": "156b1a567d2b48d06b7e82e3f204f046d5c4439f892b2ed104ae4ae294d1d36b",
+      "source": "sql/checks/t15_cleanup_test.sql"
+    },
+    {
+      "path": "sql/checks/t15_manual_readonly.sql",
+      "bytes": 1131,
+      "sha256": "a6d40f32856aaefa41f5764d2fb4ec6e1f3e0d358432fae7d857fa949dbf940c",
+      "source": "sql/checks/t15_manual_readonly.sql"
+    },
+    {
+      "path": "sql/checks/t16_manual_readonly.sql",
+      "bytes": 1472,
+      "sha256": "5af3f150ca00b1987f06ea1dc3cf64ea24e7884a4b2ddcf15f9dafd73885e462",
+      "source": "sql/checks/t16_manual_readonly.sql"
+    },
+    {
+      "path": "sql/checks/t17_manual_readonly.sql",
+      "bytes": 1182,
+      "sha256": "3620a8b68244616866fe3490328859d98975c6c9da960df4c2f8c32f0cdca500",
+      "source": "sql/checks/t17_manual_readonly.sql"
+    },
+    {
+      "path": "sql/checks/t19_manual_readonly.sql",
+      "bytes": 1242,
+      "sha256": "c8c799ae222d46946646dfcd0875c2feaf98407f6b56cd611c842b760a46041e",
+      "source": "sql/checks/t19_manual_readonly.sql"
+    },
+    {
+      "path": "sql/dcl/object_grants.sql",
+      "bytes": 2090,
+      "sha256": "ee4044c9c35738047b0a177090ae0c67f486747e7af330baffca40e82660501e",
+      "source": "sql/dcl/object_grants.sql"
+    },
+    {
+      "path": "src/learnclass/ActivityService.java",
+      "bytes": 26983,
+      "sha256": "2018f3683e2abf55b78b11f0ae448780ce99d1427e7d315e1246cca669b16ac3",
+      "source": "src/main/java/learnclass/ActivityService.java"
+    },
+    {
+      "path": "src/learnclass/AdminService.java",
+      "bytes": 3772,
+      "sha256": "5d147d8290f8ecf086727caac4bb842bb7a08b02ffc966cca14da779fd0b99f0",
+      "source": "src/main/java/learnclass/AdminService.java"
+    },
+    {
+      "path": "src/learnclass/ApplicationConfig.java",
+      "bytes": 1602,
+      "sha256": "49fd572171b9518603cde792189bd8005cd2e64b5f91056d12fd5e9c91d50877",
+      "source": "src/main/java/learnclass/ApplicationConfig.java"
+    },
+    {
+      "path": "src/learnclass/AuthService.java",
+      "bytes": 3719,
+      "sha256": "7fb351ec33e3efb7018fee158d993c723d3138f9798acfc8361b0878f3c1f4f4",
+      "source": "src/main/java/learnclass/AuthService.java"
+    },
+    {
+      "path": "src/learnclass/ClassService.java",
+      "bytes": 18366,
+      "sha256": "78b8ac7b6ee902b5ae492276d1302b1cbcf48e9b23aab19d3773b670f72b6235",
+      "source": "src/main/java/learnclass/ClassService.java"
+    },
+    {
+      "path": "src/learnclass/DatabaseCheck.java",
+      "bytes": 1694,
+      "sha256": "a1e83926fcc4f0e08d32650e6b9fb89a11e25132200f3ba996514f8bfa18dcb1",
+      "source": "src/main/java/learnclass/DatabaseCheck.java"
+    },
+    {
+      "path": "src/learnclass/DatabaseConnection.java",
+      "bytes": 2850,
+      "sha256": "a8d72bb7db95c4817a876aed13284b99d482aae722054710e12846c543ff3286",
+      "source": "src/main/java/learnclass/DatabaseConnection.java"
+    },
+    {
+      "path": "src/learnclass/DclService.java",
+      "bytes": 7558,
+      "sha256": "fc990196818b8cef8015d4c1840ce90ee7d8f0f009e88dfea8c69fe51328b0c5",
+      "source": "src/main/java/learnclass/DclService.java"
+    },
+    {
+      "path": "src/learnclass/DocumentService.java",
+      "bytes": 13518,
+      "sha256": "977013c4d15b1abf62f744861133e8b30f5e78145342bb7da455b498ef3b1944",
+      "source": "src/main/java/learnclass/DocumentService.java"
+    },
+    {
+      "path": "src/learnclass/Main.java",
+      "bytes": 75424,
+      "sha256": "0bdc0961d307919270e1e17ba3667750dd2aa14fec3e084579e5becd040289f7",
+      "source": "src/main/java/learnclass/Main.java"
+    },
+    {
+      "path": "src/learnclass/PasswordHash.java",
+      "bytes": 1407,
+      "sha256": "254868ab47781e02c3d045783861b74be29c74454dfd640791210ebb3bc37fdd",
+      "source": "src/main/java/learnclass/PasswordHash.java"
+    },
+    {
+      "path": "src/learnclass/PermissionService.java",
+      "bytes": 3665,
+      "sha256": "c709075a6db29d421a9577dd1e8333effc2aa6417018059fc62522227d7d5e3e",
+      "source": "src/main/java/learnclass/PermissionService.java"
+    },
+    {
+      "path": "src/learnclass/QuizService.java",
+      "bytes": 18355,
+      "sha256": "59a3d5d97dbf504f9ebc749e5cdff2744178a43a01e996839772c6bfdc940bbc",
+      "source": "src/main/java/learnclass/QuizService.java"
+    },
+    {
+      "path": "src/learnclass/ReportService.java",
+      "bytes": 11504,
+      "sha256": "0679e52a30011458bd0c68d2f8fab689d835d534800875471dd95d6f93ce41a0",
+      "source": "src/main/java/learnclass/ReportService.java"
+    },
+    {
+      "path": "src/learnclass/Session.java",
+      "bytes": 228,
+      "sha256": "ee547630f8c4cbef775680b28cae9d6c495a7b9dda9298acce1f498e26572cb4",
+      "source": "src/main/java/learnclass/Session.java"
+    },
+    {
+      "path": "src/learnclass/SubmissionService.java",
+      "bytes": 34794,
+      "sha256": "af7890f9089ccba10e6245c2c80a886110bfb18e5cbc574dbcd280d5351de11f",
+      "source": "src/main/java/learnclass/SubmissionService.java"
+    }
+  ],
+  "excluded": [
+    ".cache",
+    ".git",
+    "target",
+    "app",
+    "config/application.properties",
+    "development tests/plans/gate/evidence",
+    "local secrets/PostgreSQL data"
+  ]
+}

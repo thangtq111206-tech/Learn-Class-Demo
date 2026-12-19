@@ -1,0 +1,118 @@
+LearnClass console
+
+Main menu
+1 Login
+2 Current session
+3 Logout
+4 Check permission (read-only)
+6 My classes / create / select
+7 Assignments (Owner)
+8 Assignment submissions (Student)
+9 Assignment grading (Owner)
+10 Results / submission status
+11 Quizzes / questions
+12 Class documents
+13 Reports / SQL queries
+14 PostgreSQL permissions demo (Admin)
+0 Exit
+Choice: Email: Password: Login OK: userId=1209, role=TEACHER
+
+Main menu
+1 Login
+2 Current session
+3 Logout
+4 Check permission (read-only)
+6 My classes / create / select
+7 Assignments (Owner)
+8 Assignment submissions (Student)
+9 Assignment grading (Owner)
+10 Results / submission status
+11 Quizzes / questions
+12 Class documents
+13 Reports / SQL queries
+14 PostgreSQL permissions demo (Admin)
+0 Exit
+Choice: Current: userId=1209, role=TEACHER
+
+Main menu
+1 Login
+2 Current session
+3 Logout
+4 Check permission (read-only)
+6 My classes / create / select
+7 Assignments (Owner)
+8 Assignment submissions (Student)
+9 Assignment grading (Owner)
+10 Results / submission status
+11 Quizzes / questions
+12 Class documents
+13 Reports / SQL queries
+14 PostgreSQL permissions demo (Admin)
+0 Exit
+Choice: 
+Reports / SQL queries
+1 My active classes
+2 Active class members (Owner/Co-owner)
+3 Pending requests (Owner/Co-owner)
+4 Class activities (Owner/Co-owner)
+5 Activity recipients (Owner/Co-owner)
+6 Missing submissions (Owner/Co-owner)
+7 Late submissions (Owner/Co-owner)
+8 Submission counts (Owner/Co-owner)
+9 Average grade: latest GRADED per recipient (Owner)
+10 Latest graded attempts (Owner)
+11 Grade distribution (Owner)
+12 Class grade summary (Owner)
+13 My submitted attempts (Student)
+14 My latest graded results (Student)
+15 My assigned activities (Student)
+16 Class documents (Owner/active Student member)
+17 My created documents (Owner/Co-owner)
+18 Creators with 2+ documents in class (Owner/Co-owner)
+19 Activities with no recipients (Owner/Co-owner)
+20 Daily submission counts, Vietnam time (Owner/Co-owner)
+0 Back
+Report choice: Report: OK
+Row 1: class_id=105, class_name=Cơ sở dữ liệu - Nhóm 25, owner_id=1209, relation=OWNER
+Row 2: class_id=106, class_name=Cơ sở dữ liệu - Nhóm 13, owner_id=1209, relation=OWNER
+Row 3: class_id=107, class_name=Cơ sở dữ liệu - Nhóm 01, owner_id=1209, relation=OWNER
+
+Reports / SQL queries
+1 My active classes
+2 Active class members (Owner/Co-owner)
+3 Pending requests (Owner/Co-owner)
+4 Class activities (Owner/Co-owner)
+5 Activity recipients (Owner/Co-owner)
+6 Missing submissions (Owner/Co-owner)
+7 Late submissions (Owner/Co-owner)
+8 Submission counts (Owner/Co-owner)
+9 Average grade: latest GRADED per recipient (Owner)
+10 Latest graded attempts (Owner)
+11 Grade distribution (Owner)
+12 Class grade summary (Owner)
+13 My submitted attempts (Student)
+14 My latest graded results (Student)
+15 My assigned activities (Student)
+16 Class documents (Owner/active Student member)
+17 My created documents (Owner/Co-owner)
+18 Creators with 2+ documents in class (Owner/Co-owner)
+19 Activities with no recipients (Owner/Co-owner)
+20 Daily submission counts, Vietnam time (Owner/Co-owner)
+0 Back
+Report choice: 
+Main menu
+1 Login
+2 Current session
+3 Logout
+4 Check permission (read-only)
+6 My classes / create / select
+7 Assignments (Owner)
+8 Assignment submissions (Student)
+9 Assignment grading (Owner)
+10 Results / submission status
+11 Quizzes / questions
+12 Class documents
+13 Reports / SQL queries
+14 PostgreSQL permissions demo (Admin)
+0 Exit
+Choice: Goodbye

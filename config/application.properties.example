@@ -1,0 +1,16 @@
+# Copy to application.properties, then edit locally. Never commit the real file.
+# UTF-8. Existing LEARNCLASS_* environment variables override each matching property.
+# Normal console: scripts/run.ps1 (use the non-superuser app owner, never postgres).
+db.url=jdbc:postgresql://localhost:5432/learnclass_test
+db.user=learnclass_app
+db.password=
+
+# Optional --test console / scripts/run.ps1 -TestDatabase: dedicated _test only.
+test.db.url=jdbc:postgresql://localhost:5432/learnclass_test
+test.db.user=learnclass_app
+test.db.password=
+
+# Optional T19 menu 14; same exact URL as the app, after sql/05_permissions.sql.
+dcl.db.url=jdbc:postgresql://localhost:5432/learnclass_test
+dcl.db.user=db_student_login
+dcl.db.password=
