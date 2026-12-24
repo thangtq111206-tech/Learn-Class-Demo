@@ -277,3 +277,9 @@ ROLLBACK;
 -- Chạy SELECT dưới ở database nguồn. Seed sạch: 49.
 SELECT COUNT(*) AS document_count, SUM(document_id) AS document_id_total,
        COUNT(DISTINCT created_by) AS creator_count FROM public.documents;
+-- Các lệnh sao lưu:
+-- pg_dump -h /tmp -U learnclass_demo_app –t public.users --no-owner –no-privileges -f phu-thuoc.sql learnclass_demo_test
+-- pg_dump -h /tmp -U learnclass_demo_app –t public.documents --no-owner –no-privileges -f documents.sql learnclass_demo_test
+-- createdb -h /tmp -U qhuy kiemtra 
+-- psql –h /tmp -U qhuy –d kiemtra –v ON_ERROR_STOP=1 –f phu-thuoc.sql 
+-- psql –h /tmp -U qhuy –d kiemtra –v ON_ERROR_STOP=1 –f documents.sql
