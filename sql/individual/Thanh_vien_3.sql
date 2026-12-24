@@ -103,13 +103,19 @@ ORDER BY d.document_id;
 -- CÂU 12 | NC | CTE (WITH)
 -- Yêu cầu: Đếm số lượt trả lời, số đúng của mỗi câu Quiz rồi tính tỷ lệ trả lời đúng.
 WITH answer_stats AS (
-    SELECT qa.question_id, COUNT(*) AS answer_count,
-           COUNT(*) FILTER (WHERE o.is_correct) AS correct_answers
+    SELECT qa.question_id, 
+           COUNT(*) AS answer_count,
+           COUNT(CASE WHEN o.is_correct THEN 1 END) AS correct_answers
     FROM quiz_answers qa
-    JOIN quiz_options o ON o.option_id = qa.option_id AND o.question_id = qa.question_id
+    JOIN quiz_options o 
+      ON o.option_id = qa.option_id 
+     AND o.question_id = qa.question_id
     GROUP BY qa.question_id
 )
-SELECT q.question_id, q.question_text, s.answer_count, s.correct_answers,
+SELECT q.question_id, 
+       q.question_text, 
+       s.answer_count, 
+       s.correct_answers,
        ROUND(100.0 * s.correct_answers / s.answer_count, 2) AS correct_rate
 FROM answer_stats s
 JOIN quiz_questions q ON q.question_id = s.question_id
@@ -232,8 +238,10 @@ BEGIN;
 DELETE FROM class_documents WHERE class_id = 101 AND document_id = (
     SELECT document_id FROM documents WHERE file_url = 'demo://practice/tv3-transaction.pdf'
 );
-SELECT d.document_id, d.title, cd.class_id FROM documents d LEFT JOIN class_documents cd USING(document_id)
-WHERE d.file_url = 'demo://practice/tv3-transaction.pdf';
+SELECT d.document_id, d.title, cd.class_id
+    FROM documents d
+        LEFT JOIN class_documents cd USING(document_id)
+    WHERE d.file_url = 'demo://practice/tv3-transaction.pdf';
 ROLLBACK;
 
 SELECT d.document_id, d.title, cd.class_id FROM documents d JOIN class_documents cd USING(document_id)
